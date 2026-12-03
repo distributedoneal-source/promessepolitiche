@@ -86,6 +86,14 @@ function lastActAt(p, t) {
   for (const e of p.ev) if (e[3] && toDate(e[0]) <= t) d = e[0];
   return d;
 }
+function verd(v) {
+  const b = v.p.verdetto || { k: 'cam', l: 'In cammino' };
+  if (!v.p.v && v.days > 180 && v.stage === 'ann') return { k: 'mai', l: 'Mai partita', d: v.days };
+  if (!v.p.v && v.days > 180 && ['for', 'iter'].includes(v.stage)) return { k: 'ferma', l: 'Ferma', d: v.days };
+  return b;
+}
+const vchip = (vd, big) => `<span class="vchip v-${vd.k}${big ? ' big' : ''}">${esc(vd.l)}${vd.d ? ` · ${nf.format(vd.d)} giorni` : ''}</span>`;
+const pslug = (p) => p.lane === 'gov' ? 'governo' : String(p.party).toLowerCase();
 function view(p, t = today) {
   const stage = stageAt(p, t);
   if (!stage) return null;
@@ -135,12 +143,12 @@ function card(v) {
   const p = v.p, i = si(v.stage), out = v.stage === 'abb';
   const dots = STAGES.slice(0, 5).map((s, j) => `<i class="${(out ? j <= 1 : j <= i) ? 'on' : ''}"></i>`).join('');
   const lane = p.lane === 'gov' ? '<span class="pbadge gov">Governo</span>' : badge(p.party);
-  const tags = (v.stale ? [`<span class="tag hot">Nessun atto da ${v.days} giorni</span>`] : [])
+  const tags = []
     .concat(p.tags.map((t) => `<span class="tag">${esc(t)}</span>`))
     .concat(p.imp && p.imp.ind ? [`<span class="tag" style="background:var(--ink);color:var(--bg)">Effetto: ${esc(p.imp.st.toLowerCase())}</span>`] : []).join('');
   const n = cnt('promise', p.id), mine = isMine('promise', p.id);
   const sp = A.api && (n || mine) ? `<span class="sp ${mine ? 'mine' : ''}" title="${mine ? 'Hai sostenuto questa promessa' : 'Sostegni'}">${mine ? '♥' : '♡'} ${nf.format(n)}</span>` : '';
-  return `<button class="card" data-id="${esc(p.id)}" style="view-transition-name:c-${esc(p.id)}" aria-label="${esc(p.title)}, ${STN[v.stage]}"><span class="lane">${lane}${sub(p) ? `<span>${esc(sub(p))}</span>` : ''}</span><h4>${hl(p.title)}</h4><span class="dots ${out ? 'out' : ''}" aria-hidden="true">${dots}</span>${tags ? `<span class="tags">${tags}</span>` : ''}<span class="meta"><span class="when">${v.stage === 'ann' ? 'Annunciata' : 'Ultimo atto'}: ${fd(v.act)}</span>${sp}</span></button>`;
+  return `<button class="card" data-id="${esc(p.id)}" style="view-transition-name:c-${esc(p.id)}" aria-label="${esc(p.title)}, ${STN[v.stage]}"><span class="lane">${lane}${sub(p) ? `<span>${esc(sub(p))}</span>` : ''}</span><h4>${hl(p.title)}</h4>${vchip(verd(v))}<span class="dots ${out ? 'out' : ''}" aria-hidden="true">${dots}</span>${tags ? `<span class="tags">${tags}</span>` : ''}<span class="meta"><span class="when">${v.stage === 'ann' ? 'Annunciata' : 'Ultimo atto'}: ${fd(v.act)}</span>${sp}</span></button>`;
 }
 let DATA_UPD = '';
 const COLMAX = 5, openCols = new Set();
@@ -155,6 +163,37 @@ function renderBoard() {
   const all = allViews();
   const filtered = list.length !== all.length;
   $('count').innerHTML = filtered ? `${list.length} di ${all.length} promesse <button type="button" id="reset">Azzera filtri</button>` : '';
+}
+// ---------- prima pagina ----------
+function renderFront() {
+  if (!$('primo')) return;
+  // in primo piano: l'ultimo cambio di fase
+  const evs = P.flatMap((p) => p.ev.filter((e) => e[3]).map((e) => ({ p, e }))).sort((a, b) => b.e[0].localeCompare(a.e[0]));
+  const top = evs[0];
+  if (top) {
+    const p = top.p, vd = verd(view(p));
+    $('primo').style.setProperty('--vc', `var(--v-${vd.k})`);
+    $('primo').innerHTML = `<p class="kick">In primo piano · ${fd(top.e[0])}</p><div class="pverd">${p.lane === 'gov' ? '<span class="pbadge gov">Governo</span>' : badge(p.party)}${vchip(vd)}</div><h2><button type="button" data-open="${esc(p.id)}">${esc(p.title)}</button></h2><p>${esc(top.e[1])}</p><span class="meta-p">${esc(p.who)} · passa a «${STN[top.e[3]]}» · <a href="${esc(p.s[top.e[2]].u)}" target="_blank" rel="noopener">${srcLbl(p.s[top.e[2]].l)}</a></span>`;
+  }
+  // il dato del giorno: ruota ogni giorno tra fatti calcolati dai dati
+  const vs = P.map((p) => view(p));
+  const facts = [];
+  const stale = vs.filter((v) => v.stale).sort((a, b) => b.days - a.days)[0];
+  if (stale) facts.push({ n: nf.format(stale.days), t: `giorni senza un atto: tanto è ferma «${stale.p.title}»`, id: stale.p.id });
+  const gov = vs.filter((v) => v.p.lane === 'gov'), govOk = gov.filter((v) => v.stage === 'att').length;
+  if (gov.length) facts.push({ n: `${govOk} su ${gov.length}`, t: 'promesse del governo che seguiamo sono già in vigore' });
+  const opp = vs.filter((v) => v.p.lane === 'party' && PT(v.p.party)?.area === 'opposizione'), oppNo = opp.filter((v) => v.stage === 'abb').length;
+  if (opp.length) facts.push({ n: `${oppNo} su ${opp.length}`, t: "proposte dell'opposizione respinte o sostituite dalla maggioranza" });
+  const fast = vs.filter((v) => v.stage === 'att').map((v) => { const s = segs(v.p); return { v, d: s.length ? Math.round((s.at(-1).a - s[0].a) / DAY) : 0 }; }).filter((x) => x.d > 0).sort((a, b) => a.d - b.d)[0];
+  if (fast) facts.push({ n: nf.format(fast.d), t: `giorni dal primo atto all'entrata in vigore: la più rapida è «${fast.v.p.title}»`, id: fast.v.p.id });
+  const ann = vs.filter((v) => v.stage === 'ann');
+  if (ann.length) facts.push({ n: String(ann.length), t: `promess${ann.length === 1 ? 'a è' : 'e sono'} ancora solo parole: nessun atto formale` });
+  const nSrc = new Set(P.flatMap((p) => p.s.map((s) => s.u))).size;
+  facts.push({ n: nf.format(nSrc), t: 'fonti collegate alle schede, tra atti ufficiali e articoli di stampa' });
+  const f = facts[Math.floor(today / DAY) % facts.length];
+  $('dato').innerHTML = `<p class="kick">Il dato del giorno</p><b>${esc(f.n)}</b><p>${esc(f.t)}</p>${f.id ? `<button type="button" data-open="${esc(f.id)}">Apri la scheda</button>` : '<a href="/partiti/" style="color:inherit">Vedi i verdetti per partito</a>'}`;
+  // striscia dei partiti
+  $('pstrip').innerHTML = '<span class="lbl">Le promesse di:</span><a href="/partiti/governo/"><span class="pbadge gov">Governo</span>Meloni</a>' + PARTY_ORDER.filter((k) => P.some((p) => p.party === k)).map((k) => `<a href="/partiti/${esc(k.toLowerCase())}/">${badge(k)}${esc((PT(k)?.leader || k).replace(/^(\S+) (\S+)( e (\S+) (\S+))?$/, (m, a, b, c, d, e) => c ? b + ' e ' + e : b))}</a>`).join('');
 }
 function renderHero() {
   const list = shown(), n = list.length;
@@ -203,14 +242,16 @@ function segs(p) {
   out.forEach((o, i) => { o.b = i < out.length - 1 ? out[i + 1].a : today; o.days = Math.max(0, Math.round((o.b - o.a) / DAY)); });
   return out;
 }
+let ganttAll = false;
 function renderGantt() {
   const span = GANTT_END - START, x = (d) => +((d - START) / span * 100).toFixed(2);
   const yrs = [2023, 2024, 2025, 2026, 2027];
-  const list = P.map((p) => view(p, today)).filter(matches).sort((a, b) => (segs(a.p)[0]?.a || 0) - (segs(b.p)[0]?.a || 0));
+  const all = P.map((p) => view(p, today)).filter(matches).sort((a, b) => (segs(a.p)[0]?.a || 0) - (segs(b.p)[0]?.a || 0));
+  const list = ganttAll ? all : all.slice(0, 12);
   $('gantt').innerHTML = `<div class="gax"><span></span><div>${yrs.map((y) => `<span style="left:${x(new Date(y, 0, 1))}%">${y}</span>`).join('')}</div></div>` + (list.length ? list.map((v) => {
     const p = v.p, sg = segs(p);
     return `<button class="gr" data-id="${esc(p.id)}"><span class="gl">${hl(p.title)}<small>${p.lane === 'gov' ? 'Governo' : esc(p.party)} · ${STN[p.stage]}</small></span><span class="gt">${sg.map((o) => `<i style="left:${x(o.a)}%;width:${(x(o.b) - x(o.a)).toFixed(2)}%;background:${STC[o.k]}" title="${STN[o.k]} · ${dur(o.days)}"></i>`).join('')}<span class="now" style="left:${x(today)}%"></span><span class="end" style="left:${x(END_LEG)}%"></span></span></button>`;
-  }).join('') : '<p class="empty">Nessuna promessa con questi filtri.</p>');
+  }).join('') : '<p class="empty">Nessuna promessa con questi filtri.</p>') + (all.length > 12 ? `<button class="chip gantt-more" type="button" id="gmore">${ganttAll ? 'Mostra meno' : `Mostra tutte (${all.length})`}</button>` : '');
 }
 
 // ---------- scheda ----------
@@ -253,10 +294,11 @@ function open(id) {
   const order = readingOrder().map((v) => v.p.id), pos = order.indexOf(id);
   const mk = { ok: '✓', no: '✕', half: '', todo: '' };
   const txt = encodeURIComponent(`${p.title}: ${STN[p.stage]}`), u = encodeURIComponent(shareUrl(p.id));
-  $('panel').innerHTML = `<div class="ph"><span class="when phd">${p.lane === 'gov' ? '<span class="pbadge gov">Governo</span>' : badge(p.party)} <span>${esc(p.who.split(' · ')[p.lane === 'gov' ? 1 : 0])} · ${esc(p.tema)}</span></span><span class="pnav">${pos >= 0 ? `<button class="x" data-nav="-1" aria-label="Promessa precedente" ${order.length < 2 ? 'disabled' : ''}>‹</button><span class="when">${pos + 1}/${order.length}</span><button class="x" data-nav="1" aria-label="Promessa successiva" ${order.length < 2 ? 'disabled' : ''}>›</button>` : ''}<button class="x" id="cl" aria-label="Chiudi">×</button></span></div>
+  $('panel').innerHTML = `<div class="ph"><span class="when phd"><a href="/partiti/${pslug(p)}/" title="Tutte le promesse">${p.lane === 'gov' ? '<span class="pbadge gov">Governo</span>' : badge(p.party)}</a> <span>${esc(p.who.split(' · ')[p.lane === 'gov' ? 1 : 0])} · ${esc(p.tema)}</span></span><span class="pnav">${pos >= 0 ? `<button class="x" data-nav="-1" aria-label="Promessa precedente" ${order.length < 2 ? 'disabled' : ''}>‹</button><span class="when">${pos + 1}/${order.length}</span><button class="x" data-nav="1" aria-label="Promessa successiva" ${order.length < 2 ? 'disabled' : ''}>›</button>` : ''}<button class="x" id="cl" aria-label="Chiudi">×</button></span></div>
   <h2 id="ptitle">${esc(p.title)}</h2>
+  <div class="pverd">${vchip(verd(view(p)), true)}<small>Verdetto di oggi · <a href="/partiti/">come leggiamo i verdetti</a></small></div>
   <blockquote class="q">${p.para ? '<span class="when">Sintesi della promessa:</span> ' + esc(p.quote) : '«' + esc(p.quote) + '»'}<small><a href="${esc(p.src.u)}" target="_blank" rel="noopener">${esc(p.src.t)}</a></small></blockquote>
-  <div class="st"><span class="tag" style="background:${st.c};color:var(--bg);font-weight:600">${st.n}</span>${stale ? `<span class="tag hot">Nessun atto da ${days} giorni</span>` : ''}${p.tags.map((t) => `<span class="tag">${esc(t)}</span>`).join('')}</div>
+  <div class="st"><span class="tag" style="background:${st.c};color:var(--bg);font-weight:600">${st.n}</span>${p.tags.map((t) => `<span class="tag">${esc(t)}</span>`).join('')}</div>
   <div class="pact">${supBtn('promise', p.id, true)}<button class="ghost" id="share" type="button">Condividi</button><button class="ghost" id="embed" type="button" title="Copia il codice per mostrare questa scheda su un altro sito">Incorpora</button></div>
   <p class="shr">Oppure su <a href="https://wa.me/?text=${txt}%20${u}" target="_blank" rel="noopener">WhatsApp</a> · <a href="https://t.me/share/url?url=${u}&text=${txt}" target="_blank" rel="noopener">Telegram</a> · <a href="https://x.com/intent/post?text=${txt}&url=${u}" target="_blank" rel="noopener">X</a>${A.api ? ' · Un wallet, un sostegno: mostriamo solo il totale.' : ''}</p>
   ${lifeHtml(p)}
@@ -264,14 +306,12 @@ function open(id) {
   <div class="sec"><h3>Cronologia</h3><ol class="tl">${p.ev.slice().reverse().map(([d, t, k, s]) => `<li${s ? ` style="--dot:${STC[s]}"` : ''}><time>${fd(d)}${s ? ` · ${STN[s]}` : ''}</time>${esc(t)} <a href="${esc(p.s[k].u)}" target="_blank" rel="noopener">${srcLbl(p.s[k].l)}</a></li>`).join('')}</ol></div>
   ${impHtml(p)}
   <div class="sec"><h3>Fonti della scheda</h3><ol style="padding-left:20px;margin:0;font-size:14px">${p.s.map((s) => `<li><span class="lv lv${s.l}" title="${s.l === 'A' ? 'Fonte primaria: atto ufficiale o dato istituzionale' : 'Fonte secondaria: testata o organizzazione'}">${s.l === 'A' ? 'Primaria' : 'Stampa'}</span> <a href="${esc(s.u)}" target="_blank" rel="noopener">${esc(s.t)}</a></li>`).join('')}</ol></div>
-  <div class="sec" id="pnews" hidden></div>
   ${repliesHtml(p)}
   <div class="rev"><b>Stato della verifica:</b> fonti raccolte e collegate · revisione umana 0/2 · non ancora "Verificata". <button class="lnk" id="rep" type="button">Hai trovato un errore o una fonte nuova? Segnalalo</button></div>`;
   const ov = $('ov');
   if (!ov.classList.contains('open')) { ov.classList.add('open'); ov.setAttribute('aria-hidden', 'false'); document.body.style.overflow = 'hidden'; }
   $('panel').scrollTop = 0;
   $('ptitle').setAttribute('tabindex', '-1'); $('ptitle').focus({ preventScroll: true });
-  pressFor(id);
 }
 
 function close(clearHash) {
@@ -484,30 +524,6 @@ async function moderate(id, action, reason) {
 
 // ---------- novità ----------
 let nvN = 10;
-// ---------- dalla stampa ----------
-const ST_NEWS = { home: [], byP: {} };
-const relT = (iso) => { const d = new Date(iso), h = Math.round((Date.now() - d) / 36e5); return h < 1 ? 'adesso' : h < 24 ? `${h} h fa` : fd(iso.slice(0, 10)); };
-function dsItem(n, admin) {
-  const chips = n.promises.map((id) => { const p = P.find((x) => x.id === id); return p ? `<button type="button" class="dsp" data-open="${esc(id)}">${p.lane === 'gov' ? '<span class="pbadge gov">Governo</span>' : badge(p.party)} ${esc(p.title)}</button>` : ''; }).join('');
-  return `<li><span class="when"><b>${esc(n.source)}</b> · ${relT(n.date)}</span><a href="${esc(n.url)}" target="_blank" rel="noopener">${esc(n.title)}</a>${chips ? `<span class="dsps">${chips}</span>` : ''}${admin ? `<button class="lnk" type="button" data-hide="${esc(n.url)}">Nascondi</button>` : ''}</li>`;
-}
-async function loadPress() {
-  if (!A.api) return;
-  try { const r = await api('GET', '/api/news?n=12'); ST_NEWS.home = r.items; } catch { ST_NEWS.home = []; }
-  $('dalla-stampa').hidden = !ST_NEWS.home.length;
-  $('ds').innerHTML = ST_NEWS.home.map((n) => dsItem(n)).join('');
-  if (ST_NEWS.home.length) $('dsupd').textContent = 'Ultimo titolo: ' + relT(ST_NEWS.home[0].date);
-  if (A.me.isAdmin) $('ads').innerHTML = ST_NEWS.home.map((n) => dsItem(n, true)).join('');
-}
-async function pressFor(id) {
-  const box = $('pnews'); if (!box || !A.api) return;
-  if (!ST_NEWS.byP[id]) { try { ST_NEWS.byP[id] = (await api('GET', '/api/news?n=5&p=' + encodeURIComponent(id))).items; } catch { ST_NEWS.byP[id] = []; } }
-  if (openId !== id || !$('pnews')) return;
-  const l = ST_NEWS.byP[id];
-  $('pnews').hidden = !l.length;
-  $('pnews').innerHTML = `<h3>Dalla stampa</h3><ul class="ds">${l.map((n) => `<li><span class="when"><b>${esc(n.source)}</b> · ${relT(n.date)}</span><a href="${esc(n.url)}" target="_blank" rel="noopener">${esc(n.title)}</a></li>`).join('')}</ul>`;
-}
-
 function renderNews() {
   const evs = P.flatMap((p) => p.ev.map((e) => ({ p, e }))).sort((a, b) => b.e[0].localeCompare(a.e[0]));
   $('nv').innerHTML = evs.slice(0, nvN).map(({ p, e }) => `<li><time>${fd(e[0])}</time><div><button type="button" data-open="${esc(p.id)}">${esc(p.title)}</button>${e[3] ? `<span class="stg" style="background:${STC[e[3]]}">${STN[e[3]]}</span>` : ''}<p>${esc(e[1])} <a href="${esc(p.s[e[2]].u)}" target="_blank" rel="noopener" class="when">${srcLbl(p.s[e[2]].l)}</a></p><span class="who">${p.lane === 'gov' ? 'Governo' : esc(p.who)}</span></div></li>`).join('');
@@ -637,7 +653,7 @@ async function boot() {
   renderEffects();
   $('ptema').innerHTML = '<option value="">Tutti i temi</option>' + TEMI.map((t) => `<option>${t}</option>`).join('');
   $('pst').innerHTML = PST.map((p, i) => `<span class="tag">${i + 1}. <b>${p.n}</b> · ${p.d}</span>`).join('');
-  syncControls(); renderAll(); renderProps(); renderNews(); hit('home'); route();
+  syncControls(); renderAll(); renderFront(); renderProps(); renderNews(); hit('home'); route();
   bind();
   // backend: se non risponde il sito resta leggibile
   try {
@@ -648,7 +664,6 @@ async function boot() {
     await loadMine();
     pendingHits.splice(0).forEach(hit);
     await loadAdmin();
-    loadPress();
   } catch { A.api = false; }
   renderWallet(); renderAll(); renderProps(); if (openId) open(openId);
 }
@@ -663,6 +678,7 @@ function bind() {
   $('tema').addEventListener('change', (e) => setFilter({ tema: e.target.value }));
   $('scmode').addEventListener('click', (e) => { const b = e.target.closest('[data-m]'); if (!b) return; scMode = b.dataset.m; document.querySelectorAll('#scmode [data-m]').forEach((x) => x.setAttribute('aria-pressed', x.dataset.m === scMode)); renderScore(); });
   $('nlform').addEventListener('submit', subscribe);
+  $('apertura').addEventListener('click', (e) => { if (e.target.closest('#figstale')) { setFilter({ stale: !S.stale }); document.getElementById('board').scrollIntoView({ behavior: reduced ? 'auto' : 'smooth' }); return; } const b = e.target.closest('[data-open]'); if (b) location.hash = 'p-' + b.dataset.open; });
   $('effs').addEventListener('click', (e) => { const b = e.target.closest('[data-open]'); if (b) location.hash = 'p-' + b.dataset.open; });
   $('board').addEventListener('click', (e) => {
     if (e.target.id === 'reset') { setFilter({ q: '', lane: 'all', party: '', tema: '', stale: false }); $('q').focus(); return; }
@@ -670,7 +686,7 @@ function bind() {
     const m = e.target.closest('[data-more]'); if (m) { const k = m.dataset.more; openCols.has(k) ? openCols.delete(k) : openCols.add(k); renderBoard(); if (!openCols.has(k)) document.querySelector(`#cols [data-more="${k}"]`)?.closest('.colm')?.scrollIntoView({ block: 'nearest' }); return; }
     const c = e.target.closest('.card'); if (c) location.hash = 'p-' + c.dataset.id;
   });
-  $('gantt').addEventListener('click', (e) => { const c = e.target.closest('.gr'); if (c) location.hash = 'p-' + c.dataset.id; });
+  $('gantt').addEventListener('click', (e) => { if (e.target.id === 'gmore') { ganttAll = !ganttAll; renderGantt(); return; } const c = e.target.closest('.gr'); if (c) location.hash = 'p-' + c.dataset.id; });
   const pickRow = (row) => { const k = row.dataset.k; if (row.dataset.t) { setFilter({ tema: S.tema === row.dataset.t ? '' : row.dataset.t }); } else { const same = S.party === k; setFilter({ party: same ? '' : k, lane: same ? 'all' : (k === 'gov' ? 'gov' : 'party') }); } document.getElementById('board').scrollIntoView({ behavior: reduced ? 'auto' : 'smooth' }); };
   $('sc').addEventListener('click', (e) => { const r = e.target.closest('tr.row'); if (r) pickRow(r); });
   $('sc').addEventListener('keydown', (e) => { const r = e.target.closest('tr.row'); if (r && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); pickRow(r); } });
@@ -724,19 +740,7 @@ function bind() {
   });
   // novità, segnalazioni, pannello
   $('nv').addEventListener('click', (e) => { const b = e.target.closest('[data-open]'); if (b) location.hash = 'p-' + b.dataset.open; });
-  $('ds').addEventListener('click', (e) => { const b = e.target.closest('[data-open]'); if (b) location.hash = 'p-' + b.dataset.open; });
   $('nvmore').addEventListener('click', () => { nvN += 10; renderNews(); });
-  $('dssync').addEventListener('click', async (e) => {
-    const b = e.currentTarget; b.disabled = true; $('dsrep').textContent = 'Aggiornamento…';
-    try { const r = await api('POST', '/api/admin/news/sync', {}); $('dsrep').textContent = r.report.map((x) => `${x.source}: ${x.error ? 'errore' : '+' + x.saved}`).join(' · '); ST_NEWS.byP = {}; await loadPress(); }
-    catch (err) { $('dsrep').textContent = 'Non riuscito: ' + err.message; }
-    b.disabled = false;
-  });
-  $('ads').addEventListener('click', async (e) => {
-    const b = e.target.closest('[data-hide]'); if (!b) return;
-    b.disabled = true;
-    try { await api('POST', '/api/admin/news/hide', { url: b.dataset.hide }); toast('Titolo nascosto'); ST_NEWS.byP = {}; await loadPress(); } catch (err) { toast('Non riuscito: ' + err.message); b.disabled = false; }
-  });
   $('repgen').addEventListener('click', () => reportDialog('generale'));
   $('rform').addEventListener('submit', submitReport);
   $('rdlg').addEventListener('click', (e) => { if (e.target === $('rdlg') || e.target.closest('[data-close]')) $('rdlg').close(); });

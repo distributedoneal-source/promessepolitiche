@@ -23,12 +23,12 @@
     Promesse Politiche
   </a>
   <span class="beta" id="beta">Beta · in revisione</span>
-  <nav aria-label="Sezioni"><a href="#board">Board</a><a href="#novita">Novità</a><a href="#pagella">Pagella</a><a href="#dalla-stampa">Stampa</a><a href="#tempo">Tempi</a><a href="#proposte">Proposte</a><a href="/quiz/">Quiz</a><a href="/guida/">Guida</a><a href="#pannello" id="navadmin" hidden>Pannello</a></nav>
+  <nav aria-label="Sezioni"><a href="#novita">Novità</a><a href="#board">Board</a><a href="#pagella">Pagella</a><a href="/partiti/">Partiti</a><a href="#tempo">Tempi</a><a href="#proposte">Proposte</a><a href="/quiz/">Quiz</a><a href="/guida/">Guida</a><a href="#pannello" id="navadmin" hidden>Pannello</a></nav>
   <button class="wbtn" id="wbtn" type="button" hidden><span class="wdot" aria-hidden="true"></span><span id="wlabel">Collega wallet</span></button>
 </header>
 
 <main>
-<section class="band wrap" id="board">
+<section class="band wrap" id="apertura">
   <div class="hero">
     <div>
       <p class="kick" id="kick">Dalla parola alla legge</p>
@@ -37,6 +37,30 @@
     </div>
     <div class="figs" id="figs"></div>
   </div>
+  <div class="apertura" id="apert">
+    <article class="primo" id="primo"></article>
+    <aside class="dato" id="dato" aria-label="Il dato del giorno"></aside>
+  </div>
+  <div class="pstrip" id="pstrip"></div>
+</section>
+
+<section class="band wrap" id="novita">
+  <div class="nvh"><h2 class="h2">Cosa è cambiato</h2><a class="ghost" href="/feed.xml" type="application/rss+xml">Feed RSS</a></div>
+  <p class="sub">Gli ultimi passi avanti, stop e bocciature, ciascuno con la sua fonte. Tocca un titolo per aprire la scheda.</p>
+  <ol class="nv" id="nv"></ol>
+  <button class="chip" id="nvmore" type="button">Mostra altri</button>
+  <form class="nl" id="nlform" novalidate>
+    <div><b>Ogni lunedì, cosa è cambiato.</b><span>Una email breve con i passi avanti e gli stop della settimana, con le fonti. Niente altro.</span></div>
+    <label class="sr" for="nl-email">Email</label><input id="nl-email" type="email" placeholder="La tua email" autocomplete="email" required>
+    <input id="nl-web" tabindex="-1" autocomplete="off" class="hp" aria-hidden="true">
+    <button class="send" type="submit">Iscriviti</button>
+    <label class="chk nlc"><input type="checkbox" id="nl-ok"><span>Acconsento a ricevere la newsletter. Mi posso cancellare da ogni email (<a href="/privacy/">privacy</a>).</span></label>
+    <p class="msg" id="nlmsg" role="status"></p>
+  </form>
+</section>
+
+<section class="band wrap" id="board">
+  <div class="nvh"><h2 class="h2">La board</h2><a class="ghost" href="/partiti/">Verdetti per partito</a></div>
 
   <div class="tools" role="search">
     <label class="search"><span class="sr">Cerca</span>
@@ -58,26 +82,7 @@
   <div class="board" id="cols"></div>
 </section>
 
-<section class="band wrap" id="novita">
-  <div class="nvh"><h2 class="h2">Cosa è cambiato</h2><a class="ghost" href="/feed.xml" type="application/rss+xml">Feed RSS</a></div>
-  <p class="sub">Gli ultimi passi avanti, stop e bocciature, ciascuno con la sua fonte. Tocca un titolo per aprire la scheda.</p>
-  <ol class="nv" id="nv"></ol>
-  <button class="chip" id="nvmore" type="button">Mostra altri</button>
-  <form class="nl" id="nlform" novalidate>
-    <div><b>Ogni lunedì, cosa è cambiato.</b><span>Una email breve con i passi avanti e gli stop della settimana, con le fonti. Niente altro.</span></div>
-    <label class="sr" for="nl-email">Email</label><input id="nl-email" type="email" placeholder="La tua email" autocomplete="email" required>
-    <input id="nl-web" tabindex="-1" autocomplete="off" class="hp" aria-hidden="true">
-    <button class="send" type="submit">Iscriviti</button>
-    <label class="chk nlc"><input type="checkbox" id="nl-ok"><span>Acconsento a ricevere la newsletter. Mi posso cancellare da ogni email (<a href="/privacy/">privacy</a>).</span></label>
-    <p class="msg" id="nlmsg" role="status"></p>
-  </form>
-</section>
 
-<section class="band wrap" id="dalla-stampa" hidden>
-  <div class="nvh"><h2 class="h2">Dalla stampa</h2><span class="when" id="dsupd"></span></div>
-  <p class="sub">I titoli delle testate che seguiamo (Pagella Politica, ANSA, Il Post, Open) sulle promesse della board, aggiornati ogni ora. Mostriamo solo titolo e link: per leggere si va sul sito della testata.</p>
-  <ul class="ds" id="ds"></ul>
-</section>
 
 <section class="band wrap" id="effetti">
   <h2 class="h2">Gli effetti, in numeri</h2>
@@ -184,7 +189,6 @@
     <div class="dbox"><h3>Schede più viste</h3><ol class="toplist" id="toppaths"></ol></div>
     <div class="dbox"><h3>Da dove arrivano</h3><ol class="toplist" id="toprefs"></ol></div>
   </div>
-  <div class="dbox"><h3>Dalla stampa</h3><p class="when" style="margin:0 0 8px">I feed si aggiornano da soli ogni ora. Puoi forzare l'aggiornamento o nascondere un titolo collegato male.</p><button class="chip" id="dssync" type="button">Aggiorna ora</button> <span class="when" id="dsrep"></span><ul class="ds" id="ads"></ul></div>
   <div class="dbox"><h3>Segnalazioni aperte</h3><div id="reps"></div></div>
   <div class="dash2">
     <div class="dbox"><h3>Repliche da verificare</h3><div id="arepl"></div></div>
