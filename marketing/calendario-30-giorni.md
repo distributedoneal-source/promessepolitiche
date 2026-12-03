@@ -75,7 +75,7 @@ Fonti e cronologia: https://promessepolitiche.netlify.app/p/pensioni-minime/
 Immagine: `social/_riepilogo.png`
 
 ```
-38 promesse seguite dalla parola alla legge. Questa settimana: le schede aggiornate e le novità sono su https://promessepolitiche.netlify.app/#novita
+43 promesse seguite dalla parola alla legge. Questa settimana: le schede aggiornate e le novità sono su https://promessepolitiche.netlify.app/#novita
 Quanto ne sai? Prova il quiz: https://promessepolitiche.netlify.app/quiz/
 ```
 
@@ -150,7 +150,7 @@ Fonti e cronologia: https://promessepolitiche.netlify.app/p/piano-casa/
 Immagine: `social/_riepilogo.png`
 
 ```
-38 promesse seguite dalla parola alla legge. Questa settimana: le schede aggiornate e le novità sono su https://promessepolitiche.netlify.app/#novita
+43 promesse seguite dalla parola alla legge. Questa settimana: le schede aggiornate e le novità sono su https://promessepolitiche.netlify.app/#novita
 Quanto ne sai? Prova il quiz: https://promessepolitiche.netlify.app/quiz/
 ```
 
@@ -225,7 +225,7 @@ Fonti e cronologia: https://promessepolitiche.netlify.app/p/congedo-paritario/
 Immagine: `social/_riepilogo.png`
 
 ```
-38 promesse seguite dalla parola alla legge. Questa settimana: le schede aggiornate e le novità sono su https://promessepolitiche.netlify.app/#novita
+43 promesse seguite dalla parola alla legge. Questa settimana: le schede aggiornate e le novità sono su https://promessepolitiche.netlify.app/#novita
 Quanto ne sai? Prova il quiz: https://promessepolitiche.netlify.app/quiz/
 ```
 
@@ -300,7 +300,7 @@ Fonti e cronologia: https://promessepolitiche.netlify.app/p/codice-strada/
 Immagine: `social/_riepilogo.png`
 
 ```
-38 promesse seguite dalla parola alla legge. Questa settimana: le schede aggiornate e le novità sono su https://promessepolitiche.netlify.app/#novita
+43 promesse seguite dalla parola alla legge. Questa settimana: le schede aggiornate e le novità sono su https://promessepolitiche.netlify.app/#novita
 Quanto ne sai? Prova il quiz: https://promessepolitiche.netlify.app/quiz/
 ```
 

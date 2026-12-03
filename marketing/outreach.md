@@ -5,7 +5,7 @@
 **Oggetto:** Tracker delle promesse politiche: dati aperti e schede da incorporare
 
 Buongiorno [nome],
-le scrivo perché segue [tema/rubrica]. Abbiamo costruito Promesse Politiche (https://promessepolitiche.netlify.app), che segue 38 promesse del governo, dei ministri e dei leader di nove partiti, fase per fase, con l'atto ufficiale di ogni passaggio.
+le scrivo perché segue [tema/rubrica]. Abbiamo costruito Promesse Politiche (https://promessepolitiche.netlify.app), che segue 43 promesse del governo, dei ministri e dei leader di nove partiti, fase per fase, con l'atto ufficiale di ogni passaggio.
 
 Tre cose che potrebbero esserle utili:
 - ogni scheda ha un widget gratuito da incorporare negli articoli, che si aggiorna da solo;

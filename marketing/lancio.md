@@ -4,7 +4,7 @@ Link: https://promessepolitiche.netlify.app — sostituire con il dominio defini
 
 ## X · thread
 1/
-Che fine hanno fatto le promesse? Ne seguiamo 38, del governo, dei ministri e dei leader di nove partiti, come una pipeline: annunciata, formalizzata, in iter, approvata, attuata o abbandonata. Ogni passaggio ha la sua fonte.
+Che fine hanno fatto le promesse? Ne seguiamo 43, del governo, dei ministri e dei leader di nove partiti, come una pipeline: annunciata, formalizzata, in iter, approvata, attuata o abbandonata. Ogni passaggio ha la sua fonte.
 https://promessepolitiche.netlify.app
 
 2/
@@ -18,7 +18,7 @@ Per ogni promessa c'è la tempistica completa, fase per fase. E poi un quiz, e u
 
 ## Telegram e WhatsApp
 Che fine hanno fatto le promesse?
-Le abbiamo messe in fila come una pipeline: annunciata, formalizzata, in Parlamento, approvata, attuata o abbandonata. 38 promesse del governo, dei ministri e dei leader di nove partiti, con fonti ufficiali, cronologia ed effetti misurati.
+Le abbiamo messe in fila come una pipeline: annunciata, formalizzata, in Parlamento, approvata, attuata o abbandonata. 43 promesse del governo, dei ministri e dei leader di nove partiti, con fonti ufficiali, cronologia ed effetti misurati.
 Prova anche il quiz: sai a che punto sono?
 👉 https://promessepolitiche.netlify.app
 
@@ -35,7 +35,7 @@ https://promessepolitiche.netlify.app
 ## Instagram (carosello)
 Immagini: `social/_riepilogo.png`, poi 4-5 schede (consigliate: ponte, irpef-33, legge-cinema, quota-41, nucleare).
 Didascalia:
-38 promesse politiche, seguite dalla parola alla legge. Quante sono diventate realtà? Scorri, poi trova tutte le fonti al link in bio.
+43 promesse politiche, seguite dalla parola alla legge. Quante sono diventate realtà? Scorri, poi trova tutte le fonti al link in bio.
 
 ## Threads
-Quanto tempo passa tra "lo faremo" e una legge in vigore? Abbiamo seguito 38 promesse, una per una, con le fonti. Il risultato in una board: https://promessepolitiche.netlify.app
+Quanto tempo passa tra "lo faremo" e una legge in vigore? Abbiamo seguito 43 promesse, una per una, con le fonti. Il risultato in una board: https://promessepolitiche.netlify.app

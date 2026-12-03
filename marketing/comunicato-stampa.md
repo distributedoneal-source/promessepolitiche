@@ -2,7 +2,7 @@
 
 **Nasce Promesse Politiche: le promesse dei politici seguite come una pipeline, dalla parola alla legge**
 
-*[Città], [data]* — È online Promesse Politiche (https://promessepolitiche.netlify.app), un sito indipendente che segue 38 promesse del governo, dei ministri e dei leader di nove partiti (FdI, Lega, FI, Noi Moderati, PD, M5S, AVS, Azione, Italia Viva) e le colloca in sei fasi: annunciata, formalizzata, in iter, approvata, attuata, abbandonata.
+*[Città], [data]* — È online Promesse Politiche (https://promessepolitiche.netlify.app), un sito indipendente che segue 43 promesse del governo, dei ministri e dei leader di nove partiti (FdI, Lega, FI, Noi Moderati, PD, M5S, AVS, Azione, Italia Viva) e le colloca in sei fasi: annunciata, formalizzata, in iter, approvata, attuata, abbandonata.
 
 Ogni cambio di fase è legato a un atto verificabile, come un disegno di legge depositato, un voto in aula o una pubblicazione in Gazzetta Ufficiale, e ogni passaggio riporta la fonte. Le promesse ferme da più di sei mesi sono evidenziate. Per quelle in vigore, il sito segue nel tempo indicatori ufficiali, come la pressione fiscale Istat o i dati del Viminale, precisando ogni volta che un indicatore non prova da solo l'effetto di una riforma.
 
