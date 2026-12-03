@@ -28,6 +28,7 @@ const STC = Object.fromEntries(STAGES.map((x) => [x.k, x.c]));
 const STN = Object.fromEntries(STAGES.map((x) => [x.k, x.n]));
 const si = (k) => STAGES.findIndex((s) => s.k === k);
 let PARTITI = [], PARTY_ORDER = ['FdI', 'Lega', 'FI', 'NM', 'PD', 'M5S', 'AVS', 'Azione', 'IV'];
+const srcLbl = (l) => l === 'A' ? 'fonte ufficiale' : 'fonte stampa';
 const PT = (k) => PARTITI.find((x) => x.k === k);
 // badge del partito: logo ufficiale se caricato in public/loghi, altrimenti sigla su colore del partito
 function badge(k, big) {
@@ -133,7 +134,7 @@ const sub = (p) => { const w = p.who.split(' · ')[p.lane === 'gov' ? 1 : 0] || 
 function card(v) {
   const p = v.p, i = si(v.stage), out = v.stage === 'abb';
   const dots = STAGES.slice(0, 5).map((s, j) => `<i class="${(out ? j <= 1 : j <= i) ? 'on' : ''}"></i>`).join('');
-  const lane = p.lane === 'gov' ? '<b>Governo</b>' : badge(p.party);
+  const lane = p.lane === 'gov' ? '<span class="pbadge gov">Governo</span>' : badge(p.party);
   const tags = (v.stale ? [`<span class="tag hot">Nessun atto da ${v.days} giorni</span>`] : [])
     .concat(p.tags.map((t) => `<span class="tag">${esc(t)}</span>`))
     .concat(p.imp && p.imp.ind ? [`<span class="tag" style="background:var(--ink);color:var(--bg)">Effetto: ${esc(p.imp.st.toLowerCase())}</span>`] : []).join('');
@@ -141,12 +142,14 @@ function card(v) {
   const sp = A.api && (n || mine) ? `<span class="sp ${mine ? 'mine' : ''}" title="${mine ? 'Hai sostenuto questa promessa' : 'Sostegni'}">${mine ? '♥' : '♡'} ${nf.format(n)}</span>` : '';
   return `<button class="card" data-id="${esc(p.id)}" style="view-transition-name:c-${esc(p.id)}" aria-label="${esc(p.title)}, ${STN[v.stage]}"><span class="lane">${lane}${sub(p) ? `<span>${esc(sub(p))}</span>` : ''}</span><h4>${hl(p.title)}</h4><span class="dots ${out ? 'out' : ''}" aria-hidden="true">${dots}</span>${tags ? `<span class="tags">${tags}</span>` : ''}<span class="meta"><span class="when">${v.stage === 'ann' ? 'Annunciata' : 'Ultimo atto'}: ${fd(v.act)}</span>${sp}</span></button>`;
 }
+let DATA_UPD = '';
+const COLMAX = 5, openCols = new Set();
 function renderBoard() {
   const list = shown();
   const cols = $('cols');
   cols.innerHTML = STAGES.map((s) => {
     const cs = list.filter((v) => v.stage === s.k);
-    return `<section class="colm" style="--sc:${s.c}" aria-label="${s.n}: ${cs.length}"><div class="colh"><h3>${s.n}<i>${cs.length}</i></h3><p>${s.d}</p></div>${cs.length ? cs.map(card).join('') : '<p class="empty">Nessuna promessa in questa fase.</p>'}</section>`;
+    return `<section class="colm" style="--sc:${s.c}" aria-label="${s.n}: ${cs.length}"><div class="colh"><h3>${s.n}<i>${cs.length}</i></h3><p>${s.d}</p></div>${cs.length ? cs.slice(0, openCols.has(s.k) ? 99 : COLMAX).map(card).join('') + (cs.length > COLMAX ? `<button class="more" type="button" data-more="${s.k}">${openCols.has(s.k) ? 'Mostra meno' : `Mostra tutte (${cs.length})`}</button>` : '') : '<p class="empty">Nessuna promessa in questa fase.</p>'}</section>`;
   }).join('');
   cols.classList.toggle('empty-all', !list.length);
   const all = allViews();
@@ -159,13 +162,13 @@ function renderHero() {
   const att = c((v) => v.stage === 'att'), mid = c((v) => ['for', 'iter', 'app'].includes(v.stage)), abb = c((v) => v.stage === 'abb'), ann = c((v) => v.stage === 'ann'), stale = c((v) => v.stale);
   const ridim = c((v) => v.stage === 'att' && v.p.tags.some((t) => /idimension|parzial|solo/i.test(t)));
   const when = '';
-  $('kick').textContent = 'Dalla parola alla legge';
-  $('headline').textContent = n ? `${when}${n} promess${n > 1 ? 'e' : 'a'}, ${att} attuat${att === 1 ? 'a' : 'e'}, ${mid} a metà strada, ${abb} respint${abb === 1 ? 'a' : 'e'} o bocciat${abb === 1 ? 'a' : 'e'}` + (ann ? `, ${ann} mai partit${ann > 1 ? 'e' : 'a'}` : '') : `${when}Nessuna promessa con questi filtri`;
+  $('kick').textContent = 'Dalla parola alla legge' + (DATA_UPD ? ` · dati aggiornati al ${fd(DATA_UPD)}` : '');
+  $('headline').innerHTML = n ? `${n} promess${n > 1 ? 'e' : 'a'}. <em>${att} ${att === 1 ? 'è diventata' : 'sono diventate'} realtà${ridim ? `, ${ridim} solo in parte` : ''}.</em>` : 'Nessuna promessa con questi filtri';
   const srcs = list.flatMap((v) => v.p.s), prim = srcs.filter((s) => s.l === 'A').length;
   const sup = list.reduce((a, v) => a + cnt('promise', v.p.id), 0);
   const figs = [
-    [n, 'promesse tracciate'],
-    [att, ridim ? `attuate, di cui ${ridim} solo in parte` : 'attuate'],
+    [mid, 'a metà strada'],
+    [abb, abb === 1 ? 'respinta o abbandonata' : 'respinte o abbandonate'],
     [stale, 'ferme da oltre 6 mesi', 'stale'],
     A.api && sup ? [nf.format(sup), 'sostegni dei cittadini'] : [`${prim}/${srcs.length}`, 'fonti primarie']
   ];
@@ -225,7 +228,7 @@ function impHtml(p) {
     const tg = d.target ? `<div class="ir tg"><span>Obiettivo</span><span class="tr"><i style="width:100%"></i></span><span>${esc(d.tl)}</span></div>` : '';
     return `<div class="ind"><h4>${esc(d.n)}</h4>${rows}${tg}</div>`;
   }).join('');
-  const fut = im.fut ? `<p style="margin:0 0 8px;font-size:15px">${esc(im.fut)}${im.fs != null ? ` <a href="${esc(p.s[im.fs].u)}" target="_blank" rel="noopener" class="when">fonte ${p.s[im.fs].l}</a>` : ''}</p>` : '';
+  const fut = im.fut ? `<p style="margin:0 0 8px;font-size:15px">${esc(im.fut)}${im.fs != null ? ` <a href="${esc(p.s[im.fs].u)}" target="_blank" rel="noopener" class="when">${srcLbl(p.s[im.fs].l)}</a>` : ''}</p>` : '';
   return `<div class="sec"><h3>Effetto · ${esc(im.st)}</h3><p class="when" style="margin:0 0 8px">Orizzonte di misura: ${esc(im.h)}</p>${fut}${inds}${im.nota ? `<p class="when" style="margin:0">${esc(im.nota)}</p>` : ''}</div>`;
 }
 function repliesHtml(p) {
@@ -250,7 +253,7 @@ function open(id) {
   const order = readingOrder().map((v) => v.p.id), pos = order.indexOf(id);
   const mk = { ok: '✓', no: '✕', half: '', todo: '' };
   const txt = encodeURIComponent(`${p.title}: ${STN[p.stage]}`), u = encodeURIComponent(shareUrl(p.id));
-  $('panel').innerHTML = `<div class="ph"><span class="when">${p.lane === 'gov' ? 'Corsia governo' : 'Corsia leader di partito'} · ${esc(p.tema)} · ${esc(p.who)}</span><span class="pnav">${pos >= 0 ? `<button class="x" data-nav="-1" aria-label="Promessa precedente" ${order.length < 2 ? 'disabled' : ''}>‹</button><span class="when">${pos + 1}/${order.length}</span><button class="x" data-nav="1" aria-label="Promessa successiva" ${order.length < 2 ? 'disabled' : ''}>›</button>` : ''}<button class="x" id="cl" aria-label="Chiudi">×</button></span></div>
+  $('panel').innerHTML = `<div class="ph"><span class="when phd">${p.lane === 'gov' ? '<span class="pbadge gov">Governo</span>' : badge(p.party)} <span>${esc(p.who.split(' · ')[p.lane === 'gov' ? 1 : 0])} · ${esc(p.tema)}</span></span><span class="pnav">${pos >= 0 ? `<button class="x" data-nav="-1" aria-label="Promessa precedente" ${order.length < 2 ? 'disabled' : ''}>‹</button><span class="when">${pos + 1}/${order.length}</span><button class="x" data-nav="1" aria-label="Promessa successiva" ${order.length < 2 ? 'disabled' : ''}>›</button>` : ''}<button class="x" id="cl" aria-label="Chiudi">×</button></span></div>
   <h2 id="ptitle">${esc(p.title)}</h2>
   <blockquote class="q">${p.para ? '<span class="when">Sintesi della promessa:</span> ' + esc(p.quote) : '«' + esc(p.quote) + '»'}<small><a href="${esc(p.src.u)}" target="_blank" rel="noopener">${esc(p.src.t)}</a></small></blockquote>
   <div class="st"><span class="tag" style="background:${st.c};color:var(--bg);font-weight:600">${st.n}</span>${stale ? `<span class="tag hot">Nessun atto da ${days} giorni</span>` : ''}${p.tags.map((t) => `<span class="tag">${esc(t)}</span>`).join('')}</div>
@@ -258,16 +261,16 @@ function open(id) {
   <p class="shr">Oppure su <a href="https://wa.me/?text=${txt}%20${u}" target="_blank" rel="noopener">WhatsApp</a> · <a href="https://t.me/share/url?url=${u}&text=${txt}" target="_blank" rel="noopener">Telegram</a> · <a href="https://x.com/intent/post?text=${txt}&url=${u}" target="_blank" rel="noopener">X</a>${A.api ? ' · Un wallet, un sostegno: mostriamo solo il totale.' : ''}</p>
   ${lifeHtml(p)}
   <div class="sec"><h3>Azioni concrete</h3><ul class="acts">${p.acts.map(([t, s]) => `<li class="${s}"><span aria-hidden="true">${mk[s]}</span><span>${esc(t)}<span class="when"> · ${{ ok: 'fatto', no: 'non riuscito', half: 'in parte', todo: 'da fare' }[s]}</span></span></li>`).join('')}</ul></div>
-  <div class="sec"><h3>Cronologia</h3><ol class="tl">${p.ev.slice().reverse().map(([d, t, k, s]) => `<li${s ? ` style="--dot:${STC[s]}"` : ''}><time>${fd(d)}${s ? ` · ${STN[s]}` : ''}</time>${esc(t)} <a href="${esc(p.s[k].u)}" target="_blank" rel="noopener">fonte ${p.s[k].l}</a></li>`).join('')}</ol></div>
+  <div class="sec"><h3>Cronologia</h3><ol class="tl">${p.ev.slice().reverse().map(([d, t, k, s]) => `<li${s ? ` style="--dot:${STC[s]}"` : ''}><time>${fd(d)}${s ? ` · ${STN[s]}` : ''}</time>${esc(t)} <a href="${esc(p.s[k].u)}" target="_blank" rel="noopener">${srcLbl(p.s[k].l)}</a></li>`).join('')}</ol></div>
   ${impHtml(p)}
-  <div class="sec"><h3>Fonti della scheda</h3><ol style="padding-left:20px;margin:0;font-size:14px">${p.s.map((s) => `<li><span class="lv">${s.l}</span> <a href="${esc(s.u)}" target="_blank" rel="noopener">${esc(s.t)}</a></li>`).join('')}</ol></div>
+  <div class="sec"><h3>Fonti della scheda</h3><ol style="padding-left:20px;margin:0;font-size:14px">${p.s.map((s) => `<li><span class="lv lv${s.l}" title="${s.l === 'A' ? 'Fonte primaria: atto ufficiale o dato istituzionale' : 'Fonte secondaria: testata o organizzazione'}">${s.l === 'A' ? 'Primaria' : 'Stampa'}</span> <a href="${esc(s.u)}" target="_blank" rel="noopener">${esc(s.t)}</a></li>`).join('')}</ol></div>
   <div class="sec" id="pnews" hidden></div>
   ${repliesHtml(p)}
   <div class="rev"><b>Stato della verifica:</b> fonti raccolte e collegate · revisione umana 0/2 · non ancora "Verificata". <button class="lnk" id="rep" type="button">Hai trovato un errore o una fonte nuova? Segnalalo</button></div>`;
   const ov = $('ov');
   if (!ov.classList.contains('open')) { ov.classList.add('open'); ov.setAttribute('aria-hidden', 'false'); document.body.style.overflow = 'hidden'; }
   $('panel').scrollTop = 0;
-  $('cl').focus();
+  $('ptitle').setAttribute('tabindex', '-1'); $('ptitle').focus({ preventScroll: true });
   pressFor(id);
 }
 
@@ -485,7 +488,7 @@ let nvN = 10;
 const ST_NEWS = { home: [], byP: {} };
 const relT = (iso) => { const d = new Date(iso), h = Math.round((Date.now() - d) / 36e5); return h < 1 ? 'adesso' : h < 24 ? `${h} h fa` : fd(iso.slice(0, 10)); };
 function dsItem(n, admin) {
-  const chips = n.promises.map((id) => { const p = P.find((x) => x.id === id); return p ? `<button type="button" class="dsp" data-open="${esc(id)}">${p.lane === 'gov' ? 'Governo' : badge(p.party)} ${esc(p.title)}</button>` : ''; }).join('');
+  const chips = n.promises.map((id) => { const p = P.find((x) => x.id === id); return p ? `<button type="button" class="dsp" data-open="${esc(id)}">${p.lane === 'gov' ? '<span class="pbadge gov">Governo</span>' : badge(p.party)} ${esc(p.title)}</button>` : ''; }).join('');
   return `<li><span class="when"><b>${esc(n.source)}</b> · ${relT(n.date)}</span><a href="${esc(n.url)}" target="_blank" rel="noopener">${esc(n.title)}</a>${chips ? `<span class="dsps">${chips}</span>` : ''}${admin ? `<button class="lnk" type="button" data-hide="${esc(n.url)}">Nascondi</button>` : ''}</li>`;
 }
 async function loadPress() {
@@ -507,7 +510,7 @@ async function pressFor(id) {
 
 function renderNews() {
   const evs = P.flatMap((p) => p.ev.map((e) => ({ p, e }))).sort((a, b) => b.e[0].localeCompare(a.e[0]));
-  $('nv').innerHTML = evs.slice(0, nvN).map(({ p, e }) => `<li><time>${fd(e[0])}</time><div><button type="button" data-open="${esc(p.id)}">${esc(p.title)}</button>${e[3] ? `<span class="stg" style="background:${STC[e[3]]}">${STN[e[3]]}</span>` : ''}<p>${esc(e[1])} <a href="${esc(p.s[e[2]].u)}" target="_blank" rel="noopener" class="when">fonte ${p.s[e[2]].l}</a></p><span class="who">${p.lane === 'gov' ? 'Governo' : esc(p.who)}</span></div></li>`).join('');
+  $('nv').innerHTML = evs.slice(0, nvN).map(({ p, e }) => `<li><time>${fd(e[0])}</time><div><button type="button" data-open="${esc(p.id)}">${esc(p.title)}</button>${e[3] ? `<span class="stg" style="background:${STC[e[3]]}">${STN[e[3]]}</span>` : ''}<p>${esc(e[1])} <a href="${esc(p.s[e[2]].u)}" target="_blank" rel="noopener" class="when">${srcLbl(p.s[e[2]].l)}</a></p><span class="who">${p.lane === 'gov' ? 'Governo' : esc(p.who)}</span></div></li>`).join('');
   $('nvmore').hidden = nvN >= evs.length;
 }
 
@@ -619,6 +622,7 @@ async function boot() {
     const r = await fetch('/data/promesse.json');
     const d = await r.json(); P = d.promesse; PARTITI = d.partiti || [];
     if (PARTITI.length) PARTY_ORDER = PARTITI.map((x) => x.k);
+    DATA_UPD = d.updated || '';
     if (d.updated) $('beta').textContent = `Beta · dati al ${fd(d.updated)}`;
   } catch { $('cols').innerHTML = '<p class="empty">Non è stato possibile caricare i dati. Ricarica la pagina.</p>'; return; }
   document.querySelector('meta[property="og:description"]')?.setAttribute('content', `Dalla parola alla legge: ${P.length} promesse seguite fase per fase, con fonti ufficiali, tempi ed effetti.`);
@@ -627,7 +631,7 @@ async function boot() {
   $('steps').innerHTML = STAGES.map((s) => `<li style="--sc:${s.c}"><i></i><span><b>${s.n}.</b> ${s.d}</span></li>`).join('');
   const seen = new Set(), all = P.flatMap((p) => p.s).filter((s) => !seen.has(s.u) && seen.add(s.u));
   $('srcn').textContent = `(${all.length})`;
-  $('srclist').innerHTML = all.map((s) => `<li><span class="lv">${s.l}</span> <a href="${esc(s.u)}" target="_blank" rel="noopener">${esc(s.t)}</a></li>`).join('');
+  $('srclist').innerHTML = all.map((s) => `<li><span class="lv lv${s.l}" title="${s.l === 'A' ? 'Fonte primaria: atto ufficiale o dato istituzionale' : 'Fonte secondaria: testata o organizzazione'}">${s.l === 'A' ? 'Primaria' : 'Stampa'}</span> <a href="${esc(s.u)}" target="_blank" rel="noopener">${esc(s.t)}</a></li>`).join('');
   $('f-tema').innerHTML = TEMI.map((t) => `<option>${t}</option>`).join('');
   $('tema').innerHTML = '<option value="">Tutti i temi</option>' + [...new Set(P.map((p) => p.tema))].sort((a, b) => a.localeCompare(b, 'it')).map((t) => `<option>${esc(t)}</option>`).join('');
   renderEffects();
@@ -663,6 +667,7 @@ function bind() {
   $('board').addEventListener('click', (e) => {
     if (e.target.id === 'reset') { setFilter({ q: '', lane: 'all', party: '', tema: '', stale: false }); $('q').focus(); return; }
     if (e.target.closest('#figstale')) return setFilter({ stale: !S.stale });
+    const m = e.target.closest('[data-more]'); if (m) { const k = m.dataset.more; openCols.has(k) ? openCols.delete(k) : openCols.add(k); renderBoard(); if (!openCols.has(k)) document.querySelector(`#cols [data-more="${k}"]`)?.closest('.colm')?.scrollIntoView({ block: 'nearest' }); return; }
     const c = e.target.closest('.card'); if (c) location.hash = 'p-' + c.dataset.id;
   });
   $('gantt').addEventListener('click', (e) => { const c = e.target.closest('.gr'); if (c) location.hash = 'p-' + c.dataset.id; });
