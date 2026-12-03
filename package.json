@@ -1,6 +1,6 @@
 {
   "name": "promesse-politiche",
-  "version": "0.7.0",
+  "version": "0.8.0",
   "private": true,
   "type": "module",
   "description": "Le promesse dei politici seguite come una pipeline: dalla parola alla legge, con fonti, tempi ed effetti.",
@@ -16,6 +16,7 @@
   },
   "dependencies": {
     "@fontsource/inter": "^5.3.0",
+    "@fontsource/source-serif-4": "^5.3.1",
     "@fontsource/space-grotesk": "^5.3.0",
     "@napi-rs/canvas": "^0.1.65",
     "pg": "^8.13.1"
