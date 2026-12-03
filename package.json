@@ -1,6 +1,6 @@
 {
   "name": "promesse-politiche",
-  "version": "0.6.0",
+  "version": "0.7.0",
   "private": true,
   "type": "module",
   "description": "Le promesse dei politici seguite come una pipeline: dalla parola alla legge, con fonti, tempi ed effetti.",
