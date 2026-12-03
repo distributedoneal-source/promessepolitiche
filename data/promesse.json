@@ -1,0 +1,2629 @@
+{
+ "updated": "2026-12-03",
+ "promesse": [
+  {
+   "id": "reddito",
+   "lane": "gov",
+   "who": "Governo · Coalizione FdI-Lega-FI-NM",
+   "title": "Sostituire il reddito di cittadinanza",
+   "quote": "Sostituzione dell'attuale reddito di cittadinanza con misure più efficaci di inclusione sociale",
+   "src": {
+    "t": "Programma \"Per l'Italia\", 11 agosto 2022",
+    "u": "https://fratelli-italia.it/programmacentrodestr",
+    "l": "A"
+   },
+   "stage": "att",
+   "act": "2024-01-01",
+   "tags": [],
+   "acts": [
+    [
+     "Abolire il reddito di cittadinanza (legge di bilancio 2023)",
+     "ok"
+    ],
+    [
+     "Istituire la misura sostitutiva (DL 48/2023)",
+     "ok"
+    ],
+    [
+     "Nuova misura in vigore dal 1° gennaio 2024",
+     "ok"
+    ]
+   ],
+   "ev": [
+    [
+     "2022-08-11",
+     "Promessa nel programma di coalizione.",
+     0,
+     "ann"
+    ],
+    [
+     "2023-05-04",
+     "Il DL 48/2023 istituisce l'Assegno di inclusione dal 1° gennaio 2024.",
+     1,
+     "app"
+    ],
+    [
+     "2023-07-03",
+     "Il decreto è convertito nella legge 85/2023.",
+     2
+    ],
+    [
+     "2024-01-01",
+     "L'Assegno di inclusione sostituisce il reddito di cittadinanza.",
+     1,
+     "att"
+    ]
+   ],
+   "imp": {
+    "st": "In misura",
+    "h": "Medio-lungo periodo",
+    "ind": [
+     {
+      "n": "Nuclei che ricevono l'Assegno di inclusione nel mese",
+      "pts": [
+       [
+        "giu 2026",
+        690000,
+        "690.000",
+        3
+       ]
+      ]
+     },
+     {
+      "n": "Persone in povertà assoluta (indicatore di contesto)",
+      "pts": [
+       [
+        "2024",
+        9.8,
+        "9,8%",
+        5
+       ],
+       [
+        "2025",
+        9.3,
+        "9,3%",
+        4
+       ]
+      ]
+     }
+    ],
+    "nota": "La povertà dipende da molti fattori (lavoro, prezzi, altre misure): da solo questo andamento non misura l'effetto della riforma. Per l'Istat il dato 2025 è stabile rispetto al 2024."
+   },
+   "s": [
+    {
+     "t": "Programma \"Per l'Italia\", 11 agosto 2022",
+     "u": "https://fratelli-italia.it/programmacentrodestr",
+     "l": "A"
+    },
+    {
+     "t": "DL 4 maggio 2023, n. 48 — testo originale (Normattiva)",
+     "u": "https://www.normattiva.it/eli/id/2023/05/04/23G00057/ORIGINAL",
+     "l": "A"
+    },
+    {
+     "t": "DL 48/2023 convertito dalla L. 85/2023 (Normattiva)",
+     "u": "https://www.normattiva.it/eli/id/2023/05/04/23G00057/CONSOLIDATED/20231026",
+     "l": "A"
+    },
+    {
+     "t": "Ministero del Lavoro — Osservatorio ADI, dati a giugno 2026",
+     "u": "https://lavoro.gov.it/adi/comunicazione/news/osservatorio-adi-e-sfl-i-dati-aggiornati-giugno-2026",
+     "l": "A"
+    },
+    {
+     "t": "Istat — La povertà in Italia, anno 2025",
+     "u": "https://www.istat.it/comunicato-stampa/la-poverta-in-italia-anno-2025/",
+     "l": "A"
+    },
+    {
+     "t": "Avvenire — Povertà assoluta 2024",
+     "u": "https://www.avvenire.it/attualita/la-poverta-assoluta-non-cala-colpisce-22-milioni-di-famiglie_98301",
+     "l": "B"
+    }
+   ],
+   "tema": "Lavoro e welfare"
+  },
+  {
+   "id": "flat-tax",
+   "lane": "gov",
+   "who": "Governo · Coalizione FdI-Lega-FI-NM",
+   "title": "Flat tax per le partite IVA fino a 100.000 €",
+   "quote": "Estensione della flat tax per le partite IVA fino a 100.000 euro di fatturato",
+   "src": {
+    "t": "Programma \"Per l'Italia\", 11 agosto 2022",
+    "u": "https://fratelli-italia.it/programmacentrodestr",
+    "l": "A"
+   },
+   "stage": "att",
+   "act": "2023-01-01",
+   "tags": [
+    "Ridimensionata: 85.000 € invece di 100.000 €"
+   ],
+   "acts": [
+    [
+     "Soglia del regime forfettario a 100.000 €",
+     "no"
+    ],
+    [
+     "Soglia alzata da 65.000 a 85.000 € (L. 197/2022)",
+     "ok"
+    ],
+    [
+     "In vigore dal 1° gennaio 2023",
+     "ok"
+    ]
+   ],
+   "ev": [
+    [
+     "2022-08-11",
+     "Promessa nel programma: soglia a 100.000 €.",
+     0,
+     "ann"
+    ],
+    [
+     "2022-11-21",
+     "Il Consiglio dei ministri approva la manovra con soglia a 85.000 € e uscita immediata oltre 100.000 €.",
+     1,
+     "for"
+    ],
+    [
+     "2022-12-29",
+     "Legge di bilancio 2023 (L. 197/2022): forfettario da 65.000 a 85.000 €.",
+     2,
+     "app"
+    ],
+    [
+     "2023-01-01",
+     "Nuova soglia in vigore.",
+     3,
+     "att"
+    ]
+   ],
+   "imp": {
+    "st": "In misura",
+    "h": "Breve-medio periodo",
+    "ind": [
+     {
+      "n": "Nuove partite IVA che scelgono il forfettario (quota sul totale)",
+      "pts": [
+       [
+        "2024",
+        46.9,
+        "46,9% · 233.511",
+        5
+       ],
+       [
+        "2025",
+        48.5,
+        "48,5% · 242.529",
+        4
+       ]
+      ]
+     }
+    ],
+    "nota": "Misura quanto viene usato il regime, non gli effetti su gettito, evasione o crescita delle imprese, che richiedono dati fiscali di più anni."
+   },
+   "s": [
+    {
+     "t": "Programma \"Per l'Italia\", 11 agosto 2022",
+     "u": "https://fratelli-italia.it/programmacentrodestr",
+     "l": "A"
+    },
+    {
+     "t": "Ipsoa — Flat tax a 85.000 euro con clausola antielusione",
+     "u": "https://www.ipsoa.it/documents/quotidiano/2022/11/22/flat-tax-85-000-euro-clausola-antielusione",
+     "l": "B"
+    },
+    {
+     "t": "CNA — Regime forfetario con nuovi limiti",
+     "u": "https://cna.it/wp-content/uploads/2023/02/Regime-forfetario-con-nuovi-limiti.pdf",
+     "l": "B"
+    },
+    {
+     "t": "Informazione Fiscale — Regime forfettario 2023",
+     "u": "https://www.informazionefiscale.it/Partite-IVA-regime-forfettario-2023-novita-flat-tax",
+     "l": "B"
+    },
+    {
+     "t": "MEF — Osservatorio partite IVA, sintesi 2025",
+     "u": "https://www1.finanze.gov.it/finanze/osiva/public/contenuti/Sintesi_annuale_dati_2025.pdf?d=",
+     "l": "A"
+    },
+    {
+     "t": "PMI.it — Osservatorio partite IVA 2024",
+     "u": "https://www.pmi.it/?p=463685",
+     "l": "B"
+    }
+   ],
+   "tema": "Fisco"
+  },
+  {
+   "id": "carriere",
+   "lane": "gov",
+   "who": "Governo · Coalizione FdI-Lega-FI-NM",
+   "title": "Separazione delle carriere dei magistrati",
+   "quote": "Riforma della giustizia e dell'ordinamento giudiziario: separazione delle carriere e riforma del CSM",
+   "src": {
+    "t": "Programma \"Per l'Italia\", 11 agosto 2022",
+    "u": "https://fratelli-italia.it/programmacentrodestr",
+    "l": "A"
+   },
+   "stage": "abb",
+   "act": "2026-03-23",
+   "tags": [
+    "Bocciata al referendum"
+   ],
+   "acts": [
+    [
+     "Legge costituzionale approvata dal Parlamento",
+     "ok"
+    ],
+    [
+     "Superare il referendum confermativo",
+     "no"
+    ]
+   ],
+   "ev": [
+    [
+     "2022-08-11",
+     "Promessa nel programma di coalizione.",
+     0,
+     "ann"
+    ],
+    [
+     "2025-10",
+     "Il Parlamento approva la riforma senza la maggioranza dei due terzi.",
+     1,
+     "iter"
+    ],
+    [
+     "2026-01-13",
+     "DPR di indizione del referendum confermativo.",
+     2
+    ],
+    [
+     "2026-03-23",
+     "Referendum: vince il No con il 53,56%. La riforma non entra in vigore.",
+     3,
+     "abb"
+    ]
+   ],
+   "s": [
+    {
+     "t": "Programma \"Per l'Italia\", 11 agosto 2022",
+     "u": "https://fratelli-italia.it/programmacentrodestr",
+     "l": "A"
+    },
+    {
+     "t": "PMI.it — Referendum Giustizia, il No trionfa",
+     "u": "https://www.pmi.it/?p=490648",
+     "l": "B"
+    },
+    {
+     "t": "FiscoeTasse — Referendum costituzionale 2026: ha vinto il no",
+     "u": "https://www.fiscoetasse.com/new-rassegna-stampa/3378-referendum-costituzionale-2026-ha-vinto-il-no.html",
+     "l": "B"
+    },
+    {
+     "t": "Diritto.it — Referendum sulla riforma della giustizia 2026: vince il no",
+     "u": "https://www.diritto.it/referendum-riforma-giustizia-2026-vince-il-no/",
+     "l": "B"
+    }
+   ],
+   "tema": "Giustizia"
+  },
+  {
+   "id": "autonomia",
+   "lane": "gov",
+   "who": "Governo · Coalizione FdI-Lega-FI-NM",
+   "title": "Autonomia differenziata delle regioni",
+   "quote": "Attuare il percorso già avviato per il riconoscimento delle Autonomie ai sensi dell'art. 116, comma 3 della Costituzione",
+   "src": {
+    "t": "Programma \"Per l'Italia\", 11 agosto 2022",
+    "u": "https://fratelli-italia.it/programmacentrodestr",
+    "l": "A"
+   },
+   "stage": "iter",
+   "act": "2026-10-22",
+   "tags": [],
+   "acts": [
+    [
+     "Legge quadro (L. 86/2024)",
+     "ok"
+    ],
+    [
+     "Superare il vaglio della Corte costituzionale",
+     "half"
+    ],
+    [
+     "Pre-intese con Lombardia, Veneto, Piemonte, Liguria",
+     "ok"
+    ],
+    [
+     "Definire i LEP (livelli essenziali delle prestazioni)",
+     "todo"
+    ],
+    [
+     "Intese definitive firmate dal governo (ottobre 2026)",
+     "ok"
+    ],
+    [
+     "Intese definitive approvate per legge",
+     "todo"
+    ]
+   ],
+   "ev": [
+    [
+     "2022-08-11",
+     "Promessa nel programma di coalizione.",
+     0,
+     "ann"
+    ],
+    [
+     "2024-06-26",
+     "Approvata la legge 86/2024 (\"Calderoli\").",
+     1,
+     "iter"
+    ],
+    [
+     "2024-12",
+     "La Corte costituzionale (sent. 192/2024) dichiara incostituzionali parti della legge.",
+     2
+    ],
+    [
+     "2025-12",
+     "Firmate le pre-intese con Lombardia, Veneto, Piemonte e Liguria.",
+     3
+    ],
+    [
+     "2026-07-21",
+     "Risoluzione della Camera sullo schema di pre-intesa.",
+     1
+    ],
+    [
+     "2026-10-13",
+     "Il Consiglio dei ministri approva le intese definitive con Lombardia, Veneto, Piemonte e Liguria e quattro disegni di legge, uno per Regione.",
+     4
+    ],
+    [
+     "2026-10-22",
+     "I quattro disegni di legge sono trasmessi alle Camere, che devono approvarli a maggioranza qualificata.",
+     5
+    ],
+    [
+     "2026-11-06",
+     "Il dossier dei Servizi Studi della Camera chiede chiarimenti su sanità e professioni; l'esame prosegue a gennaio.",
+     6
+    ]
+   ],
+   "imp": {
+    "st": "Non ancora misurabile",
+    "h": "Lungo periodo",
+    "fut": "Si potrà misurare dopo le intese definitive: qualità e spesa dei servizi trasferiti nelle regioni coinvolte, confrontate con i livelli essenziali (LEP)."
+   },
+   "s": [
+    {
+     "t": "Programma \"Per l'Italia\", 11 agosto 2022",
+     "u": "https://fratelli-italia.it/programmacentrodestr",
+     "l": "A"
+    },
+    {
+     "t": "Regione Lombardia — Autonomia, la cronistoria dal 2024 ad oggi",
+     "u": "https://www.regione.lombardia.it/attivita-istituzionali/autonomia/la-cronistoria-dal-2024-ad-oggi",
+     "l": "A"
+    },
+    {
+     "t": "Camera — Le Regioni e l'autonomia differenziata",
+     "u": "https://temi.camera.it/leg19/temi/19_tl18_regioni_e_finanza_regionale.html",
+     "l": "A"
+    },
+    {
+     "t": "Osservatorio CPI — A che punto siamo con l'autonomia differenziata?",
+     "u": "https://osservatoriocpi.unicatt.it/ocpi-pubblicazioni-a-che-punto-siamo-con-l-autonomia-differenziata",
+     "l": "B"
+    },
+    {
+     "t": "ItaliaOggi — Il CdM approva le intese con quattro Regioni",
+     "u": "https://www.italiaoggi.it/enti-locali-e-pa/autonomia-differenziata-il-cdm-approva-le-intese-con-quattro-regioni-ecco-le-nuove-competenze-pnqvrmuz",
+     "l": "B"
+    },
+    {
+     "t": "Camera — Memoria UPB sui ddl di approvazione delle intese (19 novembre 2026)",
+     "u": "https://documenti.camera.it/leg19/documentiAcquisiti/COM01/Audizioni/leg19.com01.Audizioni.Memoria.PUBBLICO.ideGes.107128.19-11-2026-14-03-39.140.pdf",
+     "l": "A"
+    },
+    {
+     "t": "DiariodelWeb — Il dossier della Camera sulle intese: esame a gennaio",
+     "u": "https://diariodelweb.it/politica/autonomia-differenziata-dossier-camera-intese",
+     "l": "B"
+    }
+   ],
+   "tema": "Istituzioni"
+  },
+  {
+   "id": "ponte",
+   "lane": "gov",
+   "who": "Governo · ministro Salvini (MIT)",
+   "title": "Realizzare il ponte sullo Stretto di Messina",
+   "quote": "… realizzando il ponte sullo Stretto",
+   "src": {
+    "t": "Programma \"Per l'Italia\", 11 agosto 2022",
+    "u": "https://fratelli-italia.it/programmacentrodestr",
+    "l": "A"
+   },
+   "stage": "iter",
+   "act": "2026-08-04",
+   "tags": [
+    "Cantieri non avviati"
+   ],
+   "acts": [
+    [
+     "Progetto definitivo approvato dal CIPESS",
+     "ok"
+    ],
+    [
+     "Visto della Corte dei conti",
+     "no"
+    ],
+    [
+     "Nuova delibera CIPESS dopo il decreto 2026",
+     "todo"
+    ],
+    [
+     "Apertura dei cantieri",
+     "todo"
+    ]
+   ],
+   "ev": [
+    [
+     "2022-08-11",
+     "Promessa nel programma di coalizione.",
+     0,
+     "ann"
+    ],
+    [
+     "2025-08-06",
+     "Il CIPESS approva il progetto definitivo.",
+     1,
+     "iter"
+    ],
+    [
+     "2025-10-29",
+     "La Corte dei conti nega il visto di legittimità alla delibera.",
+     2
+    ],
+    [
+     "2026-02-05",
+     "Il Consiglio dei ministri approva un nuovo decreto-legge per riavviare l'iter.",
+     3
+    ],
+    [
+     "2026-08-04",
+     "Il governo approva la delibera IROPI, passaggio verso una nuova delibera CIPESS.",
+     4
+    ],
+    [
+     "2026-11-05",
+     "Istruttoria al CIPESS nelle fasi finali.",
+     5
+    ],
+    [
+     "2026-11-19",
+     "Il Ponte non è all'ordine del giorno della seduta CIPESS di novembre: la delibera slitta a dicembre e il parere della Corte dei conti non arriverà entro il 2026.",
+     7
+    ],
+    [
+     "2026-11-28",
+     "La società Stretto di Messina prevede la delibera CIPESS \"nelle prossime settimane\".",
+     8
+    ]
+   ],
+   "imp": {
+    "st": "Non ancora misurabile",
+    "h": "Lungo periodo",
+    "fut": "Secondo il cronoprogramma della società Stretto di Messina servono 7,5 anni di lavori: fine nel 2033 e primo anno di esercizio nel 2034. Da allora si misureranno tempi di attraversamento, traffico e costo finale.",
+    "fs": 6
+   },
+   "s": [
+    {
+     "t": "Programma \"Per l'Italia\", 11 agosto 2022",
+     "u": "https://fratelli-italia.it/programmacentrodestr",
+     "l": "A"
+    },
+    {
+     "t": "MIT — Il CIPESS approva il progetto definitivo",
+     "u": "https://mit.gov.it/index.php/node/20985",
+     "l": "A"
+    },
+    {
+     "t": "Il Sole 24 Ore — I motivi dello stop della Corte dei conti",
+     "u": "https://en.ilsole24ore.com/art/strait-bridge-court-of-auditors-violated-european-rules-environment-and-contracts-AH2JzszD",
+     "l": "B"
+    },
+    {
+     "t": "PMI.it — Varato il decreto che supera lo stop della Corte dei conti",
+     "u": "https://www.pmi.it/?p=487271",
+     "l": "B"
+    },
+    {
+     "t": "La Sicilia — Il governo approva la delibera Iropi",
+     "u": "https://www.lasicilia.it/news/economia/3063797/ponte-sullo-stretto-il-governo-approva-la-delibera-iropi-salvini-l-iter-va-avanti.html",
+     "l": "B"
+    },
+    {
+     "t": "Milano Finanza — Ponte, iter al Cipess",
+     "u": "https://www.milanofinanza.it/news/ponte-sullo-stretto-iter-al-cipess-e-accordo-tecnico-con-il-giappone-2723199",
+     "l": "B"
+    },
+    {
+     "t": "BlogSicilia — Cronoprogramma del ponte (13 maggio 2026)",
+     "u": "https://www.blogsicilia.it/wp-json/stampa-articoli/v1/pdf/1260148",
+     "l": "B"
+    },
+    {
+     "t": "Gazzetta del Sud — Il Cipess si è riunito senza Ponte",
+     "u": "https://messina.gazzettadelsud.it/articoli/ponte-sullo-stretto/2026/11/19/il-cipess-si-e-riunito-senza-ponte-ma-governo-e-stretto-di-messina-rilanciano-7726b798-709e-4ee5-b58d-23d36c1f1ae5/",
+     "l": "B"
+    },
+    {
+     "t": "Tempostretto — La società: \"Delibera Cipess in poche settimane\"",
+     "u": "https://www.tempostretto.it/news/ponte-sullo-stretto-risponde-la-societa-delibera-cipess-in-poche-settimane.html",
+     "l": "B"
+    }
+   ],
+   "tema": "Infrastrutture e trasporti"
+  },
+  {
+   "id": "premierato",
+   "lane": "party",
+   "party": "FdI",
+   "who": "Giorgia Meloni · Fratelli d'Italia",
+   "title": "Elezione diretta del capo dell'esecutivo",
+   "quote": "Elezione diretta del Presidente della Repubblica",
+   "src": {
+    "t": "Programma \"Per l'Italia\", 11 agosto 2022",
+    "u": "https://fratelli-italia.it/programmacentrodestr",
+    "l": "A"
+   },
+   "stage": "iter",
+   "act": "2024-06",
+   "tags": [
+    "Modificata: dal Presidente della Repubblica al premierato"
+   ],
+   "acts": [
+    [
+     "Disegno di legge costituzionale presentato",
+     "ok"
+    ],
+    [
+     "Prima deliberazione al Senato",
+     "ok"
+    ],
+    [
+     "Prima deliberazione alla Camera",
+     "todo"
+    ],
+    [
+     "Seconda deliberazione in entrambe le Camere",
+     "todo"
+    ]
+   ],
+   "ev": [
+    [
+     "2022-08-11",
+     "Nel programma: elezione diretta del Presidente della Repubblica.",
+     0,
+     "ann"
+    ],
+    [
+     "2023-11-03",
+     "Il governo porta in Consiglio dei ministri il premierato (elezione diretta del presidente del Consiglio).",
+     1,
+     "for"
+    ],
+    [
+     "2024-06",
+     "Il Senato approva in prima deliberazione; il testo passa alla Camera (C. 1921).",
+     2,
+     "iter"
+    ],
+    [
+     "2026-01-03",
+     "Il testo risulta fermo alla Camera da oltre un anno.",
+     3
+    ],
+    [
+     "2026-09-09",
+     "Riferito che il premierato non è stato approvato; la maggioranza punta sulla legge elettorale.",
+     4
+    ]
+   ],
+   "s": [
+    {
+     "t": "Programma \"Per l'Italia\", 11 agosto 2022",
+     "u": "https://fratelli-italia.it/programmacentrodestr",
+     "l": "A"
+    },
+    {
+     "t": "QuiFinanza — Meloni accelera sul premierato",
+     "u": "https://quifinanza.it/politica/meloni-premierato-cosa-cambia-italia/754223/amp/",
+     "l": "B"
+    },
+    {
+     "t": "Camera — Memoria in audizione su C. 1921 (approvato dal Senato in prima deliberazione)",
+     "u": "https://documenti.camera.it/leg19/documentiAcquisiti/COM01/Audizioni/leg19.com01.Audizioni.Memoria.PUBBLICO.ideGes.66990.23-06-2025-18-24-56.036.pdf",
+     "l": "A"
+    },
+    {
+     "t": "QN — Il testo giace da più di un anno alla Camera",
+     "u": "https://www.quotidiano.net/politica/giustizia-referendum-22-23-marzo-glgviamg",
+     "l": "B"
+    },
+    {
+     "t": "Avvenire — Legge elettorale, la soglia rimane al 42%",
+     "u": "https://www.avvenire.it/politica/legge-elettorale-la-soglia-rimane-al-42-dietro-le-quinte-lo-strano-dialogo-fdi-pd_112829",
+     "l": "B"
+    }
+   ],
+   "tema": "Istituzioni"
+  },
+  {
+   "id": "quota-41",
+   "lane": "party",
+   "party": "Lega",
+   "who": "Matteo Salvini · Lega",
+   "title": "Quota 41 per tutti",
+   "quote": "Pensione con 41 anni di contributi indipendentemente dall'età",
+   "para": true,
+   "src": {
+    "t": "InvestireOggi, 13 settembre 2022",
+    "u": "https://www.investireoggi.it/quota-41-per-tutti/",
+    "l": "B"
+   },
+   "stage": "ann",
+   "act": "2022-09-13",
+   "tags": [],
+   "acts": [
+    [
+     "Proposta con copertura finanziaria",
+     "todo"
+    ],
+    [
+     "Norma in legge di bilancio",
+     "todo"
+    ],
+    [
+     "Misura in vigore",
+     "todo"
+    ]
+   ],
+   "ev": [
+    [
+     "2022-09-13",
+     "Salvini rilancia Quota 41 per tutti in campagna elettorale.",
+     0,
+     "ann"
+    ],
+    [
+     "2025-12",
+     "La legge di bilancio 2026 non proroga Quota 103 e non introduce Quota 41.",
+     1
+    ],
+    [
+     "2026-08-31",
+     "La Lega rilancia una nuova versione di Quota 41 per la manovra 2027, senza un progetto definito né copertura.",
+     2
+    ],
+    [
+     "2026-11-23",
+     "Il disegno di legge di Bilancio 2027 non contiene Quota 41; gli emendamenti senza copertura vengono dichiarati inammissibili.",
+     3
+    ]
+   ],
+   "s": [
+    {
+     "t": "InvestireOggi — Quota 41 per tutti",
+     "u": "https://www.investireoggi.it/quota-41-per-tutti/",
+     "l": "B"
+    },
+    {
+     "t": "QN — Legge di bilancio 2026 non proroga Quota 103",
+     "u": "https://www.quotidiano.net/economia/manovra-cantiere-pensioni-quota-64-935ca18c",
+     "l": "B"
+    },
+    {
+     "t": "PMI.it — Riforma pensioni in Manovra 2027",
+     "u": "https://www.pmi.it/economia/lavoro/498653/riforma-pensioni-proposte-politiche.html",
+     "l": "B"
+    },
+    {
+     "t": "PMI.it — Riforma pensioni 2027: cosa c'è nel ddl di Bilancio",
+     "u": "https://www.pmi.it/economia/lavoro/498653/riforma-pensioni-manovra.html",
+     "l": "B"
+    }
+   ],
+   "tema": "Pensioni"
+  },
+  {
+   "id": "pensioni-minime",
+   "lane": "party",
+   "party": "FI",
+   "who": "Antonio Tajani · Forza Italia",
+   "title": "Pensioni minime a 1.000 € al mese",
+   "quote": "Ci batteremo in tutte le sedi, dal governo, per arrivare ad avere le pensioni minime a mille euro",
+   "src": {
+    "t": "La Notizia — dichiarazione di Antonio Tajani",
+    "u": "https://www.lanotiziagiornale.it/?p=307782",
+    "l": "B"
+   },
+   "stage": "app",
+   "act": "2026-01",
+   "tags": [
+    "Parziale: 619,80 € nel 2026",
+    "Obiettivo ridimensionato a 850 €"
+   ],
+   "acts": [
+    [
+     "Aumenti delle minime in legge di bilancio",
+     "half"
+    ],
+    [
+     "Pensione minima a 1.000 €",
+     "todo"
+    ]
+   ],
+   "ev": [
+    [
+     "2022-08",
+     "Berlusconi annuncia in campagna le minime a 1.000 €; Tajani la riprende come obiettivo di legislatura.",
+     0,
+     "ann"
+    ],
+    [
+     "2024-06-26",
+     "La minima arriva a 614,77 €, di cui 16,16 € dovuti alle misure del governo.",
+     0,
+     "app"
+    ],
+    [
+     "2026-01",
+     "Trattamento minimo 611,85 € più incremento temporaneo dell'1,3%: massimo 619,80 € al mese.",
+     1
+    ],
+    [
+     "2026-09-11",
+     "Tajani rilancia un obiettivo più basso: 850 € netti.",
+     2
+    ]
+   ],
+   "imp": {
+    "st": "Lontana dall'obiettivo",
+    "h": "Breve periodo",
+    "ind": [
+     {
+      "n": "Pensione minima, importo massimo al mese",
+      "target": 1000,
+      "tl": "1.000 € promessi",
+      "pts": [
+       [
+        "giu 2024",
+        614.77,
+        "614,77 €",
+        0
+       ],
+       [
+        "2026",
+        619.8,
+        "619,80 €",
+        1
+       ]
+      ]
+     }
+    ],
+    "nota": "Il confronto è con l'obiettivo dichiarato, non con un effetto sulla povertà degli anziani."
+   },
+   "s": [
+    {
+     "t": "Money.it — Pensioni a 1.000 euro, ecco quando",
+     "u": "https://www.money.it/pensioni-1000-euro-ecco-quando-ci-sara-aumento",
+     "l": "B"
+    },
+    {
+     "t": "QuiFinanza — Forza Italia rilancia l'aumento a 850 euro",
+     "u": "https://quifinanza.it/pensioni/pensioni-aumento-minima-850-euro/1014922/",
+     "l": "B"
+    },
+    {
+     "t": "Money.it — Pensioni minime a 850 euro nel 2027",
+     "u": "https://www.money.it/pensioni-minime-850-euro-2027-verita-altra",
+     "l": "B"
+    },
+    {
+     "t": "La Notizia — Tajani: pensioni minime a mille euro",
+     "u": "https://www.lanotiziagiornale.it/?p=307782",
+     "l": "B"
+    }
+   ],
+   "tema": "Pensioni"
+  },
+  {
+   "id": "sanita",
+   "lane": "party",
+   "party": "PD",
+   "who": "Elly Schlein · Partito Democratico",
+   "title": "Sanità pubblica al 7,5% del PIL",
+   "quote": "investire nella sanità pubblica nei prossimi 5 anni fino al 7,5% del Pil",
+   "src": {
+    "t": "Dire, 24 aprile 2024",
+    "u": "https://www.dire.it/24-04-2024/1034578-sanita-pd-presenta-legge-schlein/",
+    "l": "B"
+   },
+   "stage": "abb",
+   "act": "2024-06-27",
+   "tags": [
+    "Respinta dalla maggioranza"
+   ],
+   "acts": [
+    [
+     "Proposta di legge depositata (A.C. 1741)",
+     "ok"
+    ],
+    [
+     "Esame in commissione Affari sociali",
+     "ok"
+    ],
+    [
+     "Approvazione alla Camera",
+     "no"
+    ]
+   ],
+   "ev": [
+    [
+     "2024-04-24",
+     "Il PD presenta la proposta di legge a prima firma Schlein (A.C. 1741).",
+     1,
+     "for"
+    ],
+    [
+     "2024-05-21",
+     "Audizioni in commissione Affari sociali.",
+     4,
+     "iter"
+    ],
+    [
+     "2024-06",
+     "Mandato al relatore a riferire in senso contrario all'Aula.",
+     2
+    ],
+    [
+     "2024-06-27",
+     "Parere negativo della commissione Bilancio; la Camera respinge il rinvio in commissione e la proposta si ferma.",
+     3,
+     "abb"
+    ]
+   ],
+   "s": [
+    {
+     "t": "Camera — Proposta di legge A.C. 1741",
+     "u": "https://documenti.camera.it/leg19/pdl/pdf/leg.19.pdl.camera.1741.19PDL0077910.pdf",
+     "l": "A"
+    },
+    {
+     "t": "Dire — Il PD presenta la legge Schlein sulla sanità",
+     "u": "https://www.dire.it/24-04-2024/1034578-sanita-pd-presenta-legge-schlein/",
+     "l": "B"
+    },
+    {
+     "t": "Quotidiano Sanità — Mandato al relatore in senso contrario",
+     "u": "https://www.quotidianosanita.it/?p=135355",
+     "l": "B"
+    },
+    {
+     "t": "LaPresse — Stop della maggioranza alla proposta Schlein",
+     "u": "https://www.lapresse.it/politica/2024/06/27/sanita-stop-della-maggioranza-a-proposta-di-legge-schlein/",
+     "l": "B"
+    },
+    {
+     "t": "Camera — Memoria in audizione su A.C. 1741, 21 maggio 2024",
+     "u": "https://documenti.camera.it/leg19/documentiAcquisiti/COM12/Audizioni/leg19.com12.Audizioni.Memoria.PUBBLICO.ideGes.37846.21-05-2024-15-47-19.952.pdf",
+     "l": "A"
+    }
+   ],
+   "tema": "Sanità"
+  },
+  {
+   "id": "salario-minimo",
+   "lane": "party",
+   "party": "M5S",
+   "who": "Giuseppe Conte · Movimento 5 Stelle",
+   "title": "Salario minimo legale a 9 € l'ora",
+   "quote": "Soglia minima di 9 euro lordi l'ora (A.C. 1275, firmata da tutte le opposizioni)",
+   "para": true,
+   "src": {
+    "t": "Camera — A.C. 1275",
+    "u": "https://documenti.camera.it/leg19/pdl/pdf/leg.19.pdl.camera.1275_A.19PDL0046940.pdf",
+    "l": "A"
+   },
+   "stage": "abb",
+   "act": "2025-09-23",
+   "tags": [
+    "Sostituita da una delega al governo"
+   ],
+   "acts": [
+    [
+     "Proposta di legge depositata (A.C. 1275, primo firmatario Conte)",
+     "ok"
+    ],
+    [
+     "Esame in commissione Lavoro",
+     "ok"
+    ],
+    [
+     "Approvazione con la soglia di 9 €",
+     "no"
+    ]
+   ],
+   "ev": [
+    [
+     "2023-07-04",
+     "Depositata la proposta unitaria delle opposizioni, primo firmatario Conte.",
+     0,
+     "for"
+    ],
+    [
+     "2023-11-28",
+     "La maggioranza approva un emendamento che sostituisce il testo con una delega al governo.",
+     1,
+     "iter"
+    ],
+    [
+     "2023-12-06",
+     "I firmatari ritirano la firma; la Camera approva la delega.",
+     2,
+     "abb"
+    ],
+    [
+     "2025-09-23",
+     "Il Senato approva definitivamente la delega, senza soglia di 9 €.",
+     3
+    ]
+   ],
+   "s": [
+    {
+     "t": "Camera — Dossier A.C. 1275 e iter",
+     "u": "https://temi.camera.it/leg19/dossier/OCD18-19323/disposizioni-l-istituzione-del-salario-minimo",
+     "l": "A"
+    },
+    {
+     "t": "Camera — Commissione Lavoro, seduta del 28 novembre 2023",
+     "u": "https://documenti.camera.it/leg19/resoconti/commissioni/bollettini/pdf/2023/11/28/leg.19.bol0207.data20231128.com11.pdf",
+     "l": "A"
+    },
+    {
+     "t": "Camera — Deleghe al governo in materia di retribuzione: iter",
+     "u": "https://temi.camera.it/leg19/dossier/OCD18-19284/deleghe-al-governo-materia-retribuzione-lavoratori-e-contrattazione-collettiva-nonche-procedure-controllo-e-informazione",
+     "l": "A"
+    },
+    {
+     "t": "Camera — Testo A.C. 1275-A",
+     "u": "https://documenti.camera.it/leg19/pdl/pdf/leg.19.pdl.camera.1275_A.19PDL0046940.pdf",
+     "l": "A"
+    }
+   ],
+   "tema": "Lavoro e welfare"
+  },
+  {
+   "id": "cuneo-fiscale",
+   "lane": "gov",
+   "who": "Governo · Coalizione FdI-Lega-FI-NM",
+   "title": "Taglio del cuneo fiscale",
+   "quote": "Taglio del cuneo fiscale in favore di imprese e lavoratori",
+   "src": {
+    "t": "Programma \"Per l'Italia\", agosto 2022 (PDF)",
+    "u": "https://www.innovationpost.it/wp-content/uploads/2022/08/PROGRAMMA-PER-L-ITALIA.pdf",
+    "l": "A"
+   },
+   "stage": "att",
+   "act": "2025-01-01",
+   "tags": [
+    "Solo per i lavoratori dipendenti"
+   ],
+   "acts": [
+    [
+     "Taglio contributivo confermato anno per anno (2023-2024)",
+     "ok"
+    ],
+    [
+     "Taglio reso strutturale (L. 207/2024)",
+     "ok"
+    ],
+    [
+     "Taglio a favore delle imprese",
+     "todo"
+    ]
+   ],
+   "ev": [
+    [
+     "2022-08-11",
+     "Promessa nel programma di coalizione.",
+     0,
+     "ann"
+    ],
+    [
+     "2024-01",
+     "Il taglio contributivo è confermato per il 2024, ma solo per un anno.",
+     2,
+     "att"
+    ],
+    [
+     "2024-12-30",
+     "La legge di bilancio 2025 (L. 207/2024) rende strutturale il taglio, trasformandolo in bonus e detrazioni per i dipendenti.",
+     1
+    ],
+    [
+     "2025-01-01",
+     "Il nuovo taglio strutturale è in vigore; il costo è a carico dello Stato, non dei datori di lavoro.",
+     3
+    ]
+   ],
+   "s": [
+    {
+     "t": "Programma \"Per l'Italia\", agosto 2022 (PDF)",
+     "u": "https://www.innovationpost.it/wp-content/uploads/2022/08/PROGRAMMA-PER-L-ITALIA.pdf",
+     "l": "A"
+    },
+    {
+     "t": "LeggiOggi — Taglio al cuneo fiscale 2025 e nuove detrazioni",
+     "u": "https://www.leggioggi.it/?p=90455",
+     "l": "B"
+    },
+    {
+     "t": "InvestireOggi — Taglio del cuneo fiscale 2025, come funziona",
+     "u": "https://www.investireoggi.it/taglio-del-cuneo-fiscale-2025-come-funziona-ecco-la-guida-e-cosa-guadagna-il-lavoratore/",
+     "l": "B"
+    },
+    {
+     "t": "InvestireOggi — Busta paga 2025 e legge di bilancio",
+     "u": "https://www.investireoggi.it/busta-paga-2025-legge-di-bilancio/",
+     "l": "B"
+    }
+   ],
+   "imp": {
+    "st": "Indicatori da definire",
+    "h": "Breve periodo",
+    "fut": "Da misurare: aumento del netto in busta paga per fascia di reddito, con i dati fiscali del MEF."
+   },
+   "tema": "Fisco"
+  },
+  {
+   "id": "pressione-fiscale",
+   "lane": "gov",
+   "who": "Governo · Coalizione FdI-Lega-FI-NM",
+   "title": "Ridurre la pressione fiscale",
+   "quote": "Riduzione della pressione fiscale per famiglie, imprese e lavoratori autonomi",
+   "src": {
+    "t": "Programma \"Per l'Italia\", agosto 2022 (PDF)",
+    "u": "https://www.money.it/IMG/pdf/programma_centrodestra.pdf",
+    "l": "A"
+   },
+   "stage": "att",
+   "act": "2025-01-01",
+   "tags": [
+    "Pressione fiscale in aumento"
+   ],
+   "acts": [
+    [
+     "IRPEF da quattro a tre aliquote (d.lgs. 216/2023)",
+     "ok"
+    ],
+    [
+     "Nuovi scaglioni resi strutturali (L. 207/2024)",
+     "ok"
+    ],
+    [
+     "Pressione fiscale più bassa che a inizio legislatura",
+     "no"
+    ]
+   ],
+   "ev": [
+    [
+     "2022-08-11",
+     "Promessa nel programma di coalizione.",
+     0,
+     "ann"
+    ],
+    [
+     "2023-12",
+     "Il d.lgs. 216/2023 riduce gli scaglioni IRPEF da quattro a tre.",
+     1,
+     "app"
+    ],
+    [
+     "2025-01-01",
+     "La legge di bilancio 2025 rende strutturali i nuovi scaglioni.",
+     2,
+     "att"
+    ],
+    [
+     "2026-09-22",
+     "Istat: nel 2025 la pressione fiscale sale al 42,9% del PIL, 0,7 punti sopra il 2024.",
+     3
+    ]
+   ],
+   "s": [
+    {
+     "t": "Programma \"Per l'Italia\", agosto 2022 (PDF)",
+     "u": "https://www.money.it/IMG/pdf/programma_centrodestra.pdf",
+     "l": "A"
+    },
+    {
+     "t": "QuotidianoPiù — IRPEF e d.lgs. 216/2023",
+     "u": "https://www.quotidianopiu.it/dettaglio/13312445/irpef-aliquota-al-33-percento-per-redditi-tra-28000-e-50000-euro",
+     "l": "B"
+    },
+    {
+     "t": "Lavori Pubblici — L. 207/2024: scaglioni IRPEF strutturali",
+     "u": "https://www.lavoripubblici.it/news/nuove-aliquote-irpef-detrazioni-lavoro-dipendente-cosa-prevede-legge-bilancio-2025-34939",
+     "l": "B"
+    },
+    {
+     "t": "Istat — Conti economici nazionali 2010-2025 (22 settembre 2026)",
+     "u": "https://www.istat.it/wp-content/uploads/2026/09/CONTI-ECONOMICI-NAZIONALI_2010-2025-22settembre2026.pdf",
+     "l": "A"
+    },
+    {
+     "t": "Affaritaliani — Istat, pressione fiscale 2024 al 42,2%",
+     "u": "https://www.affaritaliani.it/economia/conti-pubblici-deficit-pil-al-31-resta-la-procedura-dinfrazione-doccia-fredda-per-giorgetti-prendiamo-atto-con-rammarico.html",
+     "l": "B"
+    },
+    {
+     "t": "Sky TG24 — Pressione fiscale 2023 al 41,2%",
+     "u": "https://tg24.sky.it/economia/2025/09/23/pressione-fiscale-2024-istat-dati",
+     "l": "B"
+    }
+   ],
+   "imp": {
+    "st": "Obiettivo non raggiunto",
+    "h": "Medio periodo",
+    "ind": [
+     {
+      "n": "Pressione fiscale (% del PIL)",
+      "pts": [
+       [
+        "2023",
+        41.2,
+        "41,2%",
+        5
+       ],
+       [
+        "2024",
+        42.2,
+        "42,2%",
+        4
+       ],
+       [
+        "2025",
+        42.9,
+        "42,9%",
+        3
+       ]
+      ]
+     }
+    ],
+    "nota": "Dati Istat da pubblicazioni diverse, che vengono riviste nel tempo. La pressione fiscale dipende anche da crescita, inflazione e recupero dell'evasione, non solo dalle aliquote."
+   },
+   "tema": "Fisco"
+  },
+  {
+   "id": "iva-prima-necessita",
+   "lane": "gov",
+   "who": "Governo · Coalizione FdI-Lega-FI-NM",
+   "title": "IVA azzerata sui beni di prima necessità",
+   "quote": "Azzeramento dell'IVA sui beni di prima necessità come pane, pasta e latte",
+   "para": true,
+   "src": {
+    "t": "il Giornale — Il programma del centrodestra",
+    "u": "https://www.ilgiornale.it/news/politica/nato-flat-tax-e-sicurezza-ecco-programma-litalia-2058313.html",
+    "l": "B"
+   },
+   "stage": "abb",
+   "act": "2024-01-01",
+   "tags": [
+    "Attuata solo nel 2023 per alcuni prodotti per l'infanzia, poi revocata"
+   ],
+   "acts": [
+    [
+     "IVA al 5% su pannolini, latte per lattanti e seggiolini (2023)",
+     "ok"
+    ],
+    [
+     "Conferma dopo il 2023",
+     "no"
+    ],
+    [
+     "IVA azzerata sui beni di prima necessità",
+     "no"
+    ]
+   ],
+   "ev": [
+    [
+     "2022-08-11",
+     "Nel programma: IVA azzerata sui beni di prima necessità.",
+     0,
+     "ann"
+    ],
+    [
+     "2023-01-01",
+     "Con la legge di bilancio 2023 l'IVA su pannolini, latte per lattanti e seggiolini auto scende al 5%.",
+     1,
+     "att"
+    ],
+    [
+     "2023-10",
+     "Presentando la manovra 2024, la premier spiega che il taglio è stato in gran parte assorbito da aumenti di prezzo.",
+     3
+    ],
+    [
+     "2024-01-01",
+     "Dal 1° gennaio 2024 l'IVA torna al 10%, e al 22% per i seggiolini.",
+     2,
+     "abb"
+    ]
+   ],
+   "s": [
+    {
+     "t": "il Giornale — Il programma del centrodestra",
+     "u": "https://www.ilgiornale.it/news/politica/nato-flat-tax-e-sicurezza-ecco-programma-litalia-2058313.html",
+     "l": "B"
+    },
+    {
+     "t": "MIMIT — IVA al 5% per alcuni prodotti per l'infanzia dal 1° gennaio 2023",
+     "u": "https://www.mimit.gov.it/it/notizie-stampa/caro-prezzi-prodotti-infanzia-urso-da-mandato-a-garante-di-convocare-tavolo-allerta-rapida",
+     "l": "A"
+    },
+    {
+     "t": "FiscoeTasse — Legge di bilancio 2024: ripristino delle aliquote IVA",
+     "u": "https://www.fiscoetasse.com/rassegna-stampa/31695-iva-prodotti-infanzia-cosa-prevede-la-legge-di-bilancio-2024.html",
+     "l": "B"
+    },
+    {
+     "t": "GreenMe — Stop al taglio IVA sui prodotti per l'infanzia",
+     "u": "https://www.greenme.it/lifestyle/spesa-sostenibile/stop-taglio-iva-pannolini-assorbenti/",
+     "l": "B"
+    },
+    {
+     "t": "Altroconsumo — I prezzi prima e dopo il taglio dell'IVA",
+     "u": "https://www.altroconsumo.it/vita-privata-famiglia/mamme-e-bimbi/news/iva-prodotti-infanzia",
+     "l": "B"
+    }
+   ],
+   "imp": {
+    "st": "Misurato nel 2023",
+    "h": "Breve periodo",
+    "ind": [
+     {
+      "n": "Calo medio del prezzo dei pannolini dopo il taglio",
+      "pts": [
+       [
+        "2023",
+        4.5,
+        "−4,5%",
+        3
+       ]
+      ]
+     }
+    ],
+    "nota": "Per i pannolini il calo è stato in linea con il taglio; per altri prodotti meno. La misura è stata revocata dal 2024."
+   },
+   "tema": "Fisco"
+  },
+  {
+   "id": "nucleare",
+   "lane": "gov",
+   "who": "Governo · Coalizione FdI-Lega-FI-NM",
+   "title": "Ritorno al nucleare",
+   "quote": "Ricorso al nucleare pulito e sicuro, senza veti",
+   "para": true,
+   "src": {
+    "t": "Blitz Quotidiano — I 15 punti del programma del centrodestra",
+    "u": "https://archivio.blitzquotidiano.it/politica-italiana/programma-centrodestra-i-15-punti-no-reddito-di-cittadinanza-si-nuove-centrali-nucleari-3486615",
+    "l": "B"
+   },
+   "stage": "app",
+   "act": "2026-09-23",
+   "tags": [
+    "Servono i decreti attuativi"
+   ],
+   "acts": [
+    [
+     "Legge delega approvata dalla Camera",
+     "ok"
+    ],
+    [
+     "Legge delega approvata definitivamente dal Senato",
+     "ok"
+    ],
+    [
+     "Decreti attuativi (entro 12 mesi)",
+     "todo"
+    ],
+    [
+     "Primo impianto in funzione",
+     "todo"
+    ]
+   ],
+   "ev": [
+    [
+     "2022-08-11",
+     "Nel programma: ricorso al nucleare pulito e sicuro.",
+     0,
+     "ann"
+    ],
+    [
+     "2026-06-04",
+     "La Camera approva la legge delega: 155 sì, 86 no, 8 astenuti.",
+     1,
+     "iter"
+    ],
+    [
+     "2026-07-22",
+     "Concluso l'esame nella commissione Ambiente del Senato (A.S. 1924).",
+     3
+    ],
+    [
+     "2026-09-23",
+     "Il Senato approva in via definitiva la legge delega: 81 sì, 51 no, 7 astenuti.",
+     2,
+     "app"
+    ]
+   ],
+   "s": [
+    {
+     "t": "Blitz Quotidiano — I 15 punti del programma del centrodestra",
+     "u": "https://archivio.blitzquotidiano.it/politica-italiana/programma-centrodestra-i-15-punti-no-reddito-di-cittadinanza-si-nuove-centrali-nucleari-3486615",
+     "l": "B"
+    },
+    {
+     "t": "Milano Finanza — La Camera approva la delega sul nucleare",
+     "u": "https://www.milanofinanza.it/news/energia-la-camera-approva-la-delega-al-governo-per-il-nucleare-sostenibile-nazionale-202606041314031571",
+     "l": "B"
+    },
+    {
+     "t": "LaPresse — Via libera definitivo al ddl nucleare",
+     "u": "https://www.lapresse.it/politica/2026/09/23/nucleare-sostenibile-via-libera-definitivo-al-ddl-del-governo-pichetto-prime-centrali-nel-2033-34/",
+     "l": "B"
+    },
+    {
+     "t": "Senato — Atto Senato n. 1924",
+     "u": "https://www.senato.it/leggi-e-documenti/disegni-di-legge/scheda-ddl?did=60187",
+     "l": "A"
+    },
+    {
+     "t": "Open — Cosa prevede la legge sul nucleare",
+     "u": "https://www.open.online/2026/09/23/legge-nucleare-voto-definitivo-senato-cosa-prevede/",
+     "l": "B"
+    }
+   ],
+   "imp": {
+    "st": "Non ancora misurabile",
+    "h": "Lungo periodo",
+    "fut": "La legge non autorizza ancora nuove centrali: affida al governo dodici mesi per scrivere le regole. Solo dopo si potrà misurare quanta energia nucleare entra nel mix e a che costo.",
+    "fs": 4
+   },
+   "tema": "Energia e ambiente"
+  },
+  {
+   "id": "tetto-contante",
+   "lane": "gov",
+   "who": "Governo · Coalizione FdI-Lega-FI-NM",
+   "title": "Alzare il tetto al contante",
+   "quote": "Aumento del tetto al contante",
+   "para": true,
+   "src": {
+    "t": "Il Sole 24 Ore — Centrodestra, ecco il programma",
+    "u": "https://en.ilsole24ore.com/art/centrodestra-c-e-programma-dall-aumento-tetto-contante-conferma-bonus-edilizi-AEU8PlsB",
+    "l": "B"
+   },
+   "stage": "att",
+   "act": "2023-01-01",
+   "tags": [],
+   "acts": [
+    [
+     "Soglia alzata a 5.000 € (L. 197/2022)",
+     "ok"
+    ],
+    [
+     "In vigore dal 1° gennaio 2023",
+     "ok"
+    ]
+   ],
+   "ev": [
+    [
+     "2022-08-11",
+     "Nel programma: aumento del tetto al contante.",
+     0,
+     "ann"
+    ],
+    [
+     "2022-12-29",
+     "La legge di bilancio 2023 (L. 197/2022) porta la soglia da 1.000 a 5.000 €.",
+     1,
+     "app"
+    ],
+    [
+     "2023-01-01",
+     "Nuova soglia in vigore; confermata anche nel 2026.",
+     2,
+     "att"
+    ]
+   ],
+   "s": [
+    {
+     "t": "Il Sole 24 Ore — Centrodestra, ecco il programma",
+     "u": "https://en.ilsole24ore.com/art/centrodestra-c-e-programma-dall-aumento-tetto-contante-conferma-bonus-edilizi-AEU8PlsB",
+     "l": "B"
+    },
+    {
+     "t": "InvestireOggi — Tetto al contante a 5.000 euro (L. 197/2022)",
+     "u": "https://www.investireoggi.it/tetto-al-contante-prelievi-in-banca/",
+     "l": "B"
+    },
+    {
+     "t": "Money.it — Limiti al contante nel 2026",
+     "u": "https://www.money.it/limite-contanti-libretti-conti-correnti-2023-portatore",
+     "l": "B"
+    }
+   ],
+   "imp": {
+    "st": "Indicatori da definire",
+    "h": "Medio periodo",
+    "fut": "Da misurare: uso del contante e stime dell'evasione, con i dati di Banca d'Italia e MEF."
+   },
+   "tema": "Fisco"
+  },
+  {
+   "id": "piano-casa",
+   "lane": "party",
+   "party": "FdI",
+   "who": "Giorgia Meloni · Fratelli d'Italia",
+   "title": "Piano Casa: 100.000 alloggi in 10 anni",
+   "quote": "Una delle priorità è un grande Piano Casa a prezzi calmierati per le giovani coppie",
+   "src": {
+    "t": "Fiscal Focus — Meeting di Rimini, agosto 2025",
+    "u": "https://www.fiscal-focus.it/piano-casa-2025,3,175870",
+    "l": "B"
+   },
+   "stage": "app",
+   "act": "2026-04-30",
+   "tags": [
+    "Obiettivo: 100.000 alloggi in 10 anni"
+   ],
+   "acts": [
+    [
+     "Decreto-legge Piano Casa approvato",
+     "ok"
+    ],
+    [
+     "Primi bandi e cantieri",
+     "todo"
+    ],
+    [
+     "100.000 alloggi consegnati",
+     "todo"
+    ]
+   ],
+   "ev": [
+    [
+     "2025-08-27",
+     "Al Meeting di Rimini la premier annuncia un grande Piano Casa a prezzi calmierati.",
+     0,
+     "ann"
+    ],
+    [
+     "2026-01-09",
+     "In conferenza stampa: 100.000 case a prezzi calmierati nei prossimi 10 anni.",
+     1
+    ],
+    [
+     "2026-04-30",
+     "Il Consiglio dei ministri approva il decreto-legge Piano Casa, con oltre 10 miliardi di risorse pubbliche.",
+     2,
+     "app"
+    ]
+   ],
+   "s": [
+    {
+     "t": "Fiscal Focus — Meeting di Rimini, agosto 2025",
+     "u": "https://www.fiscal-focus.it/piano-casa-2025,3,175870",
+     "l": "B"
+    },
+    {
+     "t": "Fanpage — Il Piano casa annunciato da Meloni",
+     "u": "https://www.fanpage.it/politica/cose-e-quando-arriva-il-piano-casa-annunciato-da-meloni-100mila-alloggi-a-prezzi-ridotti/",
+     "l": "B"
+    },
+    {
+     "t": "Consiglio dei ministri n. 173 — comunicato del 30 aprile 2026",
+     "u": "https://www.astrid-online.it/static/upload/comu/comunicato-stampa-piano-casa.pdf",
+     "l": "A"
+    },
+    {
+     "t": "Sky TG24 — Piano Casa, le misure",
+     "u": "https://tg24.sky.it/politica/2026/05/01/piano-casa-misure?card=1",
+     "l": "B"
+    }
+   ],
+   "imp": {
+    "st": "Non ancora misurabile",
+    "h": "Lungo periodo",
+    "fut": "Da misurare: alloggi consegnati o recuperati ogni anno rispetto ai 100.000 promessi in dieci anni."
+   },
+   "tema": "Casa"
+  },
+  {
+   "id": "pace-fiscale",
+   "lane": "party",
+   "party": "Lega",
+   "who": "Matteo Salvini · Lega",
+   "title": "Pace fiscale e rottamazione delle cartelle",
+   "quote": "Pace fiscale e \"saldo e stralcio\": accordo tra cittadini ed Erario per la risoluzione del pregresso",
+   "src": {
+    "t": "Programma \"Per l'Italia\", agosto 2022 (PDF)",
+    "u": "https://www.money.it/IMG/pdf/programma_centrodestra.pdf",
+    "l": "A"
+   },
+   "stage": "att",
+   "act": "2026-01-20",
+   "tags": [
+    "Rottamazione-quater (2023) e quinquies (2026)"
+   ],
+   "acts": [
+    [
+     "Rottamazione-quater (2023)",
+     "ok"
+    ],
+    [
+     "Rottamazione-quinquies (L. 199/2025)",
+     "ok"
+    ]
+   ],
+   "ev": [
+    [
+     "2022-08-11",
+     "Promessa nel programma di coalizione; per la Lega è la priorità fiscale.",
+     0,
+     "ann"
+    ],
+    [
+     "2023-01",
+     "Parte la rottamazione-quater.",
+     1,
+     "att"
+    ],
+    [
+     "2025-11-10",
+     "Salvini: «C'è la pace fiscale in legge di bilancio».",
+     2
+    ],
+    [
+     "2025-12-30",
+     "La legge di bilancio 2026 (L. 199/2025) introduce la rottamazione-quinquies.",
+     3
+    ],
+    [
+     "2026-01-20",
+     "Si aprono le domande, fino al 30 aprile 2026; rate fino a nove anni.",
+     4
+    ]
+   ],
+   "s": [
+    {
+     "t": "Programma \"Per l'Italia\", agosto 2022 (PDF)",
+     "u": "https://www.money.it/IMG/pdf/programma_centrodestra.pdf",
+     "l": "A"
+    },
+    {
+     "t": "BlogSicilia — Salvini e la rottamazione quinquies",
+     "u": "https://www.blogsicilia.it/oltrelostretto/rottamazione-cartelle-esattoriali/1198264/",
+     "l": "B"
+    },
+    {
+     "t": "Sky TG24 — Rottamazione quinquies, come funziona",
+     "u": "https://tg24.sky.it/economia/2025/11/11/rottamazione-quinquies-cartelle-esattoriali-come-funziona",
+     "l": "B"
+    },
+    {
+     "t": "NT+ Fisco — La rottamazione quinquies nella L. 199/2025",
+     "u": "https://ntplusfisco.ilsole24ore.com/art/rottamazione-quinquies-via-istruzioni-operative-completano-quadro-AIZ4RUu",
+     "l": "B"
+    },
+    {
+     "t": "Informazione Fiscale — Domande dal 20 gennaio al 30 aprile",
+     "u": "https://www.informazionefiscale.it/Rottamazione-quinquies-cos-e-come-funziona",
+     "l": "B"
+    },
+    {
+     "t": "InvestireOggi — La quater ha deluso per adesioni",
+     "u": "https://www.investireoggi.it/rottamazione-quinquies-confermata-ecco-la-data-di-avvio/",
+     "l": "B"
+    }
+   ],
+   "imp": {
+    "st": "Indicatori da definire",
+    "h": "Medio periodo",
+    "fut": "Da misurare: somme incassate rispetto alle stime e quanti contribuenti restano in regola con le rate. Secondo la stampa la quater ha deluso per adesioni e sostenibilità delle rate.",
+    "fs": 5
+   },
+   "tema": "Fisco"
+  },
+  {
+   "id": "irpef-33",
+   "lane": "party",
+   "party": "FI",
+   "who": "Antonio Tajani · Forza Italia",
+   "title": "IRPEF al 33% per il ceto medio fino a 60.000 €",
+   "quote": "dal 35 al 33 per cento per i redditi fino a 60mila euro",
+   "src": {
+    "t": "Il Messaggero — intervista ad Antonio Tajani, settembre 2024",
+    "u": "https://www.esteri.it/it/sala_stampa/archivionotizie/interviste/2024/09/tajani-tasse-giu-al-ceto-medio-portiamo-lirpef-al-33-per-i-redditi-sotto-i-60mila-euro-pensioni-minime-sopra-i-600-euro-il-messaggero/",
+    "l": "B"
+   },
+   "stage": "att",
+   "act": "2026-01-01",
+   "tags": [
+    "Ridimensionata: fino a 50.000 € invece di 60.000 €"
+   ],
+   "acts": [
+    [
+     "Seconda aliquota dal 35% al 33% (L. 199/2025)",
+     "ok"
+    ],
+    [
+     "Soglia estesa a 60.000 € (la manovra 2027 propone 55.000 €)",
+     "todo"
+    ]
+   ],
+   "ev": [
+    [
+     "2024-09",
+     "Tajani indica la priorità: IRPEF dal 35 al 33% per i redditi fino a 60.000 €.",
+     0,
+     "ann"
+    ],
+    [
+     "2025-12-30",
+     "La legge di bilancio 2026 (L. 199/2025) porta la seconda aliquota al 33%, per i redditi fino a 50.000 €.",
+     1,
+     "app"
+    ],
+    [
+     "2026-01-01",
+     "Il taglio è in vigore.",
+     1,
+     "att"
+    ],
+    [
+     "2026-10-28",
+     "La manovra 2027 approvata in Consiglio dei ministri estende il 33% fino a 55.000 €.",
+     2
+    ]
+   ],
+   "s": [
+    {
+     "t": "Il Messaggero — intervista ad Antonio Tajani, settembre 2024",
+     "u": "https://www.esteri.it/it/sala_stampa/archivionotizie/interviste/2024/09/tajani-tasse-giu-al-ceto-medio-portiamo-lirpef-al-33-per-i-redditi-sotto-i-60mila-euro-pensioni-minime-sopra-i-600-euro-il-messaggero/",
+     "l": "B"
+    },
+    {
+     "t": "LeggiOggi — Taglio IRPEF 2026: la seconda aliquota scende al 33%",
+     "u": "https://www.leggioggi.it/taglio-irpef-2026-aliquote-per-il-ceto-medio/",
+     "l": "B"
+    },
+    {
+     "t": "QuiFinanza — Manovra 2027: 33% fino a 55.000 euro",
+     "u": "https://quifinanza.it/fisco-tasse/taglio-irpef-2027-quanti-beneficiari/1022035/",
+     "l": "B"
+    },
+    {
+     "t": "AGI — Manovra 2026, impatto in busta paga",
+     "u": "https://www.agi.it/economia/news/2025-12-23/manovra-2026-misure-dettagli-34776415/",
+     "l": "B"
+    },
+    {
+     "t": "L'Espresso — Manovra 2027 in Consiglio dei ministri",
+     "u": "https://lespresso.it/c/economia/2026/10/28/manovra-legge-di-bilancio-cosa-prevede-meloni-irpef-flat-tax-bollo-targhe-opposizioni-giorgetti/65610",
+     "l": "B"
+    }
+   ],
+   "imp": {
+    "st": "In misura",
+    "h": "Breve periodo",
+    "fut": "Beneficio stimato in busta paga: tra 34 e 440 euro l'anno a seconda del reddito. È una stima riportata dalla stampa, non ancora una misura.",
+    "fs": 3
+   },
+   "tema": "Fisco"
+  },
+  {
+   "id": "congedo-paritario",
+   "lane": "party",
+   "party": "PD",
+   "who": "Elly Schlein · Partito Democratico",
+   "title": "Congedo paritario: 5 mesi per ciascun genitore",
+   "quote": "Cinque mesi di congedo parentale obbligatorio per ciascun genitore, non trasferibile",
+   "para": true,
+   "src": {
+    "t": "AGI — 25 febbraio 2026",
+    "u": "https://www.agi.it/politica/news/2026-02-25/stop-della-maggioranza-al-congedo-paritario-insorgono-le-opposizioni-35779769/",
+    "l": "B"
+   },
+   "stage": "abb",
+   "act": "2026-02-24",
+   "tags": [
+    "Respinta dalla maggioranza"
+   ],
+   "acts": [
+    [
+     "Proposta di legge depositata (A.C. 2228)",
+     "ok"
+    ],
+    [
+     "Discussione in aula",
+     "ok"
+    ],
+    [
+     "Approvazione alla Camera",
+     "no"
+    ]
+   ],
+   "ev": [
+    [
+     "2025-02-05",
+     "Presentata la proposta A.C. 2228, prima firmataria Schlein, firmata da tutte le opposizioni.",
+     1,
+     "for"
+    ],
+    [
+     "2026-02-20",
+     "La proposta arriva in aula alla Camera in quota opposizione.",
+     2,
+     "iter"
+    ],
+    [
+     "2026-02-24",
+     "La maggioranza approva emendamenti che sopprimono l'intero testo, dopo il parere negativo sulle coperture.",
+     3,
+     "abb"
+    ]
+   ],
+   "s": [
+    {
+     "t": "AGI — Stop della maggioranza al congedo paritario",
+     "u": "https://www.agi.it/politica/news/2026-02-25/stop-della-maggioranza-al-congedo-paritario-insorgono-le-opposizioni-35779769/",
+     "l": "B"
+    },
+    {
+     "t": "Camera — Proposta di legge A.C. 2228 (copia del testo)",
+     "u": "https://www.informazionefiscale.it/IMG/pdf/leg.19.pdl.camera.2228_19pdl0127720.pdf",
+     "l": "A"
+    },
+    {
+     "t": "Open — Il congedo paritario arriva in aula",
+     "u": "https://www.open.online/2026/02/20/congedo-mamma-papa-nuova-legge-parita-stop-governo-meloni/",
+     "l": "B"
+    },
+    {
+     "t": "Pagella Politica — Dietro la bocciatura del congedo parentale",
+     "u": "https://pagellapolitica.it/articoli/ritardo-governo-bocciatura-proposta-congedo-parentale",
+     "l": "B"
+    }
+   ],
+   "tema": "Lavoro e welfare"
+  },
+  {
+   "id": "settimana-corta",
+   "lane": "party",
+   "party": "M5S",
+   "who": "Giuseppe Conte · Movimento 5 Stelle",
+   "title": "Settimana corta: 32 ore a parità di stipendio",
+   "quote": "ridurre in via sperimentale l'orario di lavoro da 40 a 32 ore, a parità di retribuzione",
+   "src": {
+    "t": "La Notizia — Giuseppe Conte sulla settimana corta",
+    "u": "https://www.lanotiziagiornale.it/?p=328204",
+    "l": "B"
+   },
+   "stage": "abb",
+   "act": "2026-03-03",
+   "tags": [
+    "Respinta dalla maggioranza"
+   ],
+   "acts": [
+    [
+     "Proposta depositata (A.C. 1000)",
+     "ok"
+    ],
+    [
+     "Testo unitario delle opposizioni in commissione",
+     "ok"
+    ],
+    [
+     "Approvazione alla Camera",
+     "no"
+    ]
+   ],
+   "ev": [
+    [
+     "2023-03-15",
+     "Conte presenta la proposta A.C. 1000: orario fino a 32 ore a parità di retribuzione.",
+     1,
+     "for"
+    ],
+    [
+     "2024-04",
+     "Inizia l'esame in commissione Lavoro insieme alle proposte di AVS e PD.",
+     2,
+     "iter"
+    ],
+    [
+     "2025-02-13",
+     "Il testo unitario torna in commissione per volontà della maggioranza.",
+     3
+    ],
+    [
+     "2026-03-03",
+     "La Camera approva un emendamento che sopprime il testo unitario (A.C. 2067, con la proposta di Conte abbinata), per mancanza di coperture.",
+     4,
+     "abb"
+    ]
+   ],
+   "s": [
+    {
+     "t": "La Notizia — Giuseppe Conte sulla settimana corta",
+     "u": "https://www.lanotiziagiornale.it/?p=328204",
+     "l": "B"
+    },
+    {
+     "t": "Camera — Proposta di legge A.C. 1000",
+     "u": "https://documenti.camera.it/leg19/pdl/pdf/leg.19.pdl.camera.1000.19PDL0028580.pdf",
+     "l": "A"
+    },
+    {
+     "t": "Sky TG24 — Le proposte sulla settimana corta in esame (aprile 2024)",
+     "u": "https://tg24.sky.it/politica/2024/04/03/lavoro-settimana-corta-italia-proposte-legge-camera",
+     "l": "B"
+    },
+    {
+     "t": "Sky TG24 — Riduzione dell'orario di lavoro in stand by",
+     "u": "https://tg24.sky.it/politica/2025/02/13/riduzione-orario-lavoro-proposta-legge",
+     "l": "B"
+    },
+    {
+     "t": "ItaliaOggi — Settimana corta, la proposta bocciata dalla Camera",
+     "u": "https://www.italiaoggi.it/diritto-e-fisco/lavoro-e-previdenza/settimana-corta-la-proposta-di-legge-bocciata-dalla-camera-xta7ne88",
+     "l": "B"
+    }
+   ],
+   "tema": "Lavoro e welfare"
+  },
+  {
+   "id": "stop-sbarchi",
+   "lane": "gov",
+   "who": "Governo · Coalizione FdI-Lega-FI-NM",
+   "title": "Fermare gli sbarchi con gli accordi nel Nord Africa",
+   "quote": "Blocco degli sbarchi per fermare, in accordo con le autorità del nord Africa, la tratta degli esseri umani",
+   "src": {
+    "t": "Programma \"Per l'Italia\", agosto 2022 (PDF)",
+    "u": "https://www.money.it/IMG/pdf/programma_centrodestra.pdf",
+    "l": "A"
+   },
+   "stage": "att",
+   "act": "2024-02-21",
+   "tags": [
+    "Sbarchi più che dimezzati dal 2023, non bloccati"
+   ],
+   "acts": [
+    [
+     "Protocollo con l'Albania firmato e ratificato",
+     "ok"
+    ],
+    [
+     "Centri in Albania pienamente operativi",
+     "half"
+    ],
+    [
+     "Arrivi via mare in calo rispetto al 2023",
+     "ok"
+    ],
+    [
+     "Blocco degli sbarchi",
+     "no"
+    ]
+   ],
+   "ev": [
+    [
+     "2022-08-11",
+     "Nel programma: blocco degli sbarchi in accordo con le autorità del Nord Africa.",
+     0,
+     "ann"
+    ],
+    [
+     "2023-11-06",
+     "Italia e Albania firmano a Roma il protocollo sulla gestione dei migranti.",
+     1,
+     "for"
+    ],
+    [
+     "2024-02-21",
+     "Legge 14/2024: il Parlamento ratifica il protocollo; in vigore dal giorno dopo.",
+     1,
+     "att"
+    ],
+    [
+     "2025-12-31",
+     "Viminale: 66.296 arrivi via mare nel 2025, in linea con il 2024 e il 58% in meno del 2023.",
+     2
+    ],
+    [
+     "2026-08-13",
+     "Il ministro dell'Interno in audizione: i centri in Albania \"quando funzioneranno\" saranno un modello.",
+     4
+    ],
+    [
+     "2026-11-19",
+     "Viminale: 28.510 arrivi dal 1° gennaio, contro 63.086 nello stesso periodo del 2025.",
+     3
+    ]
+   ],
+   "s": [
+    {
+     "t": "Programma \"Per l'Italia\", agosto 2022 (PDF)",
+     "u": "https://www.money.it/IMG/pdf/programma_centrodestra.pdf",
+     "l": "A"
+    },
+    {
+     "t": "Gazzetta Ufficiale — Legge 21 febbraio 2024, n. 14 (protocollo Italia-Albania)",
+     "u": "https://www.gazzettaufficiale.it/eli/id/2024/02/22/24G00028/sg",
+     "l": "A"
+    },
+    {
+     "t": "Stranieri in Italia — Viminale: gli sbarchi nel 2025",
+     "u": "https://stranieriinitalia.it/attualita/viminale-nel-2025-sbarchi-quasi-stabili-5795-rispetto-al-2023/",
+     "l": "B"
+    },
+    {
+     "t": "Il Politico — I dati del Viminale al 19 novembre 2026",
+     "u": "https://www.ilpoliticoweb.it/sbarchi-2026-dimezzati-rimpatri-spagna-canarie/",
+     "l": "B"
+    },
+    {
+     "t": "Il Fatto Quotidiano — Audizione del ministro sui centri in Albania",
+     "u": "https://www.ilfattoquotidiano.it/2026/08/13/piantedosi-i-centri-in-albania-non-sono-un-fallimento-quando-funzioneranno-saranno-un-modello-per-leuropa/8478525/",
+     "l": "B"
+    },
+    {
+     "t": "Viminale — Cruscotto statistico giornaliero (confronto 2023-2025)",
+     "u": "https://immigrazione.it/docs/2025/cruscotto-statistico-giornaliero-30-aprile-2025.pdf",
+     "l": "A"
+    }
+   ],
+   "imp": {
+    "st": "In misura",
+    "h": "Breve periodo",
+    "ind": [
+     {
+      "n": "Persone sbarcate in Italia in un anno",
+      "pts": [
+       [
+        "2023",
+        157651,
+        "157.651",
+        5
+       ],
+       [
+        "2024",
+        66617,
+        "66.617",
+        5
+       ],
+       [
+        "2025",
+        66296,
+        "66.296",
+        2
+       ]
+      ]
+     }
+    ],
+    "nota": "Gli arrivi dipendono anche dalla situazione nei Paesi di partenza e dagli accordi europei: il calo non si può attribuire a una sola misura."
+   },
+   "tema": "Immigrazione"
+  },
+  {
+   "id": "codice-appalti",
+   "lane": "gov",
+   "who": "Governo · Coalizione FdI-Lega-FI-NM",
+   "title": "Semplificare il Codice degli appalti",
+   "quote": "Semplificazione del Codice degli appalti",
+   "src": {
+    "t": "Programma \"Per l'Italia\", agosto 2022 (PDF)",
+    "u": "https://www.money.it/IMG/pdf/programma_centrodestra.pdf",
+    "l": "A"
+   },
+   "stage": "att",
+   "act": "2024-12-31",
+   "tags": [
+    "Corretto dopo un anno e mezzo"
+   ],
+   "acts": [
+    [
+     "Nuovo Codice dei contratti pubblici (d.lgs. 36/2023)",
+     "ok"
+    ],
+    [
+     "Gare digitali dal 2024",
+     "ok"
+    ],
+    [
+     "Correttivo (d.lgs. 209/2024)",
+     "ok"
+    ],
+    [
+     "Tempi delle gare misurati",
+     "todo"
+    ]
+   ],
+   "ev": [
+    [
+     "2022-08-11",
+     "Nel programma: semplificazione del Codice degli appalti.",
+     0,
+     "ann"
+    ],
+    [
+     "2023-03-28",
+     "Il Consiglio dei ministri approva in via definitiva il nuovo Codice dei contratti pubblici.",
+     1,
+     "app"
+    ],
+    [
+     "2023-07-01",
+     "Il Codice diventa efficace; la digitalizzazione delle gare parte dal 1° gennaio 2024.",
+     2,
+     "att"
+    ],
+    [
+     "2024-12-31",
+     "In Gazzetta il correttivo, d.lgs. 209/2024, che modifica il Codice dopo la prima applicazione.",
+     3
+    ]
+   ],
+   "s": [
+    {
+     "t": "Programma \"Per l'Italia\", agosto 2022 (PDF)",
+     "u": "https://www.money.it/IMG/pdf/programma_centrodestra.pdf",
+     "l": "A"
+    },
+    {
+     "t": "MIT — Codice Appalti approvato in Consiglio dei ministri",
+     "u": "https://www.mit.gov.it/comunicazione/news/appalti-il-cdm-approva-il-codice-salvini",
+     "l": "A"
+    },
+    {
+     "t": "DLA Piper — Il nuovo Codice dei contratti pubblici",
+     "u": "https://www.dlapiper.com/it-it/insights/publications/law-in-tech/the-new-italian-public-contracts-code",
+     "l": "B"
+    },
+    {
+     "t": "Diritto.it — Il correttivo al Codice appalti (d.lgs. 209/2024)",
+     "u": "https://www.diritto.it/correttivo-codice-appalti-2024-testo-pdf/",
+     "l": "B"
+    }
+   ],
+   "imp": {
+    "st": "Indicatori da definire",
+    "h": "Medio periodo",
+    "fut": "Da misurare: tempi medi tra bando e aggiudicazione e quota di affidamenti senza gara, con i dati ANAC."
+   },
+   "tema": "Pubblica amministrazione"
+  },
+  {
+   "id": "abuso-ufficio",
+   "lane": "gov",
+   "who": "Governo · ministro Nordio (Giustizia)",
+   "title": "Cancellare il reato di abuso d'ufficio",
+   "quote": "Abolire il reato di abuso d'ufficio, per eliminare la \"paura della firma\" degli amministratori",
+   "para": true,
+   "src": {
+    "t": "Pagella Politica — L'abolizione dell'abuso d'ufficio",
+    "u": "https://pagellapolitica.it/articoli/abrogazione-reato-abuso-ufficio-costituzionale",
+    "l": "B"
+   },
+   "stage": "att",
+   "act": "2024-08-09",
+   "tags": [
+    "Confermata dalla Corte costituzionale"
+   ],
+   "acts": [
+    [
+     "Legge 114/2024 approvata",
+     "ok"
+    ],
+    [
+     "Vaglio della Corte costituzionale",
+     "ok"
+    ],
+    [
+     "Compatibilità con la direttiva UE anticorruzione",
+     "todo"
+    ]
+   ],
+   "ev": [
+    [
+     "2024-07",
+     "La Camera approva in via definitiva il disegno di legge del ministro Nordio.",
+     0,
+     "app"
+    ],
+    [
+     "2024-08-09",
+     "Legge 114/2024: l'articolo 323 del codice penale è abrogato.",
+     1,
+     "att"
+    ],
+    [
+     "2025-07-03",
+     "La Corte costituzionale (sent. 95/2025) giudica legittima l'abrogazione.",
+     2
+    ],
+    [
+     "2026-04-22",
+     "Il ministro esclude di reintrodurre il reato, nonostante la nuova direttiva europea anticorruzione.",
+     3
+    ]
+   ],
+   "s": [
+    {
+     "t": "Pagella Politica — L'abolizione dell'abuso d'ufficio",
+     "u": "https://pagellapolitica.it/articoli/abrogazione-reato-abuso-ufficio-costituzionale",
+     "l": "B"
+    },
+    {
+     "t": "Formazione Giuridica — L. 9 agosto 2024, n. 114",
+     "u": "https://www.formazionegiuridica.org/news/le-nostre-news/648-l-abrogazione-del-reato-di-abuso-d-ufficio-operata-con-l-9-agosto-2024-n-114-c-d-legge-nordio-non-e-incostituzionale",
+     "l": "B"
+    },
+    {
+     "t": "Dimensione Informazione — Corte costituzionale, sentenza n. 95/2025",
+     "u": "https://www.dimensioneinformazione.com/2025/09/11/legittima-labrogazione-dellabuso-dufficio-le-scelte-di-politica-criminale-spettano-soltanto-al-legislatore-nazionale/",
+     "l": "B"
+    },
+    {
+     "t": "Altalex — Nordio: il reato non verrà reintrodotto",
+     "u": "https://www.altalex.com/documents/news/2026/04/28/nordio-reato-abuso-ufficio-non-verra-reintrodotto",
+     "l": "B"
+    }
+   ],
+   "imp": {
+    "st": "Indicatori da definire",
+    "h": "Medio periodo",
+    "fut": "Da misurare: tempi delle decisioni amministrative nei Comuni e procedimenti per i reati rimasti, come l'indebita destinazione di denaro pubblico."
+   },
+   "tema": "Giustizia"
+  },
+  {
+   "id": "accise",
+   "lane": "party",
+   "party": "FdI",
+   "who": "Giorgia Meloni · Fratelli d'Italia",
+   "title": "Abolire le accise sui carburanti",
+   "quote": "Noi pretendiamo che le accise vengano progressivamente abolite",
+   "src": {
+    "t": "Pagella Politica — Il video di Meloni del maggio 2019",
+    "u": "https://pagellapolitica.it/articoli/schlein-aumento-accise-diesel-meloni",
+    "l": "B"
+   },
+   "stage": "ann",
+   "act": "2019-05",
+   "tags": [
+    "Solo tagli temporanei nel 2026"
+   ],
+   "acts": [
+    [
+     "Proposta di abolizione progressiva",
+     "todo"
+    ],
+    [
+     "Taglio Draghi da 25 centesimi rinnovato",
+     "no"
+    ],
+    [
+     "Riallineamento gasolio-benzina (aumento sul diesel, calo sulla benzina)",
+     "half"
+    ],
+    [
+     "Tagli temporanei con l'accisa mobile",
+     "half"
+    ]
+   ],
+   "ev": [
+    [
+     "2019-05",
+     "In un video per le europee Meloni chiede l'abolizione progressiva delle accise.",
+     0,
+     "ann"
+    ],
+    [
+     "2023-01-01",
+     "Il governo non rinnova il taglio da 25 centesimi: le accise tornano ai livelli precedenti.",
+     0
+    ],
+    [
+     "2025-03",
+     "Il Consiglio dei ministri avvia il riallineamento: +1,5 centesimi sul gasolio, −1,5 sulla benzina.",
+     0
+    ],
+    [
+     "2026-01-01",
+     "La legge di bilancio 2026 completa il riallineamento: entrambe a circa 67 centesimi al litro.",
+     0
+    ],
+    [
+     "2026-06-06",
+     "Settima proroga dei tagli temporanei decisi per i rincari dovuti alla guerra in Medio Oriente.",
+     1
+    ],
+    [
+     "2026-11-23",
+     "Scade l'ultimo taglio temporaneo sul gasolio: dal 24 novembre nessuno sconto.",
+     2
+    ]
+   ],
+   "s": [
+    {
+     "t": "Pagella Politica — Meloni, Schlein e le accise",
+     "u": "https://pagellapolitica.it/articoli/schlein-aumento-accise-diesel-meloni",
+     "l": "B"
+    },
+    {
+     "t": "Il Post — Il governo proroga di nuovo la riduzione delle accise",
+     "u": "https://www.ilpost.it/2026/06/06/sconto-carburanti-quando-scade/",
+     "l": "B"
+    },
+    {
+     "t": "QuiFinanza — Terminato lo sconto sulle accise del gasolio",
+     "u": "https://quifinanza.it/osservatorio-prezzi/sconto-accise-gasolio-prezzi-24-novembre-2026/1025558/",
+     "l": "B"
+    }
+   ],
+   "tema": "Fisco"
+  },
+  {
+   "id": "codice-strada",
+   "lane": "party",
+   "party": "Lega",
+   "who": "Matteo Salvini · Lega",
+   "title": "Nuovo Codice della strada",
+   "quote": "Un nuovo Codice della strada per ridurre incidenti e vittime, con una linea dura per i recidivi",
+   "para": true,
+   "src": {
+    "t": "MIT — Il ddl sul Codice della strada in Consiglio dei ministri",
+    "u": "https://mit.gov.it/node/18945",
+    "l": "A"
+   },
+   "stage": "att",
+   "act": "2024-12-14",
+   "tags": [
+    "Calo delle vittime nei primi mesi"
+   ],
+   "acts": [
+    [
+     "Ddl approvato dal governo",
+     "ok"
+    ],
+    [
+     "Legge 177/2024 approvata",
+     "ok"
+    ],
+    [
+     "In vigore dal 14 dicembre 2024",
+     "ok"
+    ],
+    [
+     "Decreti delegati per la revisione completa del Codice",
+     "todo"
+    ]
+   ],
+   "ev": [
+    [
+     "2023-06",
+     "Salvini presenta il pacchetto di modifiche al Codice della strada.",
+     0,
+     "ann"
+    ],
+    [
+     "2023-09-18",
+     "Il Consiglio dei ministri approva il disegno di legge.",
+     0,
+     "for"
+    ],
+    [
+     "2024-03-27",
+     "La Camera approva il testo, con modifiche.",
+     1,
+     "iter"
+    ],
+    [
+     "2024-11-20",
+     "Il Senato approva in via definitiva: 83 sì, 47 no, un astenuto.",
+     2,
+     "app"
+    ],
+    [
+     "2024-12-14",
+     "La legge 177/2024 entra in vigore.",
+     2,
+     "att"
+    ],
+    [
+     "2025-04-15",
+     "Primi quattro mesi: 348 morti contro 398 nello stesso periodo dell'anno prima (Polizia stradale e Carabinieri).",
+     3
+    ]
+   ],
+   "s": [
+    {
+     "t": "MIT — Il ddl sul Codice della strada in Consiglio dei ministri",
+     "u": "https://mit.gov.it/node/18945",
+     "l": "A"
+    },
+    {
+     "t": "Senato — Scheda del ddl (A.C. 1435)",
+     "u": "https://www.senato.it/leggi-e-documenti/disegni-di-legge/scheda-ddl?did=57547",
+     "l": "A"
+    },
+    {
+     "t": "MIT — Dal Senato l'ok definitivo al Codice della strada",
+     "u": "https://mit.gov.it/node/20133",
+     "l": "A"
+    },
+    {
+     "t": "MIT — Nei primi 4 mesi calano morti, incidenti e feriti",
+     "u": "https://mit.gov.it/index.php/comunicazione/news/sicurezza-stradale-nei-primi-4-mesi-con-il-nuovo-codice-calano-morti-incidenti-e",
+     "l": "A"
+    }
+   ],
+   "imp": {
+    "st": "In misura",
+    "h": "Breve periodo",
+    "ind": [
+     {
+      "n": "Morti in incidenti stradali, 14 dicembre–13 aprile",
+      "pts": [
+       [
+        "2023-24",
+        398,
+        "398",
+        3
+       ],
+       [
+        "2024-25",
+        348,
+        "348",
+        3
+       ]
+      ]
+     }
+    ],
+    "nota": "Dati preliminari di Polizia stradale e Carabinieri, non ancora le statistiche Istat. Il confronto con l'anno prima non isola l'effetto della sola legge."
+   },
+   "tema": "Infrastrutture e trasporti"
+  },
+  {
+   "id": "ius-italiae",
+   "lane": "party",
+   "party": "FI",
+   "who": "Antonio Tajani · Forza Italia",
+   "title": "Ius Italiae: cittadinanza dopo 10 anni di scuola",
+   "quote": "Dopo dieci anni di scuola dell'obbligo condotta con profitto, puoi diventare cittadino italiano",
+   "src": {
+    "t": "Quotidiano Nazionale — Tajani presenta lo Ius Italiae",
+    "u": "https://www.quotidiano.net/politica/ius-italiae-proposta-forza-italia-vli1edly",
+    "l": "B"
+   },
+   "stage": "for",
+   "act": "2024-10-09",
+   "tags": [
+    "Contraria la maggioranza: FdI e Lega dicono no"
+   ],
+   "acts": [
+    [
+     "Proposta depositata alla Camera e al Senato",
+     "ok"
+    ],
+    [
+     "Esame in commissione",
+     "todo"
+    ],
+    [
+     "Accordo con gli alleati di governo",
+     "no"
+    ]
+   ],
+   "ev": [
+    [
+     "2024-10-05",
+     "Tajani presenta a Milano la proposta di Forza Italia sulla cittadinanza.",
+     1,
+     "ann"
+    ],
+    [
+     "2024-10-09",
+     "La proposta è depositata alla Camera e al Senato, primi firmatari i capigruppo Barelli e Gasparri.",
+     2,
+     "for"
+    ]
+   ],
+   "s": [
+    {
+     "t": "Quotidiano Nazionale — Tajani presenta lo Ius Italiae",
+     "u": "https://www.quotidiano.net/politica/ius-italiae-proposta-forza-italia-vli1edly",
+     "l": "B"
+    },
+    {
+     "t": "Sky TG24 — Ius Italiae, cosa prevede",
+     "u": "https://tg24.sky.it/politica/2024/10/06/ius-italiae-proposta-cittadinanza-forza-italia-cosa-prevede",
+     "l": "B"
+    },
+    {
+     "t": "Askanews — FI deposita la proposta a Camera e Senato",
+     "u": "https://askanews.it/2024/10/09/fi-ha-depositato-la-sua-proposta-di-legge-sulla-cittadinanza-a-camera-e-senato/",
+     "l": "B"
+    },
+    {
+     "t": "Il Messaggero — Perché Lega e FdI dicono no",
+     "u": "https://www.ilmessaggero.it/politica/ius_italiae_proposta_cittadinanza_forza_italia_cosa_prevede-8398500.html",
+     "l": "B"
+    }
+   ],
+   "tema": "Immigrazione"
+  },
+  {
+   "id": "legge-cinema",
+   "lane": "party",
+   "party": "PD",
+   "who": "Elly Schlein · Partito Democratico",
+   "title": "Riforma del cinema",
+   "quote": "Una riforma del cinema con trasparenza sui fondi e tutele per i lavoratori dello spettacolo",
+   "para": true,
+   "src": {
+    "t": "Quotidiano Nazionale — Cinema, ok del Senato alla riforma",
+    "u": "https://www.quotidiano.net/politica/cinema-ok-del-senato-alla-riforma-voluta-da-schlein-trasparenza-sui-fondi-e-welfare-2-anni-al-governo-per-i-decreti-a4b6d589",
+    "l": "B"
+   },
+   "stage": "app",
+   "act": "2026-11-04",
+   "tags": [
+    "Approvata con voto bipartisan"
+   ],
+   "acts": [
+    [
+     "Proposta depositata (A.C. 2360)",
+     "ok"
+    ],
+    [
+     "Approvata alla Camera",
+     "ok"
+    ],
+    [
+     "Approvata definitivamente al Senato",
+     "ok"
+    ],
+    [
+     "Decreti del governo (entro due anni)",
+     "todo"
+    ]
+   ],
+   "ev": [
+    [
+     "2025-04-15",
+     "Schlein presenta la proposta di legge A.C. 2360 sul cinema.",
+     0,
+     "for"
+    ],
+    [
+     "2026-09-10",
+     "La Camera approva il testo unificato, con proposte di FdI, M5S, Azione e Lega abbinate: 218 sì, 6 no.",
+     1,
+     "iter"
+    ],
+    [
+     "2026-11-04",
+     "Il Senato approva all'unanimità: 123 sì. Il governo ha due anni per i decreti.",
+     2,
+     "app"
+    ]
+   ],
+   "s": [
+    {
+     "t": "Openparlamento — C.2360 Disposizioni in materia di cinema",
+     "u": "https://parlamento19.openpolis.it/attivita_legislativa/disegni_di_legge/C_2360",
+     "l": "B"
+    },
+    {
+     "t": "Askanews — Dalla Camera ok bipartisan alla legge sul cinema",
+     "u": "https://askanews.it/2026/09/10/dalla-camera-ok-bipartisan-alla-legge-sul-cinema/",
+     "l": "B"
+    },
+    {
+     "t": "Quotidiano Nazionale — Cinema, ok del Senato alla riforma",
+     "u": "https://www.quotidiano.net/politica/cinema-ok-del-senato-alla-riforma-voluta-da-schlein-trasparenza-sui-fondi-e-welfare-2-anni-al-governo-per-i-decreti-a4b6d589",
+     "l": "B"
+    }
+   ],
+   "imp": {
+    "st": "Non ancora misurabile",
+    "h": "Medio periodo",
+    "fut": "L'Agenzia per il cinema nasce dal 2028 e servono i decreti del governo. Solo dopo si potranno misurare fondi assegnati e tutele per i lavoratori."
+   },
+   "tema": "Cultura"
+  },
+  {
+   "id": "stop-insediamenti",
+   "lane": "party",
+   "party": "M5S",
+   "who": "Giuseppe Conte · Movimento 5 Stelle",
+   "title": "Stop al commercio con gli insediamenti in Cisgiordania",
+   "quote": "Vietare l'importazione di beni e servizi dagli insediamenti israeliani nel territorio palestinese occupato",
+   "para": true,
+   "src": {
+    "t": "Amnesty International Italia — 14 maggio 2026",
+    "u": "https://www.amnesty.it/una-legge-per-lo-stop-al-commercio-con-gli-insediamenti-illegali/",
+    "l": "B"
+   },
+   "stage": "for",
+   "act": "2026-11-03",
+   "tags": [
+    "Procedura d'urgenza respinta"
+   ],
+   "acts": [
+    [
+     "Proposta depositata alla Camera",
+     "ok"
+    ],
+    [
+     "Procedura d'urgenza",
+     "no"
+    ],
+    [
+     "Esame in commissione",
+     "todo"
+    ]
+   ],
+   "ev": [
+    [
+     "2026-05-14",
+     "Depositata alla Camera la proposta firmata da Conte, Schlein, Fratoianni e Bonelli, promossa da oltre 20 organizzazioni.",
+     0,
+     "for"
+    ],
+    [
+     "2026-11-03",
+     "La Camera respinge la richiesta di procedura d'urgenza: 109 sì, 149 no.",
+     1
+    ]
+   ],
+   "s": [
+    {
+     "t": "Amnesty International Italia — 14 maggio 2026",
+     "u": "https://www.amnesty.it/una-legge-per-lo-stop-al-commercio-con-gli-insediamenti-illegali/",
+     "l": "B"
+    },
+    {
+     "t": "L'Espresso — Bocciata l'urgenza per lo stop alle importazioni",
+     "u": "https://lespresso.it/c/politica/2026/11/3/conte-camera-intervento-accordo-israele-stato-palestina-legge-insediamenti-importazioni-video/65702",
+     "l": "B"
+    }
+   ],
+   "tema": "Esteri"
+  }
+ ]
+}
