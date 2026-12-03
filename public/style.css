@@ -176,15 +176,6 @@ button.fig1[aria-pressed=true]{border-color:var(--hot);box-shadow:inset 0 0 0 1p
 .count{margin:6px 0 0;font-size:14px;color:var(--mute);min-height:22px}
 .count button{border:0;background:none;padding:0 0 0 6px;text-decoration:underline;text-underline-offset:3px;color:var(--ink);font-size:14px}
 
-.tm{background:var(--paper);border-radius:14px;padding:12px 16px 8px;margin:10px 0 14px;border:1px solid var(--line)}
-.tm.past{border-color:var(--ink);box-shadow:inset 4px 0 0 var(--ink)}
-.tmh{display:flex;justify-content:space-between;gap:12px;align-items:baseline;flex-wrap:wrap;font-size:15px}
-.tmdate{font:600 18px 'Space Grotesk',sans-serif;font-variant-numeric:tabular-nums}
-.tmrow{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:12px;align-items:center;margin-top:6px}
-.tmplay{width:44px;height:44px;border-radius:50%;border:0;background:var(--ink);color:var(--bg);display:grid;place-items:center}
-#tmr{width:100%;accent-color:var(--ink);height:28px;margin:0}
-.tmax{position:relative;height:18px;margin:0 calc(12px + 70px) 0 56px;font-size:12px;color:var(--mute)}
-.tmax span{position:absolute;transform:translateX(-50%)}
 
 .card{position:relative}
 .card .meta{display:flex;justify-content:space-between;gap:8px;align-items:center}
@@ -206,7 +197,6 @@ mark{background:color-mix(in srgb,var(--hot) 25%,transparent);color:inherit;bord
 .sc small{display:block;font-weight:400;color:var(--mute);font-size:12px}
 .sc .lanehead td{background:transparent;padding:14px 10px 0;font-size:13px;color:var(--mute);font-weight:600;text-align:left}
 
-.gt .cur{position:absolute;top:-4px;bottom:-4px;width:0;border-left:2px dashed var(--ink)}
 
 .ph{flex-wrap:wrap}
 .pnav{display:flex;gap:6px;align-items:center;margin-left:auto}
@@ -389,3 +379,23 @@ a.bigcard:hover{box-shadow:inset 0 0 0 1.5px var(--ink)}
 .corr p{margin:6px 0 0;font-size:15px}
 #unsub{margin:0 0 16px}
 @media(max-width:600px){.corr li{grid-template-columns:minmax(0,1fr)}}
+
+/* badge partito: sigla su colore del partito, oppure logo ufficiale caricato */
+.pbadge{display:inline-flex;align-items:center;height:20px;padding:0 7px;border-radius:6px;background:var(--pc);color:#fff;font:700 11.5px/1 'Space Grotesk',sans-serif;letter-spacing:.02em;white-space:nowrap}
+.pbadge.big{height:28px;padding:0 10px;font-size:14px;border-radius:8px}
+.plogo{height:20px;width:auto;max-width:56px;object-fit:contain;vertical-align:middle}
+.plogo.big{height:32px;max-width:90px}
+.sc td .pbadge,.sc td .plogo{margin-bottom:2px}
+.sc td small{display:block}
+
+/* dalla stampa */
+.ds{list-style:none;padding:0;margin:14px 0 0;display:grid;gap:8px}
+.ds li{background:var(--paper);border-radius:12px;padding:10px 14px;display:grid;gap:4px}
+.ds a{font:600 16px/1.35 'Space Grotesk',sans-serif;color:var(--ink);text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:3px}
+.ds a:hover{text-decoration-color:var(--ink)}
+.dsps{display:flex;flex-wrap:wrap;gap:6px;margin-top:2px}
+.dsp{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:var(--bg);border-radius:999px;padding:3px 10px 3px 4px;font:500 13px Inter,sans-serif;color:var(--ink);cursor:pointer}
+.dsp:hover{border-color:var(--ink)}
+.dsp b{padding-left:6px}
+.sec .ds li{background:transparent;border-bottom:1px solid var(--line);border-radius:0;padding:8px 0}
+.sec .ds a{font-size:15px}

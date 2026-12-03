@@ -23,7 +23,7 @@
     Promesse Politiche
   </a>
   <span class="beta" id="beta">Beta · in revisione</span>
-  <nav aria-label="Sezioni"><a href="#board">Board</a><a href="#novita">Novità</a><a href="#pagella">Pagella</a><a href="#proposte">Proposte</a><a href="/quiz/">Quiz</a><a href="/guida/">Guida</a><a href="#pannello" id="navadmin" hidden>Pannello</a></nav>
+  <nav aria-label="Sezioni"><a href="#board">Board</a><a href="#novita">Novità</a><a href="#pagella">Pagella</a><a href="#dalla-stampa">Stampa</a><a href="#tempo">Tempi</a><a href="#proposte">Proposte</a><a href="/quiz/">Quiz</a><a href="/guida/">Guida</a><a href="#pannello" id="navadmin" hidden>Pannello</a></nav>
   <button class="wbtn" id="wbtn" type="button" hidden><span class="wdot" aria-hidden="true"></span><span id="wlabel">Collega wallet</span></button>
 </header>
 
@@ -33,7 +33,7 @@
     <div>
       <p class="kick" id="kick">Dalla parola alla legge</p>
       <h1 id="headline">Promesse seguite dalla parola alla legge</h1>
-      <p class="lede">Ogni promessa del governo e dei leader dei cinque gruppi più grandi alla Camera è trattata come un'operazione da chiudere: fase per fase, con l'atto ufficiale che la sposta. Apri una scheda per fonti, azioni, cronologia ed effetti.</p>
+      <p class="lede">Ogni promessa del governo, dei ministri e dei leader di nove partiti è trattata come un'operazione da chiudere: fase per fase, con l'atto ufficiale che la sposta. Apri una scheda per fonti, azioni, cronologia ed effetti.</p>
     </div>
     <div class="figs" id="figs"></div>
   </div>
@@ -48,25 +48,12 @@
       <button class="chip" data-lane="gov" aria-pressed="false">Governo</button>
       <button class="chip" data-lane="party" aria-pressed="false">Partiti</button>
     </div>
-    <label class="sel"><span class="sr">Partito</span><select id="party"><option value="">Tutti i partiti</option><option>FdI</option><option>Lega</option><option>FI</option><option>PD</option><option>M5S</option></select></label>
+    <label class="sel"><span class="sr">Partito</span><select id="party"><option value="">Tutti i partiti</option></select></label>
     <label class="sel"><span class="sr">Tema</span><select id="tema"><option value="">Tutti i temi</option></select></label>
     <button class="chip hotchip" id="stale" aria-pressed="false">Ferme da 6 mesi</button>
     <label class="sel"><span class="sr">Ordina</span><select id="sort"><option value="recent">Più recenti</option><option value="stale">Ferme da più tempo</option><option value="support">Più sostenute</option><option value="az">A-Z</option></select></label>
   </div>
   <p class="count" id="count" aria-live="polite"></p>
-
-  <div class="tm" id="tm">
-    <div class="tmh">
-      <b>Macchina del tempo</b>
-      <span id="tmdate" class="tmdate"></span>
-    </div>
-    <div class="tmrow">
-      <button class="tmplay" id="tmplay" type="button" aria-label="Riproduci la legislatura"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path id="tmicon" d="M4 2l10 6-10 6z" fill="currentColor"/></svg></button>
-      <input id="tmr" type="range" min="0" step="1" aria-label="Data della board">
-      <button class="chip" id="tmnow" type="button">Oggi</button>
-    </div>
-    <div class="tmax" id="tmax" aria-hidden="true"></div>
-  </div>
 
   <div class="board" id="cols"></div>
 </section>
@@ -86,6 +73,12 @@
   </form>
 </section>
 
+<section class="band wrap" id="dalla-stampa" hidden>
+  <div class="nvh"><h2 class="h2">Dalla stampa</h2><span class="when" id="dsupd"></span></div>
+  <p class="sub">I titoli delle testate che seguiamo (Pagella Politica, ANSA, Il Post, Open) sulle promesse della board, aggiornati ogni ora. Mostriamo solo titolo e link: per leggere si va sul sito della testata.</p>
+  <ul class="ds" id="ds"></ul>
+</section>
+
 <section class="band wrap" id="effetti">
   <h2 class="h2">Gli effetti, in numeri</h2>
   <p class="sub">Per le promesse in vigore seguiamo indicatori ufficiali nel tempo. Un numero che migliora non prova da solo che il merito sia della riforma: ogni scheda spiega i limiti.</p>
@@ -101,7 +94,7 @@
 
 <section class="band wrap" id="tempo">
   <h2 class="h2">La vita delle promesse</h2>
-  <p class="sub">Quanto tempo ogni promessa ha passato in ciascuna fase, dalla prima dichiarazione a oggi. La linea rosa è oggi, la linea scura la fine naturale della legislatura (ottobre 2027). La linea tratteggiata è la data della macchina del tempo.</p>
+  <p class="sub">La tempistica di ogni promessa: quanto tempo ha passato in ciascuna fase, dalla prima dichiarazione a oggi. Tocca una riga per aprire la cronologia completa. La linea rosa è oggi, la linea scura la fine naturale della legislatura (ottobre 2027).</p>
   <div class="gantt" id="gantt"></div>
 </section>
 
@@ -164,7 +157,7 @@
         <li>Ogni cambio di fase ha almeno una fonte primaria: atto parlamentare, Gazzetta Ufficiale, normativa o documento ufficiale.</li>
         <li>Due revisori umani diversi approvano ogni scheda prima che diventi "Verificata". In questa beta nessuna scheda lo è ancora.</li>
         <li>Due corsie separate: il governo può attuare, l'opposizione solo proporre. Le percentuali delle due corsie non si confrontano.</li>
-        <li>Selezione: le promesse del programma di coalizione 2022 e le principali riforme del governo; tre promesse simbolo per il leader di ciascun gruppo con più di 45 deputati (FdI, PD, Lega, FI, M5S), comprese le proposte di legge presentate dall'opposizione.</li>
+        <li>Selezione: le promesse del programma di coalizione 2022 e le principali riforme del governo; le riforme simbolo dei singoli ministri; tre promesse simbolo per i leader dei cinque gruppi più grandi alla Camera (FdI, PD, Lega, FI, M5S) e le principali proposte dei leader delle altre forze in Parlamento (Noi Moderati, AVS, Azione, Italia Viva), comprese le proposte di legge presentate dall'opposizione.</li>
         <li>Effetto: per le promesse in vigore si seguono indicatori ufficiali nel tempo (Istat, INPS, MEF). L'andamento di un indicatore non prova da solo che l'effetto sia merito della riforma, e la scheda lo dice.</li>
         <li>Se l'obiettivo cambia (es. 100.000 € diventano 85.000 €) la scheda lo segna come "ridimensionata", non come mantenuta.</li>
       </ul>
@@ -191,6 +184,7 @@
     <div class="dbox"><h3>Schede più viste</h3><ol class="toplist" id="toppaths"></ol></div>
     <div class="dbox"><h3>Da dove arrivano</h3><ol class="toplist" id="toprefs"></ol></div>
   </div>
+  <div class="dbox"><h3>Dalla stampa</h3><p class="when" style="margin:0 0 8px">I feed si aggiornano da soli ogni ora. Puoi forzare l'aggiornamento o nascondere un titolo collegato male.</p><button class="chip" id="dssync" type="button">Aggiorna ora</button> <span class="when" id="dsrep"></span><ul class="ds" id="ads"></ul></div>
   <div class="dbox"><h3>Segnalazioni aperte</h3><div id="reps"></div></div>
   <div class="dash2">
     <div class="dbox"><h3>Repliche da verificare</h3><div id="arepl"></div></div>
