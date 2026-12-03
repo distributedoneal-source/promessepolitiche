@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Promesse Politiche</title>
+<meta name="description" content="Le promesse dei politici italiani seguite come una pipeline: dalla parola alla legge, con fonti, tempi ed effetti. E le proposte dei cittadini.">
+<meta property="og:title" content="Promesse Politiche">
+<meta property="og:description" content="Dalla parola alla legge: 20 promesse seguite fase per fase, con fonti ufficiali, tempi ed effetti.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="/og/sito.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="/fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/space-grotesk-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/style.css">
+<script src="/app.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#board">Vai alla board</a>
+<header class="band top wrap">
+  <a class="brand" href="/">
+    <svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><rect x="1" y="1" width="26" height="26" rx="6" fill="none" stroke="currentColor" stroke-width="2"/><path d="M6 15h4l3 4 7-10" fill="none" stroke="#ff2e7e" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    Promesse Politiche
+  </a>
+  <span class="beta" id="beta">Beta · in revisione</span>
+  <nav aria-label="Sezioni"><a href="#board">Board</a><a href="#novita">Novità</a><a href="#pagella">Pagella</a><a href="#proposte">Proposte</a><a href="/quiz/">Quiz</a><a href="/guida/">Guida</a><a href="#pannello" id="navadmin" hidden>Pannello</a></nav>
+  <button class="wbtn" id="wbtn" type="button" hidden><span class="wdot" aria-hidden="true"></span><span id="wlabel">Collega wallet</span></button>
+</header>
+
+<main>
+<section class="band wrap" id="board">
+  <div class="hero">
+    <div>
+      <p class="kick" id="kick">Dalla parola alla legge</p>
+      <h1 id="headline">Promesse seguite dalla parola alla legge</h1>
+      <p class="lede">Ogni promessa del governo e dei leader dei cinque gruppi più grandi alla Camera è trattata come un'operazione da chiudere: fase per fase, con l'atto ufficiale che la sposta. Apri una scheda per fonti, azioni, cronologia ed effetti.</p>
+    </div>
+    <div class="figs" id="figs"></div>
+  </div>
+
+  <div class="tools" role="search">
+    <label class="search"><span class="sr">Cerca</span>
+      <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="m20 20-4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      <input id="q" type="search" placeholder="Cerca: pensioni, Salvini, IRPEF…" autocomplete="off"><kbd aria-hidden="true">/</kbd>
+    </label>
+    <div class="chips" role="group" aria-label="Corsia">
+      <button class="chip" data-lane="all" aria-pressed="true">Tutte</button>
+      <button class="chip" data-lane="gov" aria-pressed="false">Governo</button>
+      <button class="chip" data-lane="party" aria-pressed="false">Partiti</button>
+    </div>
+    <label class="sel"><span class="sr">Partito</span><select id="party"><option value="">Tutti i partiti</option><option>FdI</option><option>Lega</option><option>FI</option><option>PD</option><option>M5S</option></select></label>
+    <label class="sel"><span class="sr">Tema</span><select id="tema"><option value="">Tutti i temi</option></select></label>
+    <button class="chip hotchip" id="stale" aria-pressed="false">Ferme da 6 mesi</button>
+    <label class="sel"><span class="sr">Ordina</span><select id="sort"><option value="recent">Più recenti</option><option value="stale">Ferme da più tempo</option><option value="support">Più sostenute</option><option value="az">A-Z</option></select></label>
+  </div>
+  <p class="count" id="count" aria-live="polite"></p>
+
+  <div class="tm" id="tm">
+    <div class="tmh">
+      <b>Macchina del tempo</b>
+      <span id="tmdate" class="tmdate"></span>
+    </div>
+    <div class="tmrow">
+      <button class="tmplay" id="tmplay" type="button" aria-label="Riproduci la legislatura"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path id="tmicon" d="M4 2l10 6-10 6z" fill="currentColor"/></svg></button>
+      <input id="tmr" type="range" min="0" step="1" aria-label="Data della board">
+      <button class="chip" id="tmnow" type="button">Oggi</button>
+    </div>
+    <div class="tmax" id="tmax" aria-hidden="true"></div>
+  </div>
+
+  <div class="board" id="cols"></div>
+</section>
+
+<section class="band wrap" id="novita">
+  <div class="nvh"><h2 class="h2">Cosa è cambiato</h2><a class="ghost" href="/feed.xml" type="application/rss+xml">Feed RSS</a></div>
+  <p class="sub">Gli ultimi passi avanti, stop e bocciature, ciascuno con la sua fonte. Tocca un titolo per aprire la scheda.</p>
+  <ol class="nv" id="nv"></ol>
+  <button class="chip" id="nvmore" type="button">Mostra altri</button>
+  <form class="nl" id="nlform" novalidate>
+    <div><b>Ogni lunedì, cosa è cambiato.</b><span>Una email breve con i passi avanti e gli stop della settimana, con le fonti. Niente altro.</span></div>
+    <label class="sr" for="nl-email">Email</label><input id="nl-email" type="email" placeholder="La tua email" autocomplete="email" required>
+    <input id="nl-web" tabindex="-1" autocomplete="off" class="hp" aria-hidden="true">
+    <button class="send" type="submit">Iscriviti</button>
+    <label class="chk nlc"><input type="checkbox" id="nl-ok"><span>Acconsento a ricevere la newsletter. Mi posso cancellare da ogni email (<a href="/privacy/">privacy</a>).</span></label>
+    <p class="msg" id="nlmsg" role="status"></p>
+  </form>
+</section>
+
+<section class="band wrap" id="effetti">
+  <h2 class="h2">Gli effetti, in numeri</h2>
+  <p class="sub">Per le promesse in vigore seguiamo indicatori ufficiali nel tempo. Un numero che migliora non prova da solo che il merito sia della riforma: ogni scheda spiega i limiti.</p>
+  <div class="effs" id="effs"></div>
+</section>
+
+<section class="band wrap" id="pagella">
+  <h2 class="h2">Pagella</h2>
+  <p class="sub">Dove si trovano le promesse, per corsia o per tema. Le due corsie non si confrontano: il governo può attuare, l'opposizione può solo proporre. Tocca una riga per filtrare la board.</p>
+  <div class="chips" role="group" aria-label="Raggruppa" id="scmode"><button class="chip" data-m="corsia" aria-pressed="true">Per corsia</button><button class="chip" data-m="tema" aria-pressed="false">Per tema</button></div>
+  <div class="scwrap"><table class="sc" id="sc"></table></div>
+</section>
+
+<section class="band wrap" id="tempo">
+  <h2 class="h2">La vita delle promesse</h2>
+  <p class="sub">Quanto tempo ogni promessa ha passato in ciascuna fase, dalla prima dichiarazione a oggi. La linea rosa è oggi, la linea scura la fine naturale della legislatura (ottobre 2027). La linea tratteggiata è la data della macchina del tempo.</p>
+  <div class="gantt" id="gantt"></div>
+</section>
+
+<section class="band wrap" id="proposte">
+  <h2 class="h2 big">Proposte dei cittadini</h2>
+  <p class="sub">Qui chiunque può proporre una riforma concreta e sostenere quelle degli altri. Ogni proposta passa dalla moderazione prima di essere pubblicata. Quando un politico o un partito ne adotta una, diventa una promessa ed entra nella board.</p>
+  <div class="pst" id="pst"></div>
+  <div class="pgrid">
+    <div>
+      <div class="ptools">
+        <label class="sel"><span class="sr">Tema</span><select id="ptema"><option value="">Tutti i temi</option></select></label>
+        <label class="sel"><span class="sr">Ordina le proposte</span><select id="psort"><option value="support">Più sostenute</option><option value="recent">Più recenti</option></select></label>
+      </div>
+      <div class="plist" id="plist"><p class="empty">Caricamento delle proposte…</p></div>
+      <div class="mod" id="mod" hidden></div>
+    </div>
+    <div class="pside">
+      <form class="pf" id="pf" novalidate>
+        <h3>Proponi una riforma</h3>
+        <label class="fl">Titolo <small>Cosa vuoi cambiare, in una riga.</small><input id="f-t" maxlength="90" required placeholder="Es. Rimborso automatico per i treni regionali in ritardo"></label>
+        <label class="fl">Il problema <small>Cosa non funziona oggi e chi ne è colpito.</small><textarea id="f-prob" maxlength="600" required></textarea></label>
+        <label class="fl">La proposta <small>Cosa andrebbe fatto, in modo verificabile. <span id="cnt">0</span>/1200</small><textarea id="f-prop" maxlength="1200" required class="tall"></textarea></label>
+        <div class="frow">
+          <label class="fl">Tema<select id="f-tema"></select></label>
+          <label class="fl">Livello<select id="f-liv"><option>Comune</option><option>Regione</option><option selected>Stato</option><option>Unione europea</option></select></label>
+          <label class="fl">Strumento<select id="f-str"><option>Legge</option><option>Decreto</option><option>Delibera</option><option selected>Non so</option></select></label>
+        </div>
+        <label class="fl">Dati o fonte <small>Facoltativo. Un link che inizia con https://</small><input id="f-src" type="url" inputmode="url" placeholder="https://"></label>
+        <label class="fl">Firma pubblica <small>Facoltativa. Vuota = la proposta esce come "Anonima". Non inserire dati di altre persone.</small><input id="f-firma" maxlength="40"></label>
+        <label class="chk"><input type="checkbox" id="f-ok"><span>La proposta è concreta, non contiene insulti né attacchi a persone, e accetto che passi dalla moderazione prima di essere pubblicata.</span></label>
+        <button class="send" id="send" type="submit" disabled>Invia la proposta</button>
+        <p class="msg" id="fmsg" role="status"></p>
+        <div id="minebox" hidden><h3 class="h4">Le tue proposte</h3><ul class="mine" id="mine"></ul></div>
+      </form>
+      <div class="law">
+        <b>Se una proposta cresce davvero.</b> La Costituzione (art. 71) permette a 50.000 elettori di presentare una proposta di legge scritta in articoli, e le firme si possono raccogliere anche online sulla piattaforma pubblica. Le proposte più sostenute qui possono diventare il punto di partenza. <a href="https://www.camera.it/leg19/1334" target="_blank" rel="noopener">La procedura sul sito della Camera</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band wrap" id="per-chi">
+  <h2 class="h2">Per chi è Promesse Politiche</h2>
+  <div class="aud">
+    <a href="/quiz/"><b>Per chi legge</b><span>Fai il quiz: sai a che punto sono le promesse?</span></a>
+    <a href="/guida/"><b>Per chi studia</b><span>Come nasce una legge e perché tante promesse si fermano.</span></a>
+    <a href="/stampa/"><b>Per giornalisti</b><span>Dati aperti in CSV e JSON, widget da incorporare, feed RSS.</span></a>
+    <a href="/politici/"><b>Per politici</b><span>Il diritto di replica: rispondi accanto alla tua promessa.</span></a>
+    <a href="/organizzazioni/"><b>Per organizzazioni</b><span>Monitoraggi su misura, report e laboratori per le scuole.</span></a>
+  </div>
+</section>
+
+<section class="band wrap method" id="metodo">
+  <h2 class="h2">Come funziona</h2>
+  <div class="two">
+    <div><ul class="steps" id="steps"></ul></div>
+    <div class="rule">
+      <h3>La regola "Verificato"</h3>
+      <ul>
+        <li>Ogni cambio di fase ha almeno una fonte primaria: atto parlamentare, Gazzetta Ufficiale, normativa o documento ufficiale.</li>
+        <li>Due revisori umani diversi approvano ogni scheda prima che diventi "Verificata". In questa beta nessuna scheda lo è ancora.</li>
+        <li>Due corsie separate: il governo può attuare, l'opposizione solo proporre. Le percentuali delle due corsie non si confrontano.</li>
+        <li>Selezione: le promesse del programma di coalizione 2022 e le principali riforme del governo; tre promesse simbolo per il leader di ciascun gruppo con più di 45 deputati (FdI, PD, Lega, FI, M5S), comprese le proposte di legge presentate dall'opposizione.</li>
+        <li>Effetto: per le promesse in vigore si seguono indicatori ufficiali nel tempo (Istat, INPS, MEF). L'andamento di un indicatore non prova da solo che l'effetto sia merito della riforma, e la scheda lo dice.</li>
+        <li>Se l'obiettivo cambia (es. 100.000 € diventano 85.000 €) la scheda lo segna come "ridimensionata", non come mantenuta.</li>
+      </ul>
+    </div>
+    <div class="rule">
+      <h3>Wallet e sostegni</h3>
+      <ul>
+        <li>Leggere tutto non richiede nulla. Il wallet Solana serve solo per sostenere promesse e proposte e per inviare una proposta.</li>
+        <li>Colleghi il wallet firmando un messaggio: non costa nulla e non autorizza nessuna transazione. Non chiediamo email né account.</li>
+        <li>Un wallet vale un sostegno per promessa o proposta. Pubblichiamo solo i totali, mai chi ha sostenuto cosa.</li>
+        <li>Un sostegno misura interesse, non è un sondaggio rappresentativo: chiunque può avere più wallet.</li>
+        <li>Statistiche: contiamo solo le visite totali per pagina e per giorno. Niente cookie, niente profili, nessun servizio esterno di tracciamento.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="band wrap" id="pannello" hidden>
+  <h2 class="h2">Pannello</h2>
+  <p class="sub">Visibile solo ai moderatori. Visite contate senza cookie e senza dati personali: solo totali per pagina e giorno.</p>
+  <div class="kpis" id="kpis"></div>
+  <div class="dash">
+    <div class="dbox"><h3>Visite al giorno · ultimi 30 giorni</h3><div class="bars" id="bars"></div></div>
+    <div class="dbox"><h3>Schede più viste</h3><ol class="toplist" id="toppaths"></ol></div>
+    <div class="dbox"><h3>Da dove arrivano</h3><ol class="toplist" id="toprefs"></ol></div>
+  </div>
+  <div class="dbox"><h3>Segnalazioni aperte</h3><div id="reps"></div></div>
+  <div class="dash2">
+    <div class="dbox"><h3>Repliche da verificare</h3><div id="arepl"></div></div>
+    <div class="dbox"><h3>Richieste di contatto</h3><div id="acont"></div></div>
+  </div>
+</section>
+
+<section class="band wrap srcs" id="fonti">
+  <details><summary><h2 class="h2">Tutte le fonti <span id="srcn"></span></h2></summary>
+  <p class="when">A = fonte primaria (istituzionale o documento originale) · B = fonte giornalistica</p>
+  <ol id="srclist"></ol></details>
+</section>
+</main>
+
+<footer class="band wrap">
+  <nav class="fnav" aria-label="Altre pagine"><a href="#tempo">La vita delle promesse</a><a href="#metodo">Metodo</a><a href="/guida/">Come nasce una legge</a><a href="/quiz/">Quiz</a><a href="/stampa/">Stampa e dati aperti</a><a href="/politici/">Per politici e uffici stampa</a><a href="/organizzazioni/">Per redazioni, scuole e organizzazioni</a><a href="/newsletter/">Newsletter</a><a href="/manifesto/">Manifesto</a><a href="/correzioni/">Correzioni</a><a href="/privacy/">Privacy</a></nav>
+  Promesse Politiche · beta · I contenuti sono raccolti da fonti pubbliche e devono ancora passare la doppia revisione redazionale. <button class="lnk" type="button" id="repgen">Segnala un errore o una fonte</button> · <a href="/feed.xml">Feed RSS</a>
+</footer>
+
+<div class="ov" id="ov" aria-hidden="true">
+  <div class="panel" role="dialog" aria-modal="true" aria-labelledby="ptitle" id="panel"></div>
+</div>
+
+<dialog class="dlg" id="wdlg" aria-labelledby="wdlgt"><div id="wbody"></div></dialog>
+<dialog class="dlg" id="rdlg" aria-labelledby="rdlgt"><form id="rform" novalidate>
+  <button class="x dlgx" type="button" data-close aria-label="Chiudi">×</button>
+  <h2 id="rdlgt">Segnala un errore o una fonte</h2>
+  <p id="rwhat" class="fine"></p>
+  <label class="fl">Cosa vuoi segnalare<select id="r-kind"><option value="errore">Un errore nella scheda</option><option value="fonte">Una fonte mancante o migliore</option><option value="aggiornamento">Una novità: nuovo atto, voto, decreto</option><option value="altro">Altro</option></select></label>
+  <label class="fl">Dettagli <small>Cosa non torna e cosa dovrebbe dire la scheda.</small><textarea id="r-text" maxlength="800" required></textarea></label>
+  <label class="fl">Fonte <small>Facoltativa, ma aiuta molto: un link https:// a un atto o a un articolo.</small><input id="r-src" type="url" inputmode="url" placeholder="https://"></label>
+  <input id="r-web" name="website" tabindex="-1" autocomplete="off" class="hp" aria-hidden="true">
+  <button class="send" type="submit" id="r-send">Invia la segnalazione</button>
+  <p class="msg" id="rmsg" role="status"></p>
+  <p class="fine">Non serve il wallet. Ogni segnalazione viene letta da un redattore; se cambia la scheda, lo vedrai nella cronologia.</p>
+</form></dialog>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<noscript><p class="band wrap">Per vedere la board serve JavaScript attivo.</p></noscript>
+</body>
+</html>
