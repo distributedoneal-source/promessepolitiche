@@ -16,11 +16,31 @@ const P = data.promesse;
 fs.mkdirSync(r('public/data'), { recursive: true });
 const PARTITI_DATA = JSON.parse(fs.readFileSync(r('data/partiti.json'), 'utf8')).partiti;
 for (const x of PARTITI_DATA) if (x.logo && !fs.existsSync(r('public/' + x.logo.replace(/^\//, '')))) { console.warn(`logo mancante per ${x.k}: ${x.logo}`); x.logo = null; }
-fs.writeFileSync(r('public/data/promesse.json'), JSON.stringify({ ...data, partiti: PARTITI_DATA }));
+// verdetto di base (la "pagella" di ogni promessa); il sito aggiunge "Ferma" / "Mai partita" in base ai giorni senza atti
+export function verdetto(p) {
+  if (p.v && p.v.k) return p.v;
+  if (p.stage === 'att') {
+    const half = (p.acts || []).some((a) => a[1] === 'half' || a[1] === 'no') || (p.tags || []).some((t) => /ridimension|parzial|solo |non raggiunt|lontan/i.test(t)) || /lontan|non raggiunt/i.test(p.imp?.st || '');
+    return half ? { k: 'parz', l: 'Mantenuta in parte' } : { k: 'mant', l: 'Mantenuta' };
+  }
+  if (p.stage === 'abb') return { k: 'trad', l: p.lane === 'gov' ? 'Abbandonata' : 'Respinta' };
+  if (p.stage === 'ann') return { k: 'ann', l: 'Solo annunciata' };
+  return { k: 'cam', l: 'In cammino' };
+}
+const DAY_MS = 864e5;
+const actDate = (d) => { const [y, m, g] = d.split('-').map(Number); return new Date(y, m - 1, g || 15); };
+export function verdettoOggi(p, now = new Date()) {
+  const v = verdetto(p);
+  const days = Math.round((now - actDate(p.act)) / DAY_MS);
+  if (!p.v && days > 180 && p.stage === 'ann') return { k: 'mai', l: 'Mai partita', days };
+  if (!p.v && days > 180 && ['for', 'iter'].includes(p.stage)) return { k: 'ferma', l: 'Ferma', days };
+  return { ...v, days };
+}
+fs.writeFileSync(r('public/data/promesse.json'), JSON.stringify({ ...data, promesse: P.map((p) => ({ ...p, verdetto: verdetto(p) })), partiti: PARTITI_DATA }));
 
 // 1b. font in locale (niente richieste a servizi esterni)
 fs.mkdirSync(r('public/fonts'), { recursive: true });
-for (const [pkg, file] of [['inter', 'inter-latin-400-normal.woff2'], ['inter', 'inter-latin-600-normal.woff2'], ['inter', 'inter-latin-700-normal.woff2'], ['space-grotesk', 'space-grotesk-latin-500-normal.woff2'], ['space-grotesk', 'space-grotesk-latin-600-normal.woff2']]) {
+for (const [pkg, file] of [['inter', 'inter-latin-400-normal.woff2'], ['inter', 'inter-latin-600-normal.woff2'], ['inter', 'inter-latin-700-normal.woff2'], ['space-grotesk', 'space-grotesk-latin-500-normal.woff2'], ['space-grotesk', 'space-grotesk-latin-600-normal.woff2'], ['source-serif-4', 'source-serif-4-latin-600-normal.woff2'], ['source-serif-4', 'source-serif-4-latin-700-normal.woff2']]) {
   fs.copyFileSync(r('node_modules/@fontsource', pkg, 'files', file), r('public/fonts', file));
 }
 
@@ -111,7 +131,7 @@ ${items}
 fs.writeFileSync(r('public/sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 <url><loc>${xml(SITE + '/')}</loc><lastmod>${data.updated}</lastmod></url>
-${['guida', 'quiz', 'stampa', 'politici', 'organizzazioni', 'manifesto', 'correzioni', 'newsletter'].map((x) => `<url><loc>${xml(`${SITE}/${x}/`)}</loc></url>`).join('\n')}
+${['partiti', ...['governo', ...JSON.parse(fs.readFileSync(r('data/partiti.json'), 'utf8')).partiti.map((x) => x.k.toLowerCase())].map((x) => 'partiti/' + x), 'guida', 'quiz', 'stampa', 'politici', 'organizzazioni', 'manifesto', 'correzioni', 'newsletter'].map((x) => `<url><loc>${xml(`${SITE}/${x}/`)}</loc></url>`).join('\n')}
 ${P.map((p) => `<url><loc>${xml(`${SITE}/p/${p.id}/`)}</loc><lastmod>${p.ev.at(-1)[0].length === 10 ? p.ev.at(-1)[0] : p.ev.at(-1)[0] + '-01'}</lastmod></url>`).join('\n')}
 </urlset>`);
 fs.writeFileSync(r('public/robots.txt'), `User-agent: *\nAllow: /\nDisallow: /api/\nDisallow: /embed/\nSitemap: ${SITE}/sitemap.xml\n`);
@@ -143,7 +163,7 @@ const PAGES = [
 const CORR = JSON.parse(fs.readFileSync(r('data/correzioni.json'), 'utf8')).sort((a, b) => b.data.localeCompare(a.data));
 for (const c of CORR) if (!P.some((p) => p.id === c.promessa)) { console.error('Correzione su una promessa inesistente: ' + c.promessa); process.exit(1); }
 const corrHtml = CORR.length ? '<ol class="corr">' + CORR.map((c) => { const p = P.find((x) => x.id === c.promessa); return `<li><time>${fdIt(c.data)}</time><div><b>${esc(c.tipo)}</b> · <a href="/#p-${esc(p.id)}">${esc(p.title)}</a><p>${esc(c.testo)}</p></div></li>`; }).join('') + '</ol>' : '<p class="empty">Nessuna correzione finora.</p>';
-const footerLinks = `<nav class="fnav" aria-label="Altre pagine"><a href="/">Board</a><a href="/guida/">Come nasce una legge</a><a href="/quiz/">Quiz</a><a href="/stampa/">Stampa e dati aperti</a><a href="/politici/">Per politici e uffici stampa</a><a href="/organizzazioni/">Per redazioni, scuole e organizzazioni</a><a href="/newsletter/">Newsletter</a><a href="/manifesto/">Manifesto</a><a href="/correzioni/">Correzioni</a><a href="/privacy/">Privacy</a><a href="/feed.xml">Feed RSS</a></nav>`;
+const footerLinks = `<nav class="fnav" aria-label="Altre pagine"><a href="/">Board</a><a href="/partiti/">Partiti e governo</a><a href="/guida/">Come nasce una legge</a><a href="/quiz/">Quiz</a><a href="/stampa/">Stampa e dati aperti</a><a href="/politici/">Per politici e uffici stampa</a><a href="/organizzazioni/">Per redazioni, scuole e organizzazioni</a><a href="/newsletter/">Newsletter</a><a href="/manifesto/">Manifesto</a><a href="/correzioni/">Correzioni</a><a href="/privacy/">Privacy</a><a href="/feed.xml">Feed RSS</a></nav>`;
 const brand = `<a class="brand" href="/"><svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><rect x="1" y="1" width="26" height="26" rx="6" fill="none" stroke="currentColor" stroke-width="2"/><path d="M6 15h4l3 4 7-10" fill="none" stroke="#ff2e7e" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Promesse Politiche</a>`;
 const fill = (html) => html
   .replace(/\{\{N\}\}/g, String(P.length))
@@ -167,13 +187,66 @@ for (const [slug, label] of PAGES) {
 <link rel="stylesheet" href="/style.css"><script src="/pages.js" defer></script></head>
 <body class="pg pg-${slug}">
 <header class="band top wrap">${brand}<span class="beta">Beta · dati al ${fdIt(data.updated)}</span>
-<nav aria-label="Sezioni"><a href="/#board">Board</a><a href="/#novita">Novità</a><a href="/#proposte">Proposte</a>${PAGES.slice(0, 2).map(([s, l]) => `<a href="/${s}/"${s === slug ? ' aria-current="page"' : ''}>${l}</a>`).join('')}</nav></header>
+<nav aria-label="Sezioni"><a href="/#board">Board</a><a href="/#novita">Novità</a><a href="/partiti/">Partiti</a><a href="/#proposte">Proposte</a>${PAGES.slice(0, 2).map(([s, l]) => `<a href="/${s}/"${s === slug ? ' aria-current="page"' : ''}>${l}</a>`).join('')}</nav></header>
 <main class="band wrap prose">
 ${body}
 </main>
 <footer class="band wrap">${footerLinks}<p>Promesse Politiche · beta · Contenuti raccolti da fonti pubbliche, in attesa della doppia revisione redazionale.</p></footer>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 </body></html>`);
+}
+// 3f. pagine dei partiti e del governo: /partiti/ e /partiti/<sigla>/
+const shell = (path, title, description, body, cls, current) => `<!DOCTYPE html>
+<html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>${esc(title)} | Promesse Politiche</title><meta name="description" content="${esc(description)}">
+<link rel="canonical" href="${esc(SITE + path)}">
+<meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(description)}"><meta property="og:type" content="website"><meta property="og:image" content="${esc(SITE)}/og/sito.png"><meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="/style.css"><script src="/pages.js" defer></script></head>
+<body class="pg ${cls}">
+<header class="band top wrap">${brand}<span class="beta">Beta · dati al ${fdIt(data.updated)}</span>
+<nav aria-label="Sezioni"><a href="/#board">Board</a><a href="/#novita">Novità</a><a href="/partiti/"${current ? ' aria-current="page"' : ''}>Partiti</a><a href="/#proposte">Proposte</a><a href="/guida/">Guida</a><a href="/quiz/">Quiz</a></nav></header>
+<main class="band wrap prose wide">
+${body}
+</main>
+<footer class="band wrap">${footerLinks}<p>Promesse Politiche · beta · Contenuti raccolti da fonti pubbliche, in attesa della doppia revisione redazionale.</p></footer>
+</body></html>`;
+const VORD = ['mant', 'parz', 'cam', 'ann', 'ferma', 'mai', 'trad'];
+const VNAME = { mant: 'Mantenute', parz: 'In parte', cam: 'In cammino', ann: 'Solo annunciate', ferma: 'Ferme', mai: 'Mai partite', trad: 'Abbandonate o respinte' };
+const badgeHtml = (k, big) => { const x = PARTITI_DATA.find((y) => y.k === k); if (!x) return `<span class="pbadge gov${big ? ' big' : ''}">Governo</span>`; return x.logo ? `<img class="plogo${big ? ' big' : ''}" src="${esc(x.logo)}" alt="${esc(x.n)}">` : `<span class="pbadge${big ? ' big' : ''}" style="--pc:${esc(x.c)}">${esc(x.k)}</span>`; };
+const vChip = (v) => `<span class="vchip v-${v.k}">${esc(v.l)}${v.days > 180 && ['ferma', 'mai'].includes(v.k) ? ` · ${v.days} giorni` : ''}</span>`;
+const vBar = (list) => { const n = list.length || 1; return '<span class="vbar" role="img" aria-label="Verdetti">' + VORD.map((k) => { const c = list.filter((x) => x.v.k === k).length; return c ? `<i class="v-${k}" style="width:${(c / n * 100).toFixed(1)}%" title="${VNAME[k]}: ${c}"></i>` : ''; }).join('') + '</span>'; };
+const vLegend = (list) => '<ul class="vleg">' + VORD.map((k) => { const c = list.filter((x) => x.v.k === k).length; return c ? `<li><span class="vdot v-${k}"></span>${VNAME[k]} <b>${c}</b></li>` : ''; }).join('') + '</ul>';
+const groups = [{ slug: 'governo', k: null, n: 'Governo', leader: 'Giorgia Meloni, presidente del Consiglio', sub: 'Programma di coalizione 2022 e riforme dei ministri', list: P.filter((p) => p.lane === 'gov') }]
+  .concat(PARTITI_DATA.map((x) => ({ slug: x.k.toLowerCase(), k: x.k, n: x.n, leader: x.leader, sub: x.area === 'maggioranza' ? 'Maggioranza' : 'Opposizione', list: P.filter((p) => p.lane === 'party' && p.party === x.k) })))
+  .filter((g) => g.list.length);
+for (const g of groups) g.vs = g.list.map((p) => ({ p, v: verdettoOggi(p) }));
+const ORDER_V = Object.fromEntries(VORD.map((k, i) => [k, i]));
+const rowsHtml = (vs) => '<ol class="prow-list">' + vs.slice().sort((a, b) => ORDER_V[a.v.k] - ORDER_V[b.v.k] || b.p.act.localeCompare(a.p.act)).map(({ p, v }) => `<li><a href="/#p-${esc(p.id)}"><span class="prt">${esc(p.title)}</span><span class="prm">${p.lane === 'gov' ? esc(p.who.split(' · ')[1] || '') + ' · ' : ''}${esc(p.tema)} · ${esc(STAGE_NAMES[p.stage])} · ultimo atto ${fdIt(p.act)}</span></a>${vChip(v)}</li>`).join('') + '</ol>';
+fs.mkdirSync(r('public/partiti'), { recursive: true });
+const idx = `<p class="kick">Partiti e governo</p><h1>Chi ha promesso cosa, e com'è andata</h1>
+<p class="lede">Per il governo e per i leader di ${PARTITI_DATA.length} partiti: tutte le promesse che seguiamo, con il verdetto di oggi. Il governo può attuare, l'opposizione può solo proporre: i numeri delle due corsie non si confrontano.</p>
+<div class="pgrid-p">${groups.map((g) => `<a class="pcard" href="/partiti/${g.slug}/">${g.k ? badgeHtml(g.k, true) : badgeHtml(null, true)}<b>${esc(g.n)}</b><span>${esc(g.leader)} · ${esc(g.sub)}</span>${vBar(g.vs)}<span class="pnum">${g.list.length} promess${g.list.length === 1 ? 'a' : 'e'} · ${g.vs.filter((x) => ['mant', 'parz'].includes(x.v.k)).length} mantenute</span></a>`).join('')}</div>
+<h2>Come leggiamo i verdetti</h2>
+<ul class="vlegend-long">
+<li><span class="vchip v-mant">Mantenuta</span> In vigore e operativa, come promesso.</li>
+<li><span class="vchip v-parz">Mantenuta in parte</span> In vigore, ma ridimensionata, temporanea o lontana dall'obiettivo.</li>
+<li><span class="vchip v-cam">In cammino</span> C'è un atto formale recente: proposta, esame in Parlamento o legge approvata non ancora operativa.</li>
+<li><span class="vchip v-ann">Solo annunciata</span> Detta, ma senza atti formali da meno di sei mesi.</li>
+<li><span class="vchip v-ferma">Ferma</span> Avviata, ma senza nessun atto da oltre sei mesi.</li>
+<li><span class="vchip v-mai">Mai partita</span> Annunciata da oltre sei mesi senza alcun atto formale.</li>
+<li><span class="vchip v-trad">Abbandonata o respinta</span> Ritirata, sostituita, bocciata dal Parlamento o al referendum.</li>
+</ul>`;
+fs.writeFileSync(r('public/partiti/index.html'), shell('/partiti/', 'Partiti e governo: le promesse e i verdetti', 'Le promesse del governo e dei leader di nove partiti, con il verdetto di oggi: mantenute, in cammino, ferme, abbandonate.', idx, 'pg-partiti', true));
+for (const g of groups) {
+  const mant = g.vs.filter((x) => ['mant', 'parz'].includes(x.v.k)).length;
+  const body = `<p class="kick"><a href="/partiti/">Partiti e governo</a></p>
+<div class="phead">${g.k ? badgeHtml(g.k, true) : badgeHtml(null, true)}<div><h1>${esc(g.n)}</h1><p class="lede">${esc(g.leader)} · ${esc(g.sub)}</p></div></div>
+<div class="figs pfigs"><div class="fig1"><b>${g.list.length}</b><span>promesse seguite</span></div><div class="fig1"><b>${mant}</b><span>mantenute, anche solo in parte</span></div><div class="fig1"><b>${g.vs.filter((x) => x.v.k === 'cam').length}</b><span>in cammino</span></div><div class="fig1"><b>${g.vs.filter((x) => ['ferma', 'mai'].includes(x.v.k)).length}</b><span>ferme o mai partite</span></div></div>
+${vBar(g.vs)}${vLegend(g.vs)}
+<h2>Le promesse</h2>${rowsHtml(g.vs)}
+<p class="note-p">${!g.k ? 'Le promesse del programma di coalizione 2022 e le riforme annunciate dai singoli ministri.' : g.sub === 'Opposizione' ? "Un partito d'opposizione non può attuare da solo: per l'opposizione contano le proposte depositate e quanto arrivano lontano in Parlamento." : 'Un partito di maggioranza può portare le sue promesse in Parlamento e al governo: qui seguiamo le bandiere del suo leader, oltre al programma comune della coalizione.'} Tocca una promessa per aprire la scheda con fonti, cronologia ed effetti. Hai trovato un errore? <a href="/stampa/#contatti">Scrivici</a>.</p>`;
+  fs.mkdirSync(r('public/partiti', g.slug), { recursive: true });
+  fs.writeFileSync(r('public/partiti', g.slug, 'index.html'), shell(`/partiti/${g.slug}/`, `${g.n}: le promesse e i verdetti`, `${g.list.length} promesse di ${g.n} seguite dalla parola alla legge: ${mant} mantenute, con fonti ufficiali e cronologia.`, body, 'pg-partito', true));
 }
 fs.writeFileSync(r('public/footer-links.html'), footerLinks);
 

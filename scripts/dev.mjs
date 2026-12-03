@@ -30,7 +30,7 @@ const fetchFn = env.NEWS_FIXTURE
   ? async (u) => { const f = u.includes('pagellapolitica') ? 'pagellapolitica.html' : u.includes('ansa') ? 'ansa.xml' : u.includes('ilpost') ? 'ilpost.xml' : 'open.xml'; const p = path.join(env.NEWS_FIXTURE, f); return { ok: fs.existsSync(p), status: fs.existsSync(p) ? 200 : 404, text: async () => fs.readFileSync(p, 'utf8') }; }
   : globalThis.fetch;
 const handler = createHandler({ pool, env, promiseIds: PROMISE_IDS, promiseKw: PROMISE_KW, fetchFn });
-handler(new Request('http://localhost/api/health')).then(() => syncNews({ pool, promiseKw: PROMISE_KW, fetchFn })).then((r) => console.log('Stampa: ' + r.map((x) => `${x.source} +${x.saved}${x.error ? ' (' + x.error + ')' : ''}`).join(' · '))).catch((e) => console.log('Stampa non aggiornata: ' + e.message));
+if (env.NEWS_FIXTURE) handler(new Request('http://localhost/api/health')).then(() => syncNews({ pool, promiseKw: PROMISE_KW, fetchFn })).then((r) => console.log('Stampa: ' + r.map((x) => `${x.source} +${x.saved}${x.error ? ' (' + x.error + ')' : ''}`).join(' · '))).catch((e) => console.log('Stampa non aggiornata: ' + e.message));
 const TYPES = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.png': 'image/png', '.woff2': 'font/woff2', '.svg': 'image/svg+xml' };
 
 http.createServer(async (req, res) => {
