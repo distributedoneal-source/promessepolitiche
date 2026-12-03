@@ -1,0 +1,14 @@
+{
+  "_nota": "Registro dei partiti seguiti. 'logo' è il percorso di un file in public/loghi/ (SVG o PNG dal kit stampa ufficiale del partito, con autorizzazione); se manca si mostra il badge con sigla e colore.",
+  "partiti": [
+    { "k": "FdI", "n": "Fratelli d'Italia", "leader": "Giorgia Meloni", "c": "#1f4fa3", "area": "maggioranza", "logo": null },
+    { "k": "Lega", "n": "Lega", "leader": "Matteo Salvini", "c": "#118a3a", "area": "maggioranza", "logo": null },
+    { "k": "FI", "n": "Forza Italia", "leader": "Antonio Tajani", "c": "#1d7fd6", "area": "maggioranza", "logo": null },
+    { "k": "NM", "n": "Noi Moderati", "leader": "Maurizio Lupi", "c": "#0f6f8f", "area": "maggioranza", "logo": null },
+    { "k": "PD", "n": "Partito Democratico", "leader": "Elly Schlein", "c": "#d6333b", "area": "opposizione", "logo": null },
+    { "k": "M5S", "n": "Movimento 5 Stelle", "leader": "Giuseppe Conte", "c": "#c99a00", "area": "opposizione", "logo": null },
+    { "k": "AVS", "n": "Alleanza Verdi e Sinistra", "leader": "Nicola Fratoianni e Angelo Bonelli", "c": "#3f8f2f", "area": "opposizione", "logo": null },
+    { "k": "Azione", "n": "Azione", "leader": "Carlo Calenda", "c": "#2a3d8f", "area": "opposizione", "logo": null },
+    { "k": "IV", "n": "Italia Viva", "leader": "Matteo Renzi", "c": "#c2187a", "area": "opposizione", "logo": null }
+  ]
+}

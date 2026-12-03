@@ -121,7 +121,12 @@
      "l": "B"
     }
    ],
-   "tema": "Lavoro e welfare"
+   "tema": "Lavoro e welfare",
+   "kw": [
+    "reddito di cittadinanza",
+    "assegno di inclusione",
+    "supporto formazione e lavoro"
+   ]
   },
   {
    "id": "flat-tax",
@@ -235,7 +240,10 @@
      "l": "B"
     }
    ],
-   "tema": "Fisco"
+   "tema": "Fisco",
+   "kw": [
+    "flat tax"
+   ]
   },
   {
    "id": "carriere",
@@ -310,7 +318,11 @@
      "l": "B"
     }
    ],
-   "tema": "Giustizia"
+   "tema": "Giustizia",
+   "kw": [
+    "separazione delle carriere",
+    "separazione carriere"
+   ]
   },
   {
    "id": "autonomia",
@@ -438,7 +450,10 @@
      "l": "B"
     }
    ],
-   "tema": "Istituzioni"
+   "tema": "Istituzioni",
+   "kw": [
+    "autonomia differenziata"
+   ]
   },
   {
    "id": "ponte",
@@ -571,7 +586,11 @@
      "l": "B"
     }
    ],
-   "tema": "Infrastrutture e trasporti"
+   "tema": "Infrastrutture e trasporti",
+   "kw": [
+    "ponte sullo stretto",
+    "stretto di messina"
+   ]
   },
   {
    "id": "premierato",
@@ -665,7 +684,11 @@
      "l": "B"
     }
    ],
-   "tema": "Istituzioni"
+   "tema": "Istituzioni",
+   "kw": [
+    "premierato",
+    "elezione diretta del premier"
+   ]
   },
   {
    "id": "quota-41",
@@ -742,7 +765,13 @@
      "l": "B"
     }
    ],
-   "tema": "Pensioni"
+   "tema": "Pensioni",
+   "kw": [
+    "quota 41",
+    "quota 103",
+    "quota 64",
+    "pensioni anticipate"
+   ]
   },
   {
    "id": "pensioni-minime",
@@ -844,7 +873,11 @@
      "l": "B"
     }
    ],
-   "tema": "Pensioni"
+   "tema": "Pensioni",
+   "kw": [
+    "pensioni minime",
+    "pensione minima"
+   ]
   },
   {
    "id": "sanita",
@@ -929,7 +962,12 @@
      "l": "A"
     }
    ],
-   "tema": "Sanità"
+   "tema": "Sanità",
+   "kw": [
+    "fondo sanitario",
+    "spesa sanitaria",
+    "sanita pubblica"
+   ]
   },
   {
    "id": "salario-minimo",
@@ -1010,7 +1048,10 @@
      "l": "A"
     }
    ],
-   "tema": "Lavoro e welfare"
+   "tema": "Lavoro e welfare",
+   "kw": [
+    "salario minimo"
+   ]
   },
   {
    "id": "cuneo-fiscale",
@@ -1093,7 +1134,11 @@
     "h": "Breve periodo",
     "fut": "Da misurare: aumento del netto in busta paga per fascia di reddito, con i dati fiscali del MEF."
    },
-   "tema": "Fisco"
+   "tema": "Fisco",
+   "kw": [
+    "cuneo fiscale",
+    "taglio del cuneo"
+   ]
   },
   {
    "id": "pressione-fiscale",
@@ -1212,7 +1257,10 @@
     ],
     "nota": "Dati Istat da pubblicazioni diverse, che vengono riviste nel tempo. La pressione fiscale dipende anche da crescita, inflazione e recupero dell'evasione, non solo dalle aliquote."
    },
-   "tema": "Fisco"
+   "tema": "Fisco",
+   "kw": [
+    "pressione fiscale"
+   ]
   },
   {
    "id": "iva-prima-necessita",
@@ -1315,7 +1363,12 @@
     ],
     "nota": "Per i pannolini il calo è stato in linea con il taglio; per altri prodotti meno. La misura è stata revocata dal 2024."
    },
-   "tema": "Fisco"
+   "tema": "Fisco",
+   "kw": [
+    "prima necessita",
+    "iva sul pane",
+    "iva sui beni"
+   ]
   },
   {
    "id": "nucleare",
@@ -1410,7 +1463,10 @@
     "fut": "La legge non autorizza ancora nuove centrali: affida al governo dodici mesi per scrivere le regole. Solo dopo si potrà misurare quanta energia nucleare entra nel mix e a che costo.",
     "fs": 4
    },
-   "tema": "Energia e ambiente"
+   "tema": "Energia e ambiente",
+   "kw": [
+    "nucleare"
+   ]
   },
   {
    "id": "tetto-contante",
@@ -1479,7 +1535,11 @@
     "h": "Medio periodo",
     "fut": "Da misurare: uso del contante e stime dell'evasione, con i dati di Banca d'Italia e MEF."
    },
-   "tema": "Fisco"
+   "tema": "Fisco",
+   "kw": [
+    "tetto al contante",
+    "uso del contante"
+   ]
   },
   {
    "id": "piano-casa",
@@ -1558,7 +1618,10 @@
     "h": "Lungo periodo",
     "fut": "Da misurare: alloggi consegnati o recuperati ogni anno rispetto ai 100.000 promessi in dieci anni."
    },
-   "tema": "Casa"
+   "tema": "Casa",
+   "kw": [
+    "piano casa"
+   ]
   },
   {
    "id": "pace-fiscale",
@@ -1654,7 +1717,11 @@
     "fut": "Da misurare: somme incassate rispetto alle stime e quanti contribuenti restano in regola con le rate. Secondo la stampa la quater ha deluso per adesioni e sostenibilità delle rate.",
     "fs": 5
    },
-   "tema": "Fisco"
+   "tema": "Fisco",
+   "kw": [
+    "pace fiscale",
+    "rottamazione"
+   ]
   },
   {
    "id": "irpef-33",
@@ -1741,7 +1808,11 @@
     "fut": "Beneficio stimato in busta paga: tra 34 e 440 euro l'anno a seconda del reddito. È una stima riportata dalla stampa, non ancora una misura.",
     "fs": 3
    },
-   "tema": "Fisco"
+   "tema": "Fisco",
+   "kw": [
+    "irpef",
+    "ceto medio"
+   ]
   },
   {
    "id": "congedo-paritario",
@@ -1817,7 +1888,11 @@
      "l": "B"
     }
    ],
-   "tema": "Lavoro e welfare"
+   "tema": "Lavoro e welfare",
+   "kw": [
+    "congedo paritario",
+    "congedo parentale"
+   ]
   },
   {
    "id": "settimana-corta",
@@ -1902,7 +1977,10 @@
      "l": "B"
     }
    ],
-   "tema": "Lavoro e welfare"
+   "tema": "Lavoro e welfare",
+   "kw": [
+    "settimana corta"
+   ]
   },
   {
    "id": "stop-sbarchi",
@@ -2035,7 +2113,13 @@
     ],
     "nota": "Gli arrivi dipendono anche dalla situazione nei Paesi di partenza e dagli accordi europei: il calo non si può attribuire a una sola misura."
    },
-   "tema": "Immigrazione"
+   "tema": "Immigrazione",
+   "kw": [
+    "sbarchi",
+    "centri in albania",
+    "cpr in albania",
+    "flussi migratori"
+   ]
   },
   {
    "id": "codice-appalti",
@@ -2123,7 +2207,11 @@
     "h": "Medio periodo",
     "fut": "Da misurare: tempi medi tra bando e aggiudicazione e quota di affidamenti senza gara, con i dati ANAC."
    },
-   "tema": "Pubblica amministrazione"
+   "tema": "Pubblica amministrazione",
+   "kw": [
+    "codice degli appalti",
+    "codice appalti"
+   ]
   },
   {
    "id": "abuso-ufficio",
@@ -2207,7 +2295,10 @@
     "h": "Medio periodo",
     "fut": "Da misurare: tempi delle decisioni amministrative nei Comuni e procedimenti per i reati rimasti, come l'indebita destinazione di denaro pubblico."
    },
-   "tema": "Giustizia"
+   "tema": "Giustizia",
+   "kw": [
+    "abuso d ufficio"
+   ]
   },
   {
    "id": "accise",
@@ -2294,7 +2385,10 @@
      "l": "B"
     }
    ],
-   "tema": "Fisco"
+   "tema": "Fisco",
+   "kw": [
+    "accise"
+   ]
   },
   {
    "id": "codice-strada",
@@ -2415,7 +2509,10 @@
     ],
     "nota": "Dati preliminari di Polizia stradale e Carabinieri, non ancora le statistiche Istat. Il confronto con l'anno prima non isola l'effetto della sola legge."
    },
-   "tema": "Infrastrutture e trasporti"
+   "tema": "Infrastrutture e trasporti",
+   "kw": [
+    "codice della strada"
+   ]
   },
   {
    "id": "ius-italiae",
@@ -2484,7 +2581,12 @@
      "l": "B"
     }
    ],
-   "tema": "Immigrazione"
+   "tema": "Immigrazione",
+   "kw": [
+    "ius italiae",
+    "ius scholae",
+    "cittadinanza italiana"
+   ]
   },
   {
    "id": "legge-cinema",
@@ -2564,7 +2666,11 @@
     "h": "Medio periodo",
     "fut": "L'Agenzia per il cinema nasce dal 2028 e servono i decreti del governo. Solo dopo si potranno misurare fondi assegnati e tutele per i lavoratori."
    },
-   "tema": "Cultura"
+   "tema": "Cultura",
+   "kw": [
+    "legge cinema",
+    "tax credit cinema"
+   ]
   },
   {
    "id": "stop-insediamenti",
@@ -2623,7 +2729,785 @@
      "l": "B"
     }
    ],
-   "tema": "Esteri"
+   "tema": "Esteri",
+   "kw": [
+    "insediamenti",
+    "cisgiordania"
+   ]
+  },
+  {
+   "id": "avs-patrimoniale",
+   "lane": "party",
+   "party": "AVS",
+   "who": "Nicola Fratoianni e Angelo Bonelli · Alleanza Verdi e Sinistra",
+   "title": "Tassa sui patrimoni oltre 5,4 milioni e Irpef più progressiva",
+   "quote": "La tassa sulle grandissime ricchezze è una necessità",
+   "src": {
+    "t": "ANSA — Fratoianni: la tassa sulle grandi ricchezze deve essere nel programma, 15 novembre 2026",
+    "u": "https://www.ansa.it/sito/notizie/politica/2026/11/15/fratoianni-a-conte-la-tassa-sulle-grandi-ricchezze-deve-essere-nel-programma_3c918e6b-74f7-42a0-b926-70c8340c5820.html",
+    "l": "B"
+   },
+   "stage": "for",
+   "act": "2026-11-15",
+   "tags": [
+    "Contesa nel programma del centrosinistra"
+   ],
+   "acts": [
+    [
+     "Presentare le due proposte di legge (Irpef e patrimoniale)",
+     "ok"
+    ],
+    [
+     "Esame in commissione",
+     "todo"
+    ],
+    [
+     "Inserirla nel programma di coalizione",
+     "todo"
+    ]
+   ],
+   "ev": [
+    [
+     "2026-10-02",
+     "Avs presenta il pacchetto \"Restituzione fiscale\": due proposte di legge, una sull'Irpef più progressiva e una sulla tassa per le ricchezze sopra i 5 milioni.",
+     1,
+     "for"
+    ],
+    [
+     "2026-11-15",
+     "Fratoianni e Bonelli chiedono che la tassa entri nel programma del centrosinistra; il Pd guarda a una soglia di 100 milioni, il M5S frena.",
+     0
+    ]
+   ],
+   "s": [
+    {
+     "t": "ANSA — Fratoianni: la tassa sulle grandi ricchezze deve essere nel programma, 15 novembre 2026",
+     "u": "https://www.ansa.it/sito/notizie/politica/2026/11/15/fratoianni-a-conte-la-tassa-sulle-grandi-ricchezze-deve-essere-nel-programma_3c918e6b-74f7-42a0-b926-70c8340c5820.html",
+     "l": "B"
+    },
+    {
+     "t": "Italpress / Stampa Parlamento — Avs presenta \"Restituzione fiscale\", 2 ottobre 2026",
+     "u": "https://www.stampaparlamento.it/2026/10/02/avs-lancia-la-modifica-dellirpef-e-lintroduzione-di-una-tassa-patrimoniale-per-le-grandi-ricchezze-video/",
+     "l": "B"
+    },
+    {
+     "t": "Pagella Politica — Il campo largo non riesce a mettersi d'accordo sulla patrimoniale",
+     "u": "https://pagellapolitica.it/articoli/campo-largo-accordo-patrimoniale",
+     "l": "B"
+    }
+   ],
+   "tema": "Fisco",
+   "kw": [
+    "patrimoniale",
+    "grandi ricchezze",
+    "super ricchi",
+    "grandi patrimoni"
+   ]
+  },
+  {
+   "id": "azione-propaganda-russa",
+   "lane": "party",
+   "party": "Azione",
+   "who": "Carlo Calenda · Azione",
+   "title": "Bloccare i canali della propaganda russa in Italia",
+   "quote": "Bloccare la propaganda russa in Italia",
+   "para": true,
+   "src": {
+    "t": "Linkiesta — La proposta di legge di Calenda e Picierno contro la propaganda russa",
+    "u": "https://www.linkiesta.it/2026/07/spegnere-tele-putin-la-proposta-di-legge-di-calenda-e-picierno-contro-la-propaganda-di-russia-today/",
+    "l": "B"
+   },
+   "stage": "for",
+   "act": "2026-07-20",
+   "tags": [],
+   "acts": [
+    [
+     "Proposta di legge depositata (prima firma Richetti)",
+     "ok"
+    ],
+    [
+     "Esame in commissione",
+     "todo"
+    ]
+   ],
+   "ev": [
+    [
+     "2026-07-20",
+     "Calenda presenta alla Camera la proposta di legge di Azione, prima firma del capogruppo Richetti: l'Agcom diventa l'autorità competente a bloccare i contenuti vietati.",
+     1,
+     "for"
+    ]
+   ],
+   "s": [
+    {
+     "t": "Linkiesta — La proposta di legge di Calenda e Picierno contro la propaganda russa",
+     "u": "https://www.linkiesta.it/2026/07/spegnere-tele-putin-la-proposta-di-legge-di-calenda-e-picierno-contro-la-propaganda-di-russia-today/",
+     "l": "B"
+    },
+    {
+     "t": "Il Foglio — Una proposta di legge anti propaganda russa, 20 luglio 2026",
+     "u": "https://www.ilfoglio.it/politica/2026/07/20/news/una-proposta-di-legge-anti-propaganda-russa-per-il-via-del-polo-calenda-picierno--402690",
+     "l": "B"
+    }
+   ],
+   "tema": "Esteri",
+   "kw": [
+    "propaganda russa",
+    "russia today"
+   ]
+  },
+  {
+   "id": "iv-doppio-lavoro",
+   "lane": "party",
+   "party": "IV",
+   "who": "Matteo Renzi · Italia Viva",
+   "title": "Vietare il secondo lavoro ai parlamentari",
+   "quote": "Chiediamo a tutti i parlamentari di non fare il secondo lavoro",
+   "src": {
+    "t": "Today — Renzi: basta doppio lavoro per i parlamentari, 20 marzo 2025",
+    "u": "https://www.today.it/politica/proposta-legge-renzi-basta-doppio-lavoro-parlamentari.html",
+    "l": "B"
+   },
+   "stage": "for",
+   "act": "2025-03-19",
+   "tags": [],
+   "acts": [
+    [
+     "Disegno di legge depositato al Senato",
+     "ok"
+    ],
+    [
+     "Esame in commissione",
+     "todo"
+    ]
+   ],
+   "ev": [
+    [
+     "2025-03-19",
+     "Comunicato alla presidenza del Senato il disegno di legge di Renzi, Paita, Borghi e altri sull'incompatibilità dei parlamentari.",
+     1,
+     "for"
+    ],
+    [
+     "2025-03-20",
+     "Renzi firma la proposta in diretta televisiva.",
+     0
+    ]
+   ],
+   "s": [
+    {
+     "t": "Today — Renzi: basta doppio lavoro per i parlamentari, 20 marzo 2025",
+     "u": "https://www.today.it/politica/proposta-legge-renzi-basta-doppio-lavoro-parlamentari.html",
+     "l": "B"
+    },
+    {
+     "t": "Senato — Disegno di legge Renzi e altri sull'incompatibilità dei parlamentari (testo)",
+     "u": "https://www.parlamento.it/service/PDF/PDFServer/DF/443538.pdf",
+     "l": "A"
+    }
+   ],
+   "tema": "Istituzioni",
+   "kw": [
+    "doppio lavoro",
+    "incompatibilita dei parlamentari"
+   ]
+  },
+  {
+   "id": "iv-ovociti",
+   "lane": "party",
+   "party": "IV",
+   "who": "Matteo Renzi · Italia Viva",
+   "title": "Congelamento degli ovociti gratuito per tutte",
+   "quote": "Sì al congelamento gratis di ovociti per tutte",
+   "src": {
+    "t": "Quoted Business — Renzi: sì al congelamento gratis di ovociti per tutte, 14 agosto 2026",
+    "u": "https://www.quotedbusiness.com/thm-18-strategie-regole/paese-1-italia/art-15449-la-proposta",
+    "l": "B"
+   },
+   "stage": "for",
+   "act": "2026-11-24",
+   "tags": [
+    "Emendamento alla manovra 2027"
+   ],
+   "acts": [
+    [
+     "Chiedere 100 milioni in legge di bilancio",
+     "ok"
+    ],
+    [
+     "Emendamento alla manovra 2027",
+     "ok"
+    ],
+    [
+     "Approvazione dell'emendamento",
+     "todo"
+    ]
+   ],
+   "ev": [
+    [
+     "2026-08-14",
+     "Renzi propone il congelamento gratuito degli ovociti sul modello francese e annuncia la richiesta di 100 milioni in legge di bilancio.",
+     0,
+     "ann"
+    ],
+    [
+     "2026-11-20",
+     "Tra gli emendamenti alla manovra 2027, Italia Viva propone un contributo per il congelamento degli ovociti.",
+     2,
+     "for"
+    ],
+    [
+     "2026-11-24",
+     "Sul tema arrivano una decina di emendamenti di maggioranza e opposizione (Pd, M5S, Lega).",
+     3
+    ]
+   ],
+   "s": [
+    {
+     "t": "Quoted Business — Renzi: sì al congelamento gratis di ovociti per tutte, 14 agosto 2026",
+     "u": "https://www.quotedbusiness.com/thm-18-strategie-regole/paese-1-italia/art-15449-la-proposta",
+     "l": "B"
+    },
+    {
+     "t": "Tgcom24 — Social freezing, la proposta di Renzi",
+     "u": "https://www.tgcom24.mediaset.it/tgcom-mag/social-freezing-italia-apertura-politica-bipartisan_115636067-202602k.shtml",
+     "l": "B"
+    },
+    {
+     "t": "Linkiesta — Viaggio nei 6.600 emendamenti alla manovra",
+     "u": "https://www.linkiesta.it/2026/11/manovra-2027-emendamenti-maggioranza-opposizioni-coperture/",
+     "l": "B"
+    },
+    {
+     "t": "Sky TG24 — Emendamenti bipartisan per il congelamento degli ovociti, 24 novembre 2026",
+     "u": "https://tg24.sky.it/politica/2026/11/24/conservazione-ovociti-emendamenti-manovra-2027",
+     "l": "B"
+    }
+   ],
+   "tema": "Sanità",
+   "kw": [
+    "ovociti",
+    "social freezing"
+   ]
+  },
+  {
+   "id": "nm-preferenze",
+   "lane": "party",
+   "party": "NM",
+   "who": "Maurizio Lupi · Noi Moderati",
+   "title": "Ridare agli elettori la scelta dei candidati con le preferenze",
+   "quote": "Noi moderati lavora per l'introduzione delle preferenze",
+   "src": {
+    "t": "Agenzia Nova — Lupi: Noi moderati lavora per l'introduzione delle preferenze, 9 luglio 2026",
+    "u": "https://www.agenzianova.com/a/6a4f7965cb3ec0.15076698/7590444/2026-07-09/legge-elettorale-lupi-noi-moderati-lavora-per-introduzione-preferenze",
+    "l": "B"
+   },
+   "stage": "app",
+   "act": "2026-10-08",
+   "tags": [
+    "Capolista bloccati"
+   ],
+   "acts": [
+    [
+     "Emendamento sulle preferenze approvato al Senato",
+     "ok"
+    ],
+    [
+     "Fino a tre preferenze, ma il capolista resta bloccato",
+     "half"
+    ],
+    [
+     "Legge elettorale approvata in via definitiva",
+     "ok"
+    ]
+   ],
+   "ev": [
+    [
+     "2026-07-09",
+     "Lupi annuncia che Noi Moderati lavora per reintrodurre le preferenze nella nuova legge elettorale.",
+     0,
+     "ann"
+    ],
+    [
+     "2026-07-16",
+     "La Camera approva la legge in prima lettura senza preferenze; Lupi annuncia che le riproporrà al Senato.",
+     1
+    ],
+    [
+     "2026-08-05",
+     "La maggioranza trova l'accordo sulle preferenze.",
+     2
+    ],
+    [
+     "2026-09-10",
+     "Il Senato approva l'emendamento di maggioranza: fino a tre preferenze, capolista bloccato.",
+     3,
+     "iter"
+    ],
+    [
+     "2026-10-08",
+     "La Camera approva la legge elettorale in via definitiva, preferenze comprese.",
+     4,
+     "app"
+    ]
+   ],
+   "s": [
+    {
+     "t": "Agenzia Nova — Lupi: Noi moderati lavora per l'introduzione delle preferenze, 9 luglio 2026",
+     "u": "https://www.agenzianova.com/a/6a4f7965cb3ec0.15076698/7590444/2026-07-09/legge-elettorale-lupi-noi-moderati-lavora-per-introduzione-preferenze",
+     "l": "B"
+    },
+    {
+     "t": "ANSA — Lupi: al Senato Noi Moderati riproporrà le preferenze, 17 luglio 2026",
+     "u": "https://www.ansa.it/sito/notizie/politica/2026/07/17/lupi-al-senato-noi-moderati-riproporra-il-tema-delle-preferenze_d86fd413-bf58-42df-9595-2488dce19035.html",
+     "l": "B"
+    },
+    {
+     "t": "Agenzia Vista — Lupi: raggiunta intesa sulle preferenze, 6 agosto 2026",
+     "u": "https://www.agenziavista.it/tempo-reale/2026/1061595_legge-elettorale-lupi-noi-moderati-raggiunta-intesa-su-preferenze-garantita-stabilita/",
+     "l": "B"
+    },
+    {
+     "t": "Sky TG24 — Via libera del Senato all'emendamento sulle preferenze, 10 settembre 2026",
+     "u": "https://tg24.sky.it/politica/2026/09/10/legge-elettorale-meloni-senato-preferenze-news",
+     "l": "B"
+    },
+    {
+     "t": "Diritto.it — Legge elettorale approvata in via definitiva",
+     "u": "https://www.diritto.it/legge-elettorale-approvazione-cosa-cambia-2026/",
+     "l": "B"
+    }
+   ],
+   "tema": "Istituzioni",
+   "kw": [
+    "preferenze"
+   ]
+  },
+  {
+   "id": "nm-legge-milano",
+   "lane": "party",
+   "party": "NM",
+   "who": "Maurizio Lupi · Noi Moderati",
+   "title": "Una legge speciale per Milano",
+   "quote": "Strumenti normativi speciali per la città di Milano",
+   "para": true,
+   "src": {
+    "t": "il Giornale — Scontro Lupi-sindaco sulla legge per Milano, 26 maggio 2026",
+    "u": "https://www.ilgiornale.it/news/scontro-lupi-sindaco-legge-milano-sala-tolga-i-2669722.html",
+    "l": "B"
+   },
+   "stage": "for",
+   "act": "2026-05-26",
+   "tags": [],
+   "acts": [
+    [
+     "Disegno di legge depositato (Lupi, Gelmini)",
+     "ok"
+    ],
+    [
+     "Esame in commissione",
+     "todo"
+    ]
+   ],
+   "ev": [
+    [
+     "2026-05-26",
+     "Risulta depositato il disegno di legge di Noi Moderati, primi firmatari Lupi e Gelmini: più poteri a Milano con legge ordinaria, non costituzionale.",
+     0,
+     "for"
+    ]
+   ],
+   "s": [
+    {
+     "t": "il Giornale — Scontro Lupi-sindaco sulla legge per Milano, 26 maggio 2026",
+     "u": "https://www.ilgiornale.it/news/scontro-lupi-sindaco-legge-milano-sala-tolga-i-2669722.html",
+     "l": "B"
+    }
+   ],
+   "tema": "Pubblica amministrazione",
+   "kw": [
+    "legge speciale per milano",
+    "grande milano"
+   ]
+  },
+  {
+   "id": "legge-elettorale",
+   "lane": "gov",
+   "who": "Maggioranza · Coalizione FdI-Lega-FI-NM",
+   "title": "Nuova legge elettorale con premio di maggioranza",
+   "quote": "Una legge elettorale che dica il giorno dopo il voto chi ha vinto",
+   "src": {
+    "t": "Maurizio Lupi (Noi Moderati), Agenzia Nova, 9 luglio 2026",
+    "u": "https://www.agenzianova.com/a/6a4f7965cb3ec0.15076698/7590444/2026-07-09/legge-elettorale-lupi-noi-moderati-lavora-per-introduzione-preferenze",
+    "l": "B"
+   },
+   "stage": "app",
+   "act": "2026-10-08",
+   "tags": [
+    "Approvata con tre fiducie"
+   ],
+   "acts": [
+    [
+     "Premio di maggioranza alla coalizione sopra il 42%",
+     "ok"
+    ],
+    [
+     "Preferenze, con capolista bloccati",
+     "half"
+    ],
+    [
+     "Approvazione definitiva",
+     "ok"
+    ]
+   ],
+   "ev": [
+    [
+     "2026-02-26",
+     "Depositata alla Camera la proposta di riforma (A.C. 2822).",
+     0,
+     "for"
+    ],
+    [
+     "2026-07-16",
+     "La Camera approva in prima lettura.",
+     0,
+     "iter"
+    ],
+    [
+     "2026-09-15",
+     "Il Senato approva con modifiche, tra cui le preferenze: 113 sì, 71 no.",
+     1
+    ],
+    [
+     "2026-10-08",
+     "La Camera approva in via definitiva dopo tre voti di fiducia: 227 sì, 164 no.",
+     2,
+     "app"
+    ]
+   ],
+   "s": [
+    {
+     "t": "Carteinregola — Riforma della legge elettorale 2026, cronologia e materiali",
+     "u": "https://www.carteinregola.it/idossier-2/legge-elettorale-2026-cronologia-e-materiali/",
+     "l": "B"
+    },
+    {
+     "t": "Il Tempo — Legge elettorale, ok al Senato, 15 settembre 2026",
+     "u": "https://www.iltempo.it/politica/2026/09/15/news/legge-elettorale-cosa-prevede-senato-sceneggiata-delle-opposizioni-ora-le-preferenze-sono-una-svolta-autoritaria-49143844/",
+     "l": "B"
+    },
+    {
+     "t": "Diritto.it — Legge elettorale approvata in via definitiva",
+     "u": "https://www.diritto.it/legge-elettorale-approvazione-cosa-cambia-2026/",
+     "l": "B"
+    },
+    {
+     "t": "Camera — Dossier sulle modifiche del Senato alla legge elettorale",
+     "u": "https://documenti.camera.it/leg19/dossier/Pdf/AC0469f.pdf",
+     "l": "A"
+    }
+   ],
+   "tema": "Istituzioni",
+   "kw": [
+    "legge elettorale",
+    "stabilicum"
+   ]
+  },
+  {
+   "id": "voto-condotta",
+   "lane": "gov",
+   "who": "Governo · ministro Valditara (Istruzione)",
+   "title": "Voto in condotta decisivo: bocciatura sotto il 6",
+   "quote": "La riforma del voto in condotta responsabilizza i ragazzi e restituisce autorevolezza ai docenti",
+   "src": {
+    "t": "Avvenire — Rimandati col 6 in condotta: la riforma in Consiglio dei ministri, 18 settembre 2023",
+    "u": "https://www.avvenire.it/attualita/rimandati-col-6-in-condotta-e-tecnici-in-4-anni-le-novita_69613",
+    "l": "B"
+   },
+   "stage": "att",
+   "act": "2025-09",
+   "tags": [],
+   "acts": [
+    [
+     "Disegno di legge in Consiglio dei ministri",
+     "ok"
+    ],
+    [
+     "Legge 150/2024",
+     "ok"
+    ],
+    [
+     "Regolamenti attuativi",
+     "ok"
+    ],
+    [
+     "In vigore a pieno regime",
+     "ok"
+    ]
+   ],
+   "ev": [
+    [
+     "2023-09-18",
+     "Il Consiglio dei ministri approva il disegno di legge sul voto in condotta.",
+     0,
+     "for"
+    ],
+    [
+     "2024-09-25",
+     "Il Parlamento approva la riforma in via definitiva (legge 150/2024).",
+     1,
+     "app"
+    ],
+    [
+     "2025-07-30",
+     "Il Consiglio dei ministri approva i regolamenti attuativi.",
+     2
+    ],
+    [
+     "2025-09",
+     "Con l'anno scolastico 2025/2026 la riforma entra a pieno regime.",
+     3,
+     "att"
+    ],
+    [
+     "2026-06-09",
+     "Avvenire fa un primo bilancio dopo un anno: i dati sulle violenze a scuola e i dubbi di presidi e docenti.",
+     4
+    ]
+   ],
+   "s": [
+    {
+     "t": "Avvenire — Rimandati col 6 in condotta: la riforma in Consiglio dei ministri, 18 settembre 2023",
+     "u": "https://www.avvenire.it/attualita/rimandati-col-6-in-condotta-e-tecnici-in-4-anni-le-novita_69613",
+     "l": "B"
+    },
+    {
+     "t": "Il Post — È stata approvata la riforma del voto in condotta, 26 settembre 2024",
+     "u": "https://www.ilpost.it/2024/09/26/riforma-voto-condotta/",
+     "l": "B"
+    },
+    {
+     "t": "Sky TG24 — Via libera definitivo del Cdm ai regolamenti, 30 luglio 2025",
+     "u": "https://tg24.sky.it/cronaca/2025/07/30/riforma-voto-in-condotta-approvata",
+     "l": "B"
+    },
+    {
+     "t": "Tecnica della Scuola — Il voto in condotta nell'anno scolastico 2025/2026",
+     "u": "https://www.tecnicadellascuola.it/anno-scolastico-2025-2026-il-voto-in-condotta-per-i-diversi-ordini-e-gradi-di-scuola",
+     "l": "B"
+    },
+    {
+     "t": "Avvenire — Un anno di riforma del voto in condotta, 9 giugno 2026",
+     "u": "https://www.avvenire.it/attualita/un-anno-di-riforma-del-voto-in-condotta-cosa-dicono-i-numeri-sulle-violenze-scolastiche_109441",
+     "l": "B"
+    }
+   ],
+   "tema": "Scuola e università",
+   "kw": [
+    "voto in condotta"
+   ]
+  },
+  {
+   "id": "test-medicina",
+   "lane": "gov",
+   "who": "Governo · ministra Bernini (Università)",
+   "title": "Abolire il test d'ingresso a Medicina",
+   "quote": "Per il primo anno aboliamo il numero chiuso e i test d'ingresso",
+   "src": {
+    "t": "MUR — Bernini: stop numero chiuso e test d'ingresso, 16 ottobre 2024",
+    "u": "https://www.mur.gov.it/it/news/mercoledi-16102024/medicina-bernini-stop-numero-chiuso-e-test-dingresso-ora-accesso-libero-ai",
+    "l": "A"
+   },
+   "stage": "att",
+   "act": "2026-08-06",
+   "tags": [
+    "Il numero chiuso resta dopo il semestre",
+    "Ricorsi al Consiglio di Stato"
+   ],
+   "acts": [
+    [
+     "Abolire il test d'ingresso",
+     "ok"
+    ],
+    [
+     "Superare il numero chiuso",
+     "half"
+    ],
+    [
+     "Semestre aperto in vigore",
+     "ok"
+    ]
+   ],
+   "ev": [
+    [
+     "2024-10-16",
+     "La commissione Istruzione del Senato approva la legge delega: semestre ad accesso libero, poi graduatoria nazionale.",
+     0,
+     "iter"
+    ],
+    [
+     "2025-03-11",
+     "La Camera approva la legge delega in via definitiva (legge 26/2025).",
+     1,
+     "app"
+    ],
+    [
+     "2025-06-04",
+     "La ministra firma il decreto di attuazione.",
+     2
+    ],
+    [
+     "2025-09",
+     "Parte il primo semestre aperto; il numero programmato si applica alla graduatoria finale.",
+     3,
+     "att"
+    ],
+    [
+     "2026-01-08",
+     "Esce la graduatoria: 22.688 idonei a Medicina per circa 17.000 posti.",
+     3
+    ],
+    [
+     "2026-05",
+     "Il Consiglio di Stato accoglie alcuni ricorsi di studenti; il ministero conferma l'impianto della riforma.",
+     4
+    ],
+    [
+     "2026-08-06",
+     "Firmato il decreto con i posti per il 2026/2027; il semestre filtro resta.",
+     5
+    ]
+   ],
+   "s": [
+    {
+     "t": "MUR — Bernini: stop numero chiuso e test d'ingresso, 16 ottobre 2024",
+     "u": "https://www.mur.gov.it/it/news/mercoledi-16102024/medicina-bernini-stop-numero-chiuso-e-test-dingresso-ora-accesso-libero-ai",
+     "l": "A"
+    },
+    {
+     "t": "ItaliaOggi — Via libera alla legge che cancella i test, marzo 2025",
+     "u": "https://www.italiaoggi.it/settori/scuola/medicina-ingresso-libero-a-tutti-martedi-il-via-libera-alla-legge-che-cancella-i-test-psld487m",
+     "l": "B"
+    },
+    {
+     "t": "MUR — Bernini firma il decreto di attuazione, 4 giugno 2025",
+     "u": "https://www.mur.gov.it/it/news/mercoledi-04062025/universita-il-ministro-bernini-firma-il-decreto-di-attuazione-della-riforma",
+     "l": "A"
+    },
+    {
+     "t": "Wikipedia — Semestre filtro",
+     "u": "https://it.wikipedia.org/wiki/Semestre_filtro",
+     "l": "B"
+    },
+    {
+     "t": "Doctor33 — Il Consiglio di Stato riapre il caso sul semestre filtro",
+     "u": "https://www.doctor33.it/articolo/67759/medicina-consiglio-di-stato-semestre-filtro-mur-bernini",
+     "l": "B"
+    },
+    {
+     "t": "Virgilio Sapere — Firmato il decreto Medicina 2026/2027 (DM 1004/2026)",
+     "u": "https://sapere.virgilio.it/scuola/mondo-scuola/medicina-decreto-firmato-le-novita-dal-semestre-filtro-ai-posti",
+     "l": "B"
+    },
+    {
+     "t": "Orizzonte Scuola — Abolito il test, resta il numero chiuso",
+     "u": "https://www.orizzontescuola.it/medicina-senza-test-dingresso-dal-2025-parte-il-semestre-filtro-ecco-come-funziona-la-riforma/",
+     "l": "B"
+    }
+   ],
+   "tema": "Scuola e università",
+   "kw": [
+    "semestre filtro",
+    "test di medicina",
+    "test d ingresso",
+    "accesso a medicina"
+   ]
+  },
+  {
+   "id": "liste-attesa",
+   "lane": "gov",
+   "who": "Governo · ministro Schillaci (Salute)",
+   "title": "Ridurre le liste d'attesa nella sanità pubblica",
+   "quote": "Misure urgenti per la riduzione delle liste d'attesa delle prestazioni sanitarie",
+   "src": {
+    "t": "MisterLex — Decreto liste d'attesa, testo coordinato in Gazzetta",
+    "u": "https://www.misterlex.it/doc/sanita-riduzione-liste-attesa/",
+    "l": "B"
+   },
+   "stage": "att",
+   "act": "2026-05-29",
+   "tags": [],
+   "acts": [
+    [
+     "Decreto legge convertito in legge",
+     "ok"
+    ],
+    [
+     "Piattaforma nazionale delle liste d'attesa",
+     "ok"
+    ],
+    [
+     "Misurare i tempi con dati nazionali",
+     "ok"
+    ]
+   ],
+   "ev": [
+    [
+     "2024-06-04",
+     "Il Consiglio dei ministri approva un decreto e un disegno di legge sulle liste d'attesa.",
+     0,
+     "for"
+    ],
+    [
+     "2024-06-07",
+     "Decreto-legge 73/2024: nasce la piattaforma nazionale presso Agenas.",
+     0,
+     "app"
+    ],
+    [
+     "2024-07-29",
+     "Il decreto è convertito nella legge 107/2024.",
+     1
+    ],
+    [
+     "2024-08-01",
+     "Le misure entrano in vigore; servono ancora i decreti attuativi.",
+     2,
+     "att"
+    ],
+    [
+     "2026-05-29",
+     "Agenas presenta la piattaforma: 65 milioni di prenotazioni da gennaio 2025 ad aprile 2026, dati in miglioramento.",
+     3
+    ]
+   ],
+   "s": [
+    {
+     "t": "Certifico — Decreto-legge 7 giugno 2024, n. 73",
+     "u": "https://www.certifico.com/news/274-news/21987-decreto-legge-7-giugno-2024-n-73",
+     "l": "B"
+    },
+    {
+     "t": "MisterLex — Decreto liste d'attesa, testo coordinato in Gazzetta",
+     "u": "https://www.misterlex.it/doc/sanita-riduzione-liste-attesa/",
+     "l": "B"
+    },
+    {
+     "t": "Il Sole 24 Ore — In vigore dal 1° agosto la legge Schillaci",
+     "u": "https://www.ilsole24ore.com/art/liste-d-attesa-vigore-1-agosto-legge-schillaci-ora-tocca-decreti-attuativi-AFCogGBD",
+     "l": "B"
+    },
+    {
+     "t": "DIRE — Liste di attesa, i dati Agenas e la piattaforma nazionale, 29 maggio 2026",
+     "u": "https://www.dire.it/29-05-2026/1244374-liste-di-attesa-in-italia-i-dati-agenas-mostrano-un-miglioramento-presentata-la-piattaforma-per-monitorarle/",
+     "l": "B"
+    }
+   ],
+   "tema": "Sanità",
+   "kw": [
+    "liste d attesa",
+    "liste di attesa"
+   ]
   }
  ]
 }
