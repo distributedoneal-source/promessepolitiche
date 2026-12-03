@@ -1,6 +1,7 @@
 // Logica del backend, separata dal runtime Netlify così si può testare con un DB in memoria.
 import crypto from 'node:crypto';
 import { SCHEMA_SQL } from './schema.mjs';
+import { syncNews } from './news.mjs';
 
 // ---------- base58 (alfabeto Bitcoin, usato da Solana) ----------
 const B58 = '123456789ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz';
@@ -86,7 +87,7 @@ export function nonceMessage(wallet, nonce, iso) {
 }
 
 // ---------- handler ----------
-export function createHandler({ pool, env, promiseIds }) {
+export function createHandler({ pool, env, promiseIds, promiseKw = [], fetchFn }) {
   let ready = null;
   const migrate = () => (ready ??= pool.query(SCHEMA_SQL).catch((e) => { ready = null; throw e; }));
   const admins = new Set(String(env.ADMIN_WALLETS || '').split(',').map((s) => s.trim()).filter(Boolean));
@@ -272,6 +273,17 @@ export function createHandler({ pool, env, promiseIds }) {
       }
 
       // --- statistiche aggregate (nessun cookie, nessun dato personale) ---
+      if (path === '/api/news' && method === 'GET') {
+        const pid = url.searchParams.get('p') || '';
+        const n = Math.min(30, Math.max(1, parseInt(url.searchParams.get('n') || '12', 10) || 12));
+        if (pid && !promiseSet.has(pid)) return fail(400, 'Promessa sconosciuta');
+        const { rows } = pid
+          ? await pool.query('SELECT url, title, source, published_at, promises FROM news WHERE hidden = false AND promises LIKE $1 ORDER BY published_at DESC LIMIT $2', ['%,' + pid + ',%', n])
+          : await pool.query('SELECT url, title, source, published_at, promises FROM news WHERE hidden = false ORDER BY published_at DESC LIMIT $1', [n]);
+        const items = rows.map((r) => ({ url: r.url, title: r.title, source: r.source, date: new Date(r.published_at).toISOString(), promises: r.promises.split(',').filter((x) => promiseSet.has(x)) }));
+        return json({ items }, 200, { 'cache-control': 'public, max-age=300' });
+      }
+
       if (path === '/api/hit' && method === 'POST') {
         const pg = String(body.p || '');
         const okPath = pg === 'home' || /^page:(guida|quiz|stampa|politici|organizzazioni|privacy|manifesto|correzioni|newsletter)$/.test(pg) || /^(p|embed):[a-z0-9-]{2,40}$/.test(pg) && promiseSet.has(pg.split(':')[1]);
@@ -344,6 +356,18 @@ export function createHandler({ pool, env, promiseIds }) {
           const lines = ['email,fonte,consenso,link_cancellazione', ...rows.map((r) => [r.email, r.source || '', new Date(r.consent_at).toISOString(), `${site}/newsletter/?e=${encodeURIComponent(r.email)}&t=${hmac(secret, 'unsub:' + r.email)}`].map((v) => /[",\n]/.test(v) ? `"${v.replace(/"/g, '""')}"` : v).join(','))];
           await pool.query('INSERT INTO audit_log (actor, action, target, data) VALUES ($1, $2, $3, $4)', [wallet, 'export-subscribers', 'subscribers', JSON.stringify({ n: rows.length })]);
           return new Response(lines.join('\n') + '\n', { status: 200, headers: { 'content-type': 'text/csv; charset=utf-8', 'content-disposition': 'attachment; filename="iscritti-newsletter.csv"', 'cache-control': 'no-store' } });
+        }
+        if (path === '/api/admin/news/sync' && method === 'POST') {
+          const report = await syncNews({ pool, promiseKw, fetchFn });
+          await pool.query('INSERT INTO audit_log (actor, action, target, data) VALUES ($1, $2, $3, $4)', [wallet, 'news-sync', 'news', JSON.stringify({ report })]);
+          return json({ report });
+        }
+        if (path === '/api/admin/news/hide' && method === 'POST') {
+          const u = clean(body.url, 600);
+          const { rowCount } = await pool.query('UPDATE news SET hidden = $2 WHERE url = $1', [u, body.hidden !== false]);
+          if (!rowCount) return fail(404, 'Notizia non trovata');
+          await pool.query('INSERT INTO audit_log (actor, action, target, data) VALUES ($1, $2, $3, $4)', [wallet, body.hidden !== false ? 'news-hide' : 'news-show', u, null]);
+          return json({ ok: true });
         }
         if (path === '/api/admin/stats' && method === 'GET') {
           const since = romeDay(new Date(Date.now() - 29 * 864e5));
