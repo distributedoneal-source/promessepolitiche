@@ -112,3 +112,15 @@ CREATE TABLE IF NOT EXISTS subscribers (
   ip_day_hash TEXT NOT NULL,
   consent_at  TIMESTAMPTZ NOT NULL DEFAULT now()
 );
+
+-- "Dalla stampa": titoli e link di testate affidabili collegati alle promesse (solo titolo, mai il testo).
+CREATE TABLE IF NOT EXISTS news (
+  url          TEXT PRIMARY KEY,
+  title        TEXT NOT NULL,
+  source       TEXT NOT NULL,
+  published_at TIMESTAMPTZ NOT NULL,
+  fetched_at   TIMESTAMPTZ NOT NULL DEFAULT now(),
+  promises     TEXT NOT NULL DEFAULT '',
+  hidden       BOOLEAN NOT NULL DEFAULT false
+);
+CREATE INDEX IF NOT EXISTS news_pub_idx ON news (published_at DESC);
