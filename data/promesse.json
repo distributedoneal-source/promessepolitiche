@@ -3508,6 +3508,355 @@
     "liste d attesa",
     "liste di attesa"
    ]
+  },
+  {
+   "id": "decreto-sicurezza",
+   "lane": "gov",
+   "who": "Governo · ministro Piantedosi (Interno)",
+   "title": "Decreto sicurezza: nuovi reati e pene più severe",
+   "quote": "Nuovi reati e aggravanti contro occupazioni abusive e criminalità urbana, più tutele per le forze dell'ordine",
+   "para": true,
+   "src": {
+    "t": "Diritto.it — Approvato il Decreto Sicurezza: nuovi reati e aggravanti",
+    "u": "https://www.diritto.it/approvato-decreto-sicurezza-emergenze-rischi-dubbi/",
+    "l": "B"
+   },
+   "stage": "att",
+   "act": "2026-04-24",
+   "tags": [
+    "Approvato con la fiducia"
+   ],
+   "acts": [
+    [
+     "Decreto-legge 48/2025",
+     "ok"
+    ],
+    [
+     "Conversione nella legge 80/2025",
+     "ok"
+    ],
+    [
+     "Secondo decreto sicurezza (2026)",
+     "ok"
+    ]
+   ],
+   "ev": [
+    [
+     "2025-04-11",
+     "Il governo trasforma in decreto-legge il disegno di legge sicurezza già approvato dalla Camera.",
+     0,
+     "app"
+    ],
+    [
+     "2025-05-29",
+     "La Camera approva la conversione in prima lettura.",
+     1
+    ],
+    [
+     "2025-06-04",
+     "Il Senato approva in via definitiva con la fiducia: 109 sì, 69 no.",
+     2
+    ],
+    [
+     "2025-06-10",
+     "Entra in vigore la legge di conversione 80/2025.",
+     3,
+     "att"
+    ],
+    [
+     "2026-04-24",
+     "La Camera converte in legge un nuovo decreto sicurezza; il governo vara subito un decreto correttivo.",
+     4
+    ]
+   ],
+   "s": [
+    {
+     "t": "Camera — Temi: DL 48/2025, disposizioni urgenti in materia di sicurezza pubblica",
+     "u": "https://temi.camera.it/leg19/provvedimento/d-l-48-2025-disposizioni-urgenti-in-materia-di-sicurezza-pubblica-di-tutela-del-personale-in-servizio-nonch-di-vittima-dell-usura-e-di-ordinamento-penitenziario.html",
+     "l": "A"
+    },
+    {
+     "t": "Senato — Scheda del ddl di conversione del DL 48/2025",
+     "u": "https://www.senato.it/leggi-e-documenti/disegni-di-legge/scheda-ddl?did=59201",
+     "l": "A"
+    },
+    {
+     "t": "LaPresse — Il dl Sicurezza è legge, 4 giugno 2025",
+     "u": "https://www.lapresse.it/politica/2025/06/04/dl-sicurezza-2025-oggi-fiducia-e-votazione-finale-in-senato/",
+     "l": "B"
+    },
+    {
+     "t": "Normattiva — Legge 9 giugno 2025, n. 80",
+     "u": "https://www.normattiva.it/eli/id/2025/06/09/25G00088/ORIGINAL",
+     "l": "A"
+    },
+    {
+     "t": "Euronews — Il nuovo decreto sicurezza è legge, 24 aprile 2026",
+     "u": "https://it.euronews.com/2026/04/24/italia-il-decreto-sicurezza-e-legge-via-libera-della-camera-e-correzione-lampo-del-governo",
+     "l": "B"
+    },
+    {
+     "t": "Diritto.it — Approvato il Decreto Sicurezza: nuovi reati e aggravanti",
+     "u": "https://www.diritto.it/approvato-decreto-sicurezza-emergenze-rischi-dubbi/",
+     "l": "B"
+    }
+   ],
+   "tema": "Giustizia",
+   "kw": [
+    "decreto sicurezza",
+    "dl sicurezza"
+   ]
+  },
+  {
+   "id": "intercettazioni",
+   "lane": "gov",
+   "who": "Governo · ministro Nordio (Giustizia)",
+   "title": "Limitare le intercettazioni a 45 giorni",
+   "quote": "Stiamo lavorando a una riforma organica delle intercettazioni",
+   "src": {
+    "t": "Il Foglio — Il ddl Nordio diventa legge, 10 luglio 2024",
+    "u": "https://www.ilfoglio.it/politica/2024/07/11/news/perche-lapprovazione-del-ddl-nordio-segna-una-svolta-garantista-per-la-giustizia-penale--99399",
+    "l": "B"
+   },
+   "stage": "app",
+   "act": "2025-03-19",
+   "tags": [
+    "Escluse mafia e terrorismo"
+   ],
+   "acts": [
+    [
+     "Tetto di 45 giorni alle intercettazioni",
+     "ok"
+    ],
+    [
+     "Riforma organica delle intercettazioni",
+     "todo"
+    ]
+   ],
+   "ev": [
+    [
+     "2024-07-10",
+     "Dopo l'approvazione della legge Nordio, il ministro annuncia una riforma organica delle intercettazioni.",
+     0,
+     "ann"
+    ],
+    [
+     "2024-10-09",
+     "Il Senato approva il disegno di legge Zanettin (FI): tetto di 45 giorni, salvo proroghe motivate.",
+     1,
+     "iter"
+    ],
+    [
+     "2025-03-19",
+     "La Camera approva la legge in via definitiva.",
+     2,
+     "app"
+    ]
+   ],
+   "s": [
+    {
+     "t": "Il Foglio — Il ddl Nordio diventa legge, 10 luglio 2024",
+     "u": "https://www.ilfoglio.it/politica/2024/07/11/news/perche-lapprovazione-del-ddl-nordio-segna-una-svolta-garantista-per-la-giustizia-penale--99399",
+     "l": "B"
+    },
+    {
+     "t": "Lexplain — Il Senato approva il tetto di 45 giorni, ottobre 2024",
+     "u": "https://www.lexplain.it/intercettazioni/",
+     "l": "B"
+    },
+    {
+     "t": "Camera — Temi: modifiche alla durata delle intercettazioni",
+     "u": "https://temi.camera.it/leg19/provvedimento/modifiche-alla-disciplina-in-materia-di-durata-delle-operazioni-di-intercettazione.html",
+     "l": "A"
+    },
+    {
+     "t": "Il Post — Le intercettazioni non potranno durare più di un mese e mezzo",
+     "u": "https://www.ilpost.it/2025/03/20/legge-intercettazioni-approvata/",
+     "l": "B"
+    }
+   ],
+   "tema": "Giustizia",
+   "kw": [
+    "intercettazioni"
+   ]
+  },
+  {
+   "id": "azione-nucleare",
+   "lane": "party",
+   "party": "Azione",
+   "who": "Carlo Calenda · Azione",
+   "title": "Riportare il nucleare in Italia con una legge popolare",
+   "quote": "Questa è l'unica vera strada per raggiungere la neutralità climatica entro il 2050",
+   "src": {
+    "t": "Azione — Energia nucleare? Sì, grazie",
+    "u": "https://www.azione.it/energia-nucleare-si-grazie/",
+    "l": "B"
+   },
+   "stage": "for",
+   "act": "2025-01-14",
+   "tags": [
+    "Legge di iniziativa popolare"
+   ],
+   "acts": [
+    [
+     "Raccogliere 50.000 firme",
+     "ok"
+    ],
+    [
+     "Depositare la proposta in Parlamento",
+     "ok"
+    ],
+    [
+     "Esame in commissione",
+     "todo"
+    ]
+   ],
+   "ev": [
+    [
+     "2024-10-24",
+     "Calenda presenta alla Camera la proposta di legge di iniziativa popolare con un comitato di associazioni.",
+     1,
+     "ann"
+    ],
+    [
+     "2024-10-28",
+     "Superate le 50.000 firme necessarie.",
+     1
+    ],
+    [
+     "2025-01-14",
+     "Depositate in Parlamento oltre 70.000 firme.",
+     2,
+     "for"
+    ]
+   ],
+   "s": [
+    {
+     "t": "Azione — Energia nucleare? Sì, grazie",
+     "u": "https://www.azione.it/energia-nucleare-si-grazie/",
+     "l": "B"
+    },
+    {
+     "t": "Pagella Politica — La proposta di legge di iniziativa popolare sul nucleare",
+     "u": "https://pagellapolitica.it/articoli/nucleare-proposta-legge-iniziativa-popolare",
+     "l": "B"
+    },
+    {
+     "t": "Il Foglio — Alla Camera 73 mila firme per il nucleare, 14 gennaio 2025",
+     "u": "https://www.ilfoglio.it/politica/2025/01/14/news/alla-camera-73-mila-firme-per-il-nucleare-mentre-il-piano-del-governo-e-ancora-in-stand-by--112566",
+     "l": "B"
+    }
+   ],
+   "tema": "Energia e ambiente",
+   "kw": [
+    "nucleare"
+   ]
+  },
+  {
+   "id": "avs-caccia",
+   "lane": "party",
+   "party": "AVS",
+   "who": "Nicola Fratoianni e Angelo Bonelli · Alleanza Verdi e Sinistra",
+   "title": "Abolire la caccia in tutta Italia",
+   "quote": "Abbiamo presentato una proposta di legge per abolire la caccia in tutta Italia",
+   "src": {
+    "t": "Europa Verde — Bonelli e Fratoianni: proposta di legge per abolire la caccia, 25 novembre 2026",
+    "u": "https://europaverde.it/2026/11/25/caccia-bonelli-e-fratoianni-avs-abbiamo-presentato-una-proposta-di-legge-per-abolirla-la-destra-vuole-una-legge-ignobile-per-consentire-di-sparare-nei-parchi-sulle-spiagge-e-persino-alle-s/",
+    "l": "B"
+   },
+   "stage": "for",
+   "act": "2026-11-25",
+   "tags": [
+    "Alla Camera c'è la legge opposta della maggioranza"
+   ],
+   "acts": [
+    [
+     "Proposta di legge presentata",
+     "ok"
+    ],
+    [
+     "Esame in commissione",
+     "todo"
+    ]
+   ],
+   "ev": [
+    [
+     "2026-11-25",
+     "Avs annuncia la proposta di legge per abolire la caccia, mentre alla Camera parte l'esame della riforma della maggioranza che la estende.",
+     0,
+     "for"
+    ],
+    [
+     "2026-12-01",
+     "Bonelli: Regioni e Province gestirebbero solo la fauna; la maggioranza apre a parchi, spiagge e visori notturni.",
+     1
+    ]
+   ],
+   "s": [
+    {
+     "t": "Europa Verde — Bonelli e Fratoianni: proposta di legge per abolire la caccia, 25 novembre 2026",
+     "u": "https://europaverde.it/2026/11/25/caccia-bonelli-e-fratoianni-avs-abbiamo-presentato-una-proposta-di-legge-per-abolirla-la-destra-vuole-una-legge-ignobile-per-consentire-di-sparare-nei-parchi-sulle-spiagge-e-persino-alle-s/",
+     "l": "B"
+    },
+    {
+     "t": "Europa Verde — Bonelli: abolirla in tutta Italia, 1 dicembre 2026",
+     "u": "https://europaverde.it/2026/12/01/caccia-bonelli-avs-abolirla-in-tutta-italia-meloni-estende-la-caccia-mentre-la-crisi-climatica-minaccia-la-biodiversita/",
+     "l": "B"
+    }
+   ],
+   "tema": "Energia e ambiente",
+   "kw": [
+    "caccia"
+   ]
+  },
+  {
+   "id": "avs-clima",
+   "lane": "party",
+   "party": "AVS",
+   "who": "Nicola Fratoianni e Angelo Bonelli · Alleanza Verdi e Sinistra",
+   "title": "Una legge sul clima: Italia 100% rinnovabile entro il 2040",
+   "quote": "Una legge sul clima nei primi cento giorni di governo, con l'Italia al 100% rinnovabile entro il 2040",
+   "para": true,
+   "src": {
+    "t": "ANSA — Bolletta sociale, diritti e patrimoniale: le richieste di Avs, 18 ottobre 2026",
+    "u": "https://www.ansa.it/sito/notizie/politica/2026/10/18/bolletta-sociale-diritti-e-patrimoniale.-le-richieste-di-avs_b9911165-0282-47b3-817a-e02036289dea.html",
+    "l": "B"
+   },
+   "stage": "ann",
+   "act": "2026-10-18",
+   "tags": [
+    "Proposta per il programma del centrosinistra"
+   ],
+   "acts": [
+    [
+     "Inserirla nel programma di coalizione",
+     "todo"
+    ],
+    [
+     "Depositare la proposta di legge",
+     "todo"
+    ]
+   ],
+   "ev": [
+    [
+     "2026-10-18",
+     "Avs mette la legge sul clima al primo posto delle proposte per il programma comune del centrosinistra.",
+     0,
+     "ann"
+    ]
+   ],
+   "s": [
+    {
+     "t": "ANSA — Bolletta sociale, diritti e patrimoniale: le richieste di Avs, 18 ottobre 2026",
+     "u": "https://www.ansa.it/sito/notizie/politica/2026/10/18/bolletta-sociale-diritti-e-patrimoniale.-le-richieste-di-avs_b9911165-0282-47b3-817a-e02036289dea.html",
+     "l": "B"
+    }
+   ],
+   "tema": "Energia e ambiente",
+   "kw": [
+    "legge sul clima",
+    "rinnovabili"
+   ]
   }
  ]
 }
