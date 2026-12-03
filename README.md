@@ -25,7 +25,7 @@ Novità 0.3: "Cosa è cambiato" con feed RSS, segnalazioni di errori senza walle
 
 ### Funzioni del sito
 - **Board** a sei fasi con ricerca (tasto `/`), filtri per corsia, partito e promesse ferme, ordinamento. I filtri finiscono nell'indirizzo, quindi una vista filtrata si può condividere.
-- **Macchina del tempo**: uno slider (e il tasto ▶) mostra la board a qualsiasi data della legislatura.
+- **La vita delle promesse**: la tempistica di ogni promessa, fase per fase, con tutte le date.
 - **Pagella per corsia**: governo e partiti, con la distribuzione per fase. Una riga filtra la board.
 - **Scheda** di ogni promessa: frecce ‹ › (anche da tastiera), sostegno, condivisione. Ogni promessa ha una pagina `/p/<id>/` con anteprima per WhatsApp, Telegram e X.
 - **Proposte dei cittadini**: invio con wallet, moderazione, fasi (pubblicata → adottata → depositata → approvata), sostegni.
