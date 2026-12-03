@@ -1,0 +1,2 @@
+// File generato da scripts/build.mjs: non modificare a mano.
+export const PROMISE_IDS = ["reddito","flat-tax","carriere","autonomia","ponte","premierato","quota-41","pensioni-minime","sanita","salario-minimo","cuneo-fiscale","pressione-fiscale","iva-prima-necessita","nucleare","tetto-contante","piano-casa","pace-fiscale","irpef-33","congedo-paritario","settimana-corta","stop-sbarchi","codice-appalti","abuso-ufficio","accise","codice-strada","ius-italiae","legge-cinema","stop-insediamenti"];
