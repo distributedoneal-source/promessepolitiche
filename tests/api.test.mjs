@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import crypto from 'node:crypto';
 import { newDb } from 'pg-mem';
 import { createHandler, b58encode, b58decode, isWallet, verifySolanaSignature } from '../netlify/lib/core.mjs';
+import { parseFeed, parseLinks, matchPromises, FEEDS } from '../netlify/lib/news.mjs';
 
 const ORIGIN = 'https://promesse.test';
 const SECRET = 'x'.repeat(40);
@@ -13,11 +14,11 @@ function makeWallet() {
   return { address: b58encode(raw), sign: (msg) => b58encode(crypto.sign(null, Buffer.from(msg, 'utf8'), privateKey)) };
 }
 
-function setup(adminWallet = '') {
+function setup(adminWallet = '', extra = {}) {
   const db = newDb();
   db.public.registerFunction({ name: 'now', returns: 'timestamptz', implementation: () => new Date(), impure: true });
   const { Pool } = db.adapters.createPg();
-  const handler = createHandler({ pool: new Pool(), env: { SESSION_SECRET: SECRET, ADMIN_WALLETS: adminWallet }, promiseIds: ['ponte', 'reddito'] });
+  const handler = createHandler({ pool: new Pool(), env: { SESSION_SECRET: SECRET, ADMIN_WALLETS: adminWallet }, promiseIds: ['ponte', 'reddito'], ...extra });
   const jar = {};
   async function call(method, path, body, { who = 'default', origin = ORIGIN } = {}) {
     const headers = new Headers();
@@ -231,4 +232,63 @@ test('newsletter: consenso obbligatorio, niente doppioni, export solo admin, can
   assert.equal((await call('POST', '/api/unsubscribe', { email: 'a@example.org', token: 'sbagliato' })).status, 400);
   assert.equal((await call('POST', '/api/unsubscribe', { email: link.searchParams.get('e'), token: link.searchParams.get('t') })).status, 200);
   assert.equal((await call('GET', '/api/admin/stats', undefined, { who: 'adm' })).body.subscribers, 0);
+});
+
+// ---------- Dalla stampa ----------
+const KW = [{ id: 'ponte', kw: ['ponte sullo stretto', 'stretto di messina'] }, { id: 'reddito', kw: ['reddito di cittadinanza', 'assegno di inclusione'] }];
+const RSS = `<?xml version="1.0"?><rss version="2.0"><channel><title>T</title>
+<item><title><![CDATA[Ponte sullo Stretto, la Corte dei conti &amp; il Cipess]]></title><link>https://www.ansa.it/a/1.html</link><pubDate>Tue, 01 Dec 2026 10:00:00 +0100</pubDate></item>
+<item><title>Meteo: neve al Nord</title><link>https://www.ansa.it/a/2.html</link><pubDate>Tue, 01 Dec 2026 11:00:00 +0100</pubDate></item>
+<item><title>L&#8217;assegno di inclusione a giugno</title><link>https://www.ansa.it/a/3.html</link><pubDate>Mon, 30 Nov 2026 09:00:00 +0100</pubDate></item>
+<item><title>Vecchia notizia sul ponte sullo stretto</title><link>https://www.ansa.it/a/4.html</link><pubDate>Mon, 01 Jun 2026 09:00:00 +0100</pubDate></item>
+</channel></rss>`;
+const PP = `<main><a href="/articoli/governo-ponte-stretto-messina-delibera">Che cosa manca davvero al ponte sullo Stretto di Messina</a>
+<a href="/articoli/balneari-concessioni-regole">Il governo ha cambiato ancora le regole sulle concessioni balneari</a>
+<a href="/chi-siamo">Chi siamo</a><a href="/articoli/x">Breve</a></main>`;
+
+test('parser dei feed: RSS, entità, CDATA e pagine elenco', () => {
+  const it = parseFeed(RSS);
+  assert.equal(it.length, 4);
+  assert.equal(it[0].title, 'Ponte sullo Stretto, la Corte dei conti & il Cipess');
+  assert.equal(it[2].title, 'L’assegno di inclusione a giugno');
+  assert.ok(it[0].date instanceof Date);
+  const atom = parseFeed('<feed><entry><title>Abc def</title><link href="https://x.it/1"/><updated>2026-12-01T10:00:00Z</updated></entry></feed>');
+  assert.equal(atom[0].url, 'https://x.it/1');
+  const l = parseLinks(PP, 'https://pagellapolitica.it/articoli', FEEDS[0].match);
+  assert.deepEqual(l.map((x) => x.url), ['https://pagellapolitica.it/articoli/governo-ponte-stretto-messina-delibera', 'https://pagellapolitica.it/articoli/balneari-concessioni-regole']);
+});
+
+test('collegamento dei titoli alle promesse per parole intere', () => {
+  assert.deepEqual(matchPromises('Il PONTE sullo Stretto: novità', KW), ['ponte']);
+  assert.deepEqual(matchPromises("Più fondi per l'assegno di inclusione", KW), ['reddito']);
+  assert.deepEqual(matchPromises('Un ponte sullo stretto e reddito di cittadinanza', KW), ['ponte', 'reddito']);
+  assert.deepEqual(matchPromises('Il pontefice e lo stretto necessario', KW), []);
+});
+
+test('sincronizzazione della stampa e API /api/news', async () => {
+  const admin = makeWallet();
+  const fetchFn = async (u) => ({ ok: true, status: 200, text: async () => (u.includes('pagellapolitica') ? PP : u.includes('ansa') ? RSS : '<rss><channel></channel></rss>') });
+  const { call, login } = setup(admin.address, { promiseKw: KW, fetchFn });
+  assert.deepEqual((await call('GET', '/api/news')).body.items, []);
+  assert.equal((await call('POST', '/api/admin/news/sync', {})).status, 403);
+  await login(admin);
+  const r = await call('POST', '/api/admin/news/sync', {});
+  assert.equal(r.status, 200);
+  const by = Object.fromEntries(r.body.report.map((x) => [x.source, x]));
+  assert.equal(by['Pagella Politica'].saved, 2);
+  assert.equal(by.ANSA.found, 4);
+  // ANSA: solo i titoli collegati a una promessa e non troppo vecchi (la notizia di giugno è scartata se più vecchia di 21 giorni)
+  const all = (await call('GET', '/api/news?n=30')).body.items;
+  assert.ok(all.every((x) => /^https:\/\//.test(x.url) && x.title && x.source && x.date));
+  assert.ok(!all.some((x) => x.title.startsWith('Meteo')));
+  const ponte = (await call('GET', '/api/news?p=ponte')).body.items;
+  assert.ok(ponte.length >= 2 && ponte.every((x) => x.promises.includes('ponte')));
+  assert.equal((await call('GET', '/api/news?p=inesistente')).status, 400);
+  // una seconda sincronizzazione non duplica
+  const r2 = await call('POST', '/api/admin/news/sync', {});
+  assert.equal(r2.body.report.reduce((a, x) => a + x.saved, 0), 0);
+  // il moderatore può nascondere un titolo
+  const url = ponte[0].url;
+  assert.equal((await call('POST', '/api/admin/news/hide', { url })).status, 200);
+  assert.ok(!(await call('GET', '/api/news?p=ponte')).body.items.some((x) => x.url === url));
 });
