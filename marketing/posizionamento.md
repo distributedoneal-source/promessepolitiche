@@ -15,7 +15,7 @@ Non siamo un concorrente diretto del loro fact-checking. Siamo complementari: lo
 | | Promessometro | Promesse Politiche |
 |---|---|---|
 | Unità di misura | Stato della promessa (4 categorie) | Fase legata a un atto (6 fasi) |
-| Tempo | Aggiornamenti periodici | Macchina del tempo, giorni senza atti, vita di ogni promessa |
+| Tempo | Aggiornamenti periodici | Tempistica di ogni promessa, giorni senza atti |
 | Chi seguiamo | Programma di governo | Governo e leader dell'opposizione, in due corsie |
 | Effetti | Valutazione dello stato | Indicatori ufficiali nel tempo, con i limiti |
 | Dati | Articoli e guide | Dati aperti CC BY, RSS per promessa, widget |

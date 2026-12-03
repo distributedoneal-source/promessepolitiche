@@ -5,7 +5,7 @@
 **Oggetto:** Tracker delle promesse politiche: dati aperti e schede da incorporare
 
 Buongiorno [nome],
-le scrivo perché segue [tema/rubrica]. Abbiamo costruito Promesse Politiche (https://promessepolitiche.netlify.app), che segue 28 promesse del governo e dei leader dei cinque partiti principali, fase per fase, con l'atto ufficiale di ogni passaggio.
+le scrivo perché segue [tema/rubrica]. Abbiamo costruito Promesse Politiche (https://promessepolitiche.netlify.app), che segue 38 promesse del governo, dei ministri e dei leader di nove partiti, fase per fase, con l'atto ufficiale di ogni passaggio.
 
 Tre cose che potrebbero esserle utili:
 - ogni scheda ha un widget gratuito da incorporare negli articoli, che si aggiorna da solo;
@@ -46,7 +46,7 @@ Gentile professoressa / professore,
 le segnalo Promesse Politiche, un sito gratuito che segue le promesse dei politici fase per fase, con le fonti ufficiali. Per la classe possono servire:
 - la guida "Come nasce una legge": https://promessepolitiche.netlify.app/guida/
 - il quiz "A che punto sono le promesse?": https://promessepolitiche.netlify.app/quiz/
-- la macchina del tempo, per vedere come una promessa si muove nella legislatura.
+- la tempistica di ogni promessa, per vedere quanto tempo passa tra un annuncio e una legge.
 
 Possiamo anche organizzare un laboratorio, in presenza o online, in cui gli studenti seguono una promessa e ne verificano le fonti. Se le interessa, risponda a questa email.
 

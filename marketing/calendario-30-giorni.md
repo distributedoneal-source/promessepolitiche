@@ -21,7 +21,7 @@ Immagine: `social/premierato.png`
 
 ```
 Elezione diretta del capo dell'esecutivo — Giorgia Meloni · Fratelli d'Italia
-⏳ Ferma da 901 giorni.
+⏳ Ferma da 902 giorni.
 Ultimo passo (9 set 2026): Riferito che il premierato non è stato approvato; la maggioranza punta sulla legge elettorale.
 Fonti e cronologia: https://promessepolitiche.netlify.app/p/premierato/
 ```
@@ -43,7 +43,7 @@ Immagine: `social/quota-41.png`
 
 ```
 Quota 41 per tutti — Matteo Salvini · Lega
-⏳ Ferma da 1542 giorni.
+⏳ Ferma da 1543 giorni.
 Ultimo passo (23 nov 2026): Il disegno di legge di Bilancio 2027 non contiene Quota 41; gli emendamenti senza copertura vengono dichiarati inammissibili.
 Fonti e cronologia: https://promessepolitiche.netlify.app/p/quota-41/
 ```
@@ -75,7 +75,7 @@ Fonti e cronologia: https://promessepolitiche.netlify.app/p/pensioni-minime/
 Immagine: `social/_riepilogo.png`
 
 ```
-28 promesse seguite dalla parola alla legge. Questa settimana: le schede aggiornate e le novità sono su https://promessepolitiche.netlify.app/#novita
+38 promesse seguite dalla parola alla legge. Questa settimana: le schede aggiornate e le novità sono su https://promessepolitiche.netlify.app/#novita
 Quanto ne sai? Prova il quiz: https://promessepolitiche.netlify.app/quiz/
 ```
 
@@ -150,7 +150,7 @@ Fonti e cronologia: https://promessepolitiche.netlify.app/p/piano-casa/
 Immagine: `social/_riepilogo.png`
 
 ```
-28 promesse seguite dalla parola alla legge. Questa settimana: le schede aggiornate e le novità sono su https://promessepolitiche.netlify.app/#novita
+38 promesse seguite dalla parola alla legge. Questa settimana: le schede aggiornate e le novità sono su https://promessepolitiche.netlify.app/#novita
 Quanto ne sai? Prova il quiz: https://promessepolitiche.netlify.app/quiz/
 ```
 
@@ -225,7 +225,7 @@ Fonti e cronologia: https://promessepolitiche.netlify.app/p/congedo-paritario/
 Immagine: `social/_riepilogo.png`
 
 ```
-28 promesse seguite dalla parola alla legge. Questa settimana: le schede aggiornate e le novità sono su https://promessepolitiche.netlify.app/#novita
+38 promesse seguite dalla parola alla legge. Questa settimana: le schede aggiornate e le novità sono su https://promessepolitiche.netlify.app/#novita
 Quanto ne sai? Prova il quiz: https://promessepolitiche.netlify.app/quiz/
 ```
 
@@ -268,7 +268,7 @@ Immagine: `social/accise.png`
 
 ```
 Abolire le accise sui carburanti — Giorgia Meloni · Fratelli d'Italia
-⏳ Ferma da 2759 giorni.
+⏳ Ferma da 2760 giorni.
 Ultimo passo (23 nov 2026): Scade l'ultimo taglio temporaneo sul gasolio: dal 24 novembre nessuno sconto.
 Fonti e cronologia: https://promessepolitiche.netlify.app/p/accise/
 ```
@@ -300,7 +300,7 @@ Fonti e cronologia: https://promessepolitiche.netlify.app/p/codice-strada/
 Immagine: `social/_riepilogo.png`
 
 ```
-28 promesse seguite dalla parola alla legge. Questa settimana: le schede aggiornate e le novità sono su https://promessepolitiche.netlify.app/#novita
+38 promesse seguite dalla parola alla legge. Questa settimana: le schede aggiornate e le novità sono su https://promessepolitiche.netlify.app/#novita
 Quanto ne sai? Prova il quiz: https://promessepolitiche.netlify.app/quiz/
 ```
 
@@ -321,7 +321,7 @@ Immagine: `social/ius-italiae.png`
 
 ```
 Ius Italiae: cittadinanza dopo 10 anni di scuola — Antonio Tajani · Forza Italia
-⏳ Ferma da 785 giorni.
+⏳ Ferma da 786 giorni.
 Ultimo passo (9 ott 2024): La proposta è depositata alla Camera e al Senato, primi firmatari i capigruppo Barelli e Gasparri.
 Fonti e cronologia: https://promessepolitiche.netlify.app/p/ius-italiae/
 ```
