@@ -1,0 +1,50 @@
+<!-- title: Per politici e uffici stampa: il diritto di replica -->
+<!-- description: Sei il politico o l'ufficio stampa citato in una scheda? Puoi pubblicare una risposta ufficiale accanto alla promessa, con le tue fonti. -->
+<p class="kick">Diritto di replica</p>
+<h1>Una scheda ti riguarda? Rispondi qui</h1>
+<p class="lede">Ogni promessa su questo sito ha un autore. Se sei tu, o lavori nel tuo ufficio stampa, puoi pubblicare una risposta ufficiale accanto alla scheda: un aggiornamento, un atto che ci è sfuggito, il tuo punto di vista sui tempi.</p>
+
+<div class="cards3">
+  <div class="bigcard"><b>Visibile a tutti</b><span>La replica compare nella scheda, con nome, ruolo e data, sotto "Risposte ufficiali".</span></div>
+  <div class="bigcard"><b>Con le tue fonti</b><span>Aggiungi il link a un atto o a un documento: se dimostra un passaggio nuovo, aggiorniamo anche la fase.</span></div>
+  <div class="bigcard"><b>Senza filtri politici</b><span>Non giudichiamo le opinioni. Togliamo solo insulti, dati personali di altri e testi fuori tema.</span></div>
+</div>
+
+<h2>Le regole</h2>
+<ul>
+  <li>Possono rispondere il politico titolare della promessa, il suo staff, l'ufficio stampa del partito, del gruppo parlamentare o del ministero.</li>
+  <li>Verifichiamo l'identità scrivendo all'indirizzo email che indichi: deve essere istituzionale o comunque riconducibile a chi risponde. L'email non viene mai pubblicata.</li>
+  <li>Massimo 1.500 caratteri. Pubblichiamo il testo così com'è; se va accorciato o corretto ti chiediamo prima il consenso.</li>
+  <li>Una replica non cambia da sola la fase della promessa: la cambia l'atto che citi, dopo la verifica redazionale.</li>
+  <li>La regola vale allo stesso modo per maggioranza e opposizione.</li>
+</ul>
+
+<h2 id="replica">Invia una replica</h2>
+<form class="pf rform2" novalidate>
+  <label class="fl">Promessa<select name="promise_id" required><option value="">Scegli la scheda</option>{{OPZIONI_PROMESSE}}</select></label>
+  <div class="frow2">
+    <label class="fl">Nome e cognome, o ufficio<input name="author_name" maxlength="80" required></label>
+    <label class="fl">Ruolo<input name="author_role" maxlength="120" required placeholder="Es. Ufficio stampa del gruppo alla Camera"></label>
+  </div>
+  <label class="fl">Email per la verifica <small>Non verrà pubblicata.</small><input name="contact" type="email" maxlength="200" required autocomplete="email"></label>
+  <label class="fl">Testo della replica <small>Da 30 a 1.500 caratteri.</small><textarea name="text" maxlength="1500" required class="tall"></textarea></label>
+  <label class="fl">Fonte <small>Facoltativa: un link https:// a un atto, un comunicato, un documento.</small><input name="source_url" type="url" inputmode="url" placeholder="https://"></label>
+  <input name="website" tabindex="-1" autocomplete="off" class="hp" aria-hidden="true">
+  <button class="send" type="submit">Invia la replica</button>
+  <p class="msg" role="status"></p>
+</form>
+
+<h2>Vuoi segnalare una promessa nuova?</h2>
+<p>Se hai presentato una proposta di legge o hai preso un impegno pubblico che vuoi vedere seguito qui, scrivici. Le inseriamo con gli stessi criteri per tutti: un testo, una data, una fonte.</p>
+<form class="pf cform" data-kind="politica" novalidate>
+  <div class="frow2">
+    <label class="fl">Nome<input name="name" maxlength="80" required></label>
+    <label class="fl">Partito o ufficio<input name="org" maxlength="120"></label>
+  </div>
+  <label class="fl">Email<input name="email" type="email" maxlength="200" required autocomplete="email"></label>
+  <label class="fl">La promessa e le fonti<textarea name="message" maxlength="2000" required></textarea></label>
+  <input name="website" tabindex="-1" autocomplete="off" class="hp" aria-hidden="true">
+  <label class="chk"><input type="checkbox" name="consent"><span>Acconsento all'uso dei miei dati solo per rispondere a questa richiesta (<a href="/privacy/">privacy</a>).</span></label>
+  <button class="send" type="submit">Invia</button>
+  <p class="msg" role="status"></p>
+</form>

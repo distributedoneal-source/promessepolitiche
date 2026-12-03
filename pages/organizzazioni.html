@@ -1,0 +1,38 @@
+<!-- title: Per redazioni, scuole e organizzazioni -->
+<!-- description: Widget gratuiti, dati aperti, monitoraggi su misura, report periodici e laboratori di educazione civica basati sulle promesse politiche. -->
+<p class="kick">Collabora con noi</p>
+<h1>Per redazioni, scuole e organizzazioni</h1>
+<p class="lede">Promesse Politiche è nato per chi legge. Ma lo stesso lavoro, fatto con metodo e fonti, serve a chi informa, a chi insegna e a chi segue la politica per mestiere.</p>
+
+<h2>Gratis, per tutti</h2>
+<div class="cards3">
+  <div class="bigcard"><b>Widget</b><span>Le schede da incorporare negli articoli, aggiornate in automatico.</span><a href="/stampa/">Come si fa</a></div>
+  <div class="bigcard"><b>Dati aperti</b><span>CSV e JSON con licenza CC BY 4.0, anche per usi commerciali.</span><a href="/stampa/">Scarica</a></div>
+  <div class="bigcard"><b>Feed RSS</b><span>Un feed generale e uno per ogni promessa.</span><a href="/feed.xml">Apri il feed</a></div>
+</div>
+
+<h2>Su misura</h2>
+<div class="offer">
+  <div><h3>Redazioni</h3><ul><li>Schede dedicate per uno speciale, per esempio la manovra o le elezioni regionali.</li><li>Avvisi quando una promessa cambia fase, prima della pubblicazione sul sito.</li><li>Grafici e dati pronti per i vostri articoli.</li></ul></div>
+  <div><h3>Associazioni e organizzazioni</h3><ul><li>Monitoraggio delle promesse sul vostro tema: sanità, casa, lavoro, ambiente, diritti.</li><li>Report periodici con cronologia e fonti, da usare nel vostro lavoro di advocacy.</li><li>Una pagina per raccogliere sostegno alle vostre proposte.</li></ul></div>
+  <div><h3>Scuole e università</h3><ul><li>Laboratori di educazione civica: come nasce una legge, come si verifica una promessa.</li><li>Il <a href="/quiz/">quiz</a> e la <a href="/guida/">guida</a> come materiali per la classe.</li><li>Progetti in cui gli studenti seguono una promessa del loro territorio.</li></ul></div>
+  <div><h3>Aziende e public affairs</h3><ul><li>Monitoraggio delle riforme che toccano il vostro settore, con le fasi e i tempi.</li><li>Accesso ai dati con aggiornamenti frequenti.</li><li>Sempre con la stessa regola: nessuna promessa viene spostata o nascosta su richiesta.</li></ul></div>
+</div>
+
+<h2>La nostra regola</h2>
+<p>Chi collabora con noi non può comprare una fase, un'etichetta o una posizione nella board. Le schede seguono gli stessi criteri per tutti, e ogni collaborazione a pagamento viene dichiarata.</p>
+
+<h2 id="contatti">Scrivici</h2>
+<form class="pf cform" novalidate>
+  <label class="fl">Chi sei<select name="kind"><option value="redazione">Redazione</option><option value="organizzazione" selected>Associazione o organizzazione</option><option value="scuola">Scuola o università</option><option value="altro">Azienda o altro</option></select></label>
+  <div class="frow2">
+    <label class="fl">Nome<input name="name" maxlength="80" required autocomplete="name"></label>
+    <label class="fl">Organizzazione<input name="org" maxlength="120" autocomplete="organization"></label>
+  </div>
+  <label class="fl">Email<input name="email" type="email" maxlength="200" required autocomplete="email"></label>
+  <label class="fl">Di cosa avete bisogno<textarea name="message" maxlength="2000" required></textarea></label>
+  <input name="website" tabindex="-1" autocomplete="off" class="hp" aria-hidden="true">
+  <label class="chk"><input type="checkbox" name="consent"><span>Acconsento all'uso dei miei dati solo per rispondere a questa richiesta (<a href="/privacy/">privacy</a>).</span></label>
+  <button class="send" type="submit">Invia</button>
+  <p class="msg" role="status"></p>
+</form>

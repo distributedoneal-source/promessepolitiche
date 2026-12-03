@@ -1,0 +1,57 @@
+<!-- title: Per giornalisti e ricercatori: dati aperti, widget e citazioni -->
+<!-- description: Scarica i dati delle promesse in CSV e JSON, incorpora le schede nei tuoi articoli, segui gli aggiornamenti via RSS. Licenza CC BY 4.0. -->
+<p class="kick">Stampa e ricerca</p>
+<h1>Dati aperti, widget e citazioni</h1>
+<p class="lede">Promesse Politiche segue {{N}} promesse, con {{N_FONTI}} fonti collegate. Tutto quello che pubblichiamo è riutilizzabile: scarica i dati, incorpora le schede nei tuoi articoli, citaci con un link.</p>
+
+<div class="cards3">
+  <a class="bigcard" href="/dati/promesse.csv" download><b>promesse.csv</b><span>Una riga per promessa: fase, ultimo atto, giorni senza atti, fonti.</span></a>
+  <a class="bigcard" href="/dati/eventi.csv" download><b>eventi.csv</b><span>Ogni passaggio di ogni promessa, con data e fonte.</span></a>
+  <a class="bigcard" href="/dati/promesse.json" download><b>promesse.json</b><span>Tutti i dati, compresi indicatori di effetto e citazioni.</span></a>
+</div>
+<p class="fine">Dati aggiornati al {{AGGIORNATO}}. Licenza <a href="https://creativecommons.org/licenses/by/4.0/deed.it" target="_blank" rel="noopener">CC BY 4.0</a>: puoi riusarli anche a fini commerciali, citando "Promesse Politiche" con un link.</p>
+
+<h2>Incorpora una scheda</h2>
+<p>Ogni promessa ha un widget che si aggiorna da solo quando la promessa cambia fase. Dalla scheda, premi <b>Incorpora</b> e incolla il codice nel tuo articolo. Ecco come appare:</p>
+<div class="embed-demo"><iframe src="/embed/ponte/" title="Esempio di widget" width="100%" height="220" style="border:0;max-width:560px" loading="lazy"></iframe></div>
+<pre class="code"><code>&lt;iframe src="{{SITE}}/embed/ponte/" title="Ponte sullo Stretto — Promesse Politiche" width="100%" height="220" style="border:0;max-width:560px" loading="lazy"&gt;&lt;/iframe&gt;</code></pre>
+<p>Sostituisci <code>ponte</code> con l'identificativo della promessa: lo trovi nell'indirizzo di ogni scheda, dopo <code>/p/</code>.</p>
+
+<h2>Segui gli aggiornamenti</h2>
+<ul>
+  <li><a href="/feed.xml">Feed RSS generale</a>: ogni passo avanti, stop o bocciatura.</li>
+  <li>Un feed per ogni promessa: <code>{{SITE}}/feed/&lt;id&gt;.xml</code>, per esempio <a href="/feed/nucleare.xml">nucleare</a> o <a href="/feed/autonomia.xml">autonomia</a>.</li>
+  <li>Ogni scheda ha un link permanente con anteprima per i social: <code>{{SITE}}/p/&lt;id&gt;/</code>.</li>
+</ul>
+
+<h2>Come citarci</h2>
+<pre class="code"><code>Fonte: Promesse Politiche, "Ritorno al nucleare", {{SITE}}/p/nucleare/ (consultato il {{AGGIORNATO}})</code></pre>
+
+<h2>Metodo e limiti</h2>
+<ul>
+  <li>Una promessa cambia fase solo con un atto: testo depositato, voto, Gazzetta Ufficiale, delibera. Ogni passaggio ha una fonte, marcata A (primaria) o B (giornalistica).</li>
+  <li>Due corsie che non si confrontano: il governo può attuare, l'opposizione solo proporre.</li>
+  <li>Gli indicatori di effetto vengono da fonti ufficiali (Istat, Viminale, MEF, MIT). Un indicatore che migliora non prova da solo che il merito sia della riforma, e la scheda lo dice.</li>
+  <li>Siamo in beta: le schede sono in attesa della doppia revisione redazionale. Gli errori si segnalano da ogni scheda e li correggiamo in modo visibile nella cronologia.</li>
+  <li>La guida completa alle fasi è in <a href="/guida/">Come nasce una legge</a>.</li>
+</ul>
+
+<h2>Materiali</h2>
+<ul>
+  <li><a href="/og/sito.png" download>Immagine del sito</a> (1200×630) e un'anteprima per ogni promessa in <code>/og/&lt;id&gt;.png</code>.</li>
+  <li>Logo: il quadrato con il segno di spunta rosa, nel colore inchiostro <code>#06222e</code> e rosa <code>#ff2e7e</code>.</li>
+</ul>
+
+<h2 id="contatti">Contatti per la stampa</h2>
+<form class="pf cform" data-kind="redazione" novalidate>
+  <div class="frow2">
+    <label class="fl">Nome<input name="name" maxlength="80" required autocomplete="name"></label>
+    <label class="fl">Testata<input name="org" maxlength="120" autocomplete="organization"></label>
+  </div>
+  <label class="fl">Email<input name="email" type="email" maxlength="200" required autocomplete="email"></label>
+  <label class="fl">Messaggio<textarea name="message" maxlength="2000" required placeholder="Una richiesta di dati, un'intervista, una collaborazione…"></textarea></label>
+  <input name="website" tabindex="-1" autocomplete="off" class="hp" aria-hidden="true">
+  <label class="chk"><input type="checkbox" name="consent"><span>Acconsento all'uso dei miei dati solo per rispondere a questa richiesta (<a href="/privacy/">privacy</a>).</span></label>
+  <button class="send" type="submit">Invia</button>
+  <p class="msg" role="status"></p>
+</form>
