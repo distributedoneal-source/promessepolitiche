@@ -14,7 +14,9 @@ const P = data.promesse;
 
 // 1. dati per il sito
 fs.mkdirSync(r('public/data'), { recursive: true });
-fs.writeFileSync(r('public/data/promesse.json'), JSON.stringify(data));
+const PARTITI_DATA = JSON.parse(fs.readFileSync(r('data/partiti.json'), 'utf8')).partiti;
+for (const x of PARTITI_DATA) if (x.logo && !fs.existsSync(r('public/' + x.logo.replace(/^\//, '')))) { console.warn(`logo mancante per ${x.k}: ${x.logo}`); x.logo = null; }
+fs.writeFileSync(r('public/data/promesse.json'), JSON.stringify({ ...data, partiti: PARTITI_DATA }));
 
 // 1b. font in locale (niente richieste a servizi esterni)
 fs.mkdirSync(r('public/fonts'), { recursive: true });
@@ -24,7 +26,7 @@ for (const [pkg, file] of [['inter', 'inter-latin-400-normal.woff2'], ['inter', 
 
 // 2. file generati per le funzioni
 const gen = '// File generato da scripts/build.mjs: non modificare a mano.\n';
-fs.writeFileSync(r('netlify/lib/promise-ids.mjs'), gen + `export const PROMISE_IDS = ${JSON.stringify(P.map((p) => p.id))};\n`);
+fs.writeFileSync(r('netlify/lib/promise-ids.mjs'), gen + `export const PROMISE_IDS = ${JSON.stringify(P.map((p) => p.id))};\nexport const PROMISE_KW = ${JSON.stringify(P.filter((p) => p.kw).map((p) => ({ id: p.id, kw: p.kw })))};\n`);
 fs.writeFileSync(r('netlify/lib/schema.mjs'), gen + `export const SCHEMA_SQL = ${JSON.stringify(fs.readFileSync(r('db/schema.sql'), 'utf8'))};\n`);
 
 // 3. pagine di condivisione

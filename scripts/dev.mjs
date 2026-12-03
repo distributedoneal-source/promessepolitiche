@@ -6,7 +6,8 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { createHandler } from '../netlify/lib/core.mjs';
-import { PROMISE_IDS } from '../netlify/lib/promise-ids.mjs';
+import { PROMISE_IDS, PROMISE_KW } from '../netlify/lib/promise-ids.mjs';
+import { syncNews } from '../netlify/lib/news.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../public');
 const PORT = +process.env.PORT || 8888;
@@ -24,7 +25,12 @@ if (env.DATABASE_URL) {
   pool = new (db.adapters.createPg().Pool)();
   console.log('Database: in memoria (imposta DATABASE_URL per usare Postgres)');
 }
-const handler = createHandler({ pool, env, promiseIds: PROMISE_IDS });
+// NEWS_FIXTURE=cartella → i feed si leggono da file locali (pagellapolitica.html, ansa.xml, ilpost.xml, open.xml)
+const fetchFn = env.NEWS_FIXTURE
+  ? async (u) => { const f = u.includes('pagellapolitica') ? 'pagellapolitica.html' : u.includes('ansa') ? 'ansa.xml' : u.includes('ilpost') ? 'ilpost.xml' : 'open.xml'; const p = path.join(env.NEWS_FIXTURE, f); return { ok: fs.existsSync(p), status: fs.existsSync(p) ? 200 : 404, text: async () => fs.readFileSync(p, 'utf8') }; }
+  : globalThis.fetch;
+const handler = createHandler({ pool, env, promiseIds: PROMISE_IDS, promiseKw: PROMISE_KW, fetchFn });
+handler(new Request('http://localhost/api/health')).then(() => syncNews({ pool, promiseKw: PROMISE_KW, fetchFn })).then((r) => console.log('Stampa: ' + r.map((x) => `${x.source} +${x.saved}${x.error ? ' (' + x.error + ')' : ''}`).join(' · '))).catch((e) => console.log('Stampa non aggiornata: ' + e.message));
 const TYPES = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.png': 'image/png', '.woff2': 'font/woff2', '.svg': 'image/svg+xml' };
 
 http.createServer(async (req, res) => {

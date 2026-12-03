@@ -3,8 +3,9 @@ import fs from 'node:fs';
 import { fileURLToPath } from 'node:url';
 
 export const STAGES = ['ann', 'for', 'iter', 'app', 'att', 'abb'];
-export const PARTIES = ['FdI', 'PD', 'Lega', 'FI', 'M5S'];
-export const TEMI = ['Fisco', 'Pensioni', 'Lavoro e welfare', 'Sanità', 'Casa', 'Giustizia', 'Istituzioni', 'Immigrazione', 'Infrastrutture e trasporti', 'Energia e ambiente', 'Pubblica amministrazione', 'Cultura', 'Esteri'];
+export const PARTITI = JSON.parse(fs.readFileSync(new URL('../data/partiti.json', import.meta.url))).partiti;
+export const PARTIES = PARTITI.map((x) => x.k);
+export const TEMI = ['Fisco', 'Pensioni', 'Lavoro e welfare', 'Sanità', 'Casa', 'Giustizia', 'Istituzioni', 'Immigrazione', 'Infrastrutture e trasporti', 'Energia e ambiente', 'Pubblica amministrazione', 'Cultura', 'Esteri', 'Scuola e università'];
 
 export function validate(data) {
   const errs = [];
@@ -22,6 +23,7 @@ export function validate(data) {
     if (!TEMI.includes(p.tema)) e('tema non valido');
     if (!date.test(p.act || '')) e('data ultimo atto non valida');
     if (!Array.isArray(p.s) || !p.s.length) e('nessuna fonte');
+    if (p.kw && !(Array.isArray(p.kw) && p.kw.every((k) => typeof k === 'string' && /^[a-z0-9 ]{3,60}$/.test(k)))) e('parole chiave non valide (minuscole, senza accenti né apostrofi)');
     for (const s of p.s || []) {
       if (!/^https:\/\/\S+$/.test(s.u || '')) e(`fonte senza https: ${s.u}`);
       if (!['A', 'B'].includes(s.l)) e(`livello fonte non valido: ${s.t}`);
