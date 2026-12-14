@@ -1,0 +1,32 @@
+{
+  "_nota": "Bilancio legislativo della XIX legislatura (governo Meloni). Ogni numero ha la sua fonte e la sua data di riferimento. Aggiornare a mano quando escono i nuovi dati di Camera e Senato.",
+  "governo": { "nome": "Governo Meloni", "inizio": "2022-10-22", "premier": "Giorgia Meloni" },
+  "pubblicate": {
+    "al": "2026-10-31",
+    "totale": 363,
+    "per_mese": {
+      "2022-11": 1, "2022-12": 3,
+      "2023-01": 4, "2023-02": 4, "2023-03": 6, "2023-04": 4, "2023-05": 7, "2023-06": 10, "2023-07": 8, "2023-08": 5, "2023-09": 6, "2023-10": 6, "2023-11": 8, "2023-12": 15,
+      "2024-01": 3, "2024-02": 7, "2024-03": 11, "2024-04": 7, "2024-05": 6, "2024-06": 3, "2024-07": 9, "2024-08": 10, "2024-09": 1, "2024-10": 8, "2024-11": 10, "2024-12": 11,
+      "2025-01": 5, "2025-02": 3, "2025-03": 11, "2025-04": 13, "2025-05": 8, "2025-06": 8, "2025-07": 7, "2025-08": 8, "2025-09": 5, "2025-10": 16, "2025-11": 12, "2025-12": 7,
+      "2026-01": 7, "2026-02": 9, "2026-03": 6, "2026-04": 12, "2026-05": 14, "2026-06": 10, "2026-07": 10, "2026-08": 5, "2026-09": 7, "2026-10": 7
+    },
+    "iniziativa": { "governativa": 273, "conversioni_dl": 124, "altre_governative": 149, "parlamentare": 85, "popolare": 1, "altre": 4 },
+    "fonte": { "t": "Camera dei deputati — Osservatorio per la legislazione: leggi pubblicate nella XIX legislatura", "u": "https://osservatorio-legislazione.camera.it/home/", "l": "A" }
+  },
+  "decreti": {
+    "al": "2026-07-13",
+    "decreti_legge": 133, "di_cui_draghi": 1, "decreti_legislativi": 156, "regolamenti_delegificazione": 7,
+    "media_mensile_dl": { "2022": 4.2, "2023": 3.3, "2024": 2.7, "2025": 2.8, "2026": 2.5 },
+    "fonte": { "t": "Camera dei deputati — La produzione legislativa al 13 luglio 2026: cifre e caratteristiche", "u": "https://www.camera.it/temiap/documentazione/temi/pdf/1354685.pdf", "l": "A" }
+  },
+  "approvate_camera": {
+    "al": "2026-09-13", "totale": 351, "costituzionali": 3, "conversioni_dl": 120, "altre_ordinarie": 228, "governative": 263, "quota_governo": 74.9,
+    "fonte": { "t": "Camera dei deputati — La produzione legislativa al 13 settembre 2026", "u": "https://temi.camera.it/leg19/temi/la-produzione-normativa-nella-xix-legislatura.html", "l": "A" }
+  },
+  "fiducia": {
+    "al": "2026-10-07", "totale": 130, "ogni_giorni": 11,
+    "confronto": [["Monti", 8], ["Draghi", 10], ["Meloni", 11], ["Conte II", 13], ["Gentiloni", 15], ["Renzi", 15], ["Berlusconi IV", 27.9], ["Letta", 29.2], ["Conte I", 29.7]],
+    "fonte": { "t": "Pagella Politica — Con la legge elettorale il governo Meloni è arrivato a 130 questioni di fiducia, 7 ottobre 2026", "u": "https://pagellapolitica.it/articoli/legge-elettorale-meloni-fiducia", "l": "B" }
+  }
+}
