@@ -1,0 +1,192 @@
+{
+  "slug": "matteo-salvini",
+  "nome": "Matteo Salvini",
+  "partito": "Lega",
+  "ruoli": [
+    "Vicepresidente del Consiglio e ministro delle Infrastrutture e dei trasporti",
+    "Segretario della Lega",
+    "Senatore, XIX legislatura",
+    "Maggioranza"
+  ],
+  "ramo": "senato",
+  "dati_al": "2026-12-14",
+  "senato_id": "00025407",
+  "fonte": {
+    "t": "Senato della Repubblica — Matteo Salvini, scheda di attività (consultata il 14/12/2026)",
+    "u": "https://www.senato.it/export/senator/full/19/00025407",
+    "l": "A"
+  },
+  "prima_firma": [],
+  "cofirmate": {
+    "totale": 0,
+    "stati": {},
+    "leggi": []
+  },
+  "atti_indirizzo": {
+    "totale": 0,
+    "tipi": []
+  },
+  "governo": {
+    "ruolo": "ministro delle Infrastrutture e dei trasporti",
+    "n_leggi": 25,
+    "intro": "Da ministro, Salvini ha presentato al Parlamento 31 disegni di legge del governo come primo proponente: quasi tutti decreti-legge da convertire. Ne ha firmati altri 55 insieme a colleghi di governo.",
+    "figure": [
+      [
+        "31",
+        "disegni di legge del governo presentati da primo proponente"
+      ],
+      [
+        "25",
+        "diventati legge"
+      ],
+      [
+        "55",
+        "firmati insieme ad altri ministri"
+      ]
+    ],
+    "leggi": [
+      {
+        "t": "Ponte sullo Stretto di Messina: rilancio della società e del progetto (DL 35/2023)",
+        "l": "L. 58/2023",
+        "promessa": "ponte"
+      },
+      {
+        "t": "Nuovo Codice della strada",
+        "l": "L. 177/2024",
+        "promessa": "codice-strada"
+      },
+      {
+        "t": "Piano Casa (DL 66/2026)",
+        "l": "L. 116/2026",
+        "promessa": "piano-casa"
+      },
+      {
+        "t": "Salva-casa: semplificazione edilizia e urbanistica (DL 69/2024)",
+        "l": "L. 105/2024"
+      },
+      {
+        "t": "Legge annuale per il mercato e la concorrenza 2023",
+        "l": "L. 193/2024"
+      },
+      {
+        "t": "Riordino delle attribuzioni dei ministeri (DL 173/2022)",
+        "l": "L. 204/2022"
+      },
+      {
+        "t": "Attuazione del PNRR (DL 13/2023)",
+        "l": "L. 41/2023"
+      },
+      {
+        "t": "Scarsità idrica e infrastrutture idriche (DL 39/2023)",
+        "l": "L. 68/2023"
+      },
+      {
+        "t": "Emergenza alluvione (DL 61/2023)",
+        "l": "L. 100/2023"
+      },
+      {
+        "t": "Organizzazione della pubblica amministrazione, sport e Giubileo (DL 75/2023)",
+        "l": "L. 112/2023"
+      },
+      {
+        "t": "Tutela degli utenti e attività economiche, il decreto \"omnibus\" (DL 104/2023)",
+        "l": "L. 136/2023"
+      },
+      {
+        "t": "Società Infrastrutture Milano Cortina 2020-2026 (DL 10/2024)",
+        "l": "L. 42/2024"
+      },
+      {
+        "t": "Sport, sostegno didattico e università (DL 71/2024)",
+        "l": "L. 106/2024"
+      },
+      {
+        "t": "Infrastrutture e investimenti strategici (DL 89/2024)",
+        "l": "L. 120/2024"
+      },
+      {
+        "t": "Situazioni di particolare emergenza e PNRR (DL 208/2024)",
+        "l": "L. 20/2025"
+      },
+      {
+        "t": "Ratifica dell'accordo con la Francia sulla ferrovia Cuneo-Ventimiglia",
+        "l": "L. 38/2025"
+      },
+      {
+        "t": "Continuità delle infrastrutture strategiche e dei contratti pubblici (DL 73/2025)",
+        "l": "L. 105/2025"
+      },
+      {
+        "t": "Ratifica dell'Accordo di Città del Capo sulla sicurezza dei pescherecci",
+        "l": "L. 68/2026"
+      },
+      {
+        "t": "Commissari straordinari e concessioni (DL 32/2026)",
+        "l": "L. 71/2026"
+      },
+      {
+        "t": "Interventi infrastrutturali e PNRR (DL 107/2026)",
+        "l": "L. 152/2026"
+      },
+      {
+        "t": "Prezzi dei carburanti (DL 133/2026)",
+        "l": "L. 166/2026"
+      },
+      {
+        "t": "Più tempo per la delega di riforma del Codice della strada",
+        "l": "L. 171/2026"
+      },
+      {
+        "t": "Prezzi dei carburanti (DL 157/2026)",
+        "l": "L. 202/2026"
+      },
+      {
+        "t": "Sostegno contro il caro carburanti e misure fiscali (DL 162/2026)",
+        "l": "L. 209/2026"
+      },
+      {
+        "t": "Circolazione dei veicoli diesel Euro 5 (DL 167/2026)",
+        "l": "L. 210/2026"
+      }
+    ],
+    "in_corso": [
+      {
+        "t": "Autotrasporto, agricoltura e pesca (DL 193/2026)",
+        "d": "Approvato dal Senato il 10 dicembre 2026, ora alla Camera",
+        "s": "Approvato al Senato",
+        "k": "cam"
+      },
+      {
+        "t": "Continuità di interventi e attività nelle infrastrutture (DL 220/2026)",
+        "d": "In esame in commissione al Senato",
+        "s": "In commissione",
+        "k": "ann"
+      },
+      {
+        "t": "Delega per il codice dell'edilizia e delle costruzioni",
+        "d": "In esame in commissione alla Camera",
+        "s": "In commissione",
+        "k": "ann"
+      },
+      {
+        "t": "Riforma della governance dei porti",
+        "d": "In esame in commissione alla Camera",
+        "s": "In commissione",
+        "k": "ann"
+      },
+      {
+        "t": "Prezzi dei carburanti (DL 89/2026)",
+        "d": "Mai convertito in legge entro i 60 giorni",
+        "s": "Decaduto",
+        "k": "trad"
+      },
+      {
+        "t": "Prezzi dei carburanti (DL 153/2026)",
+        "d": "Decaduto il 25 ottobre 2026",
+        "s": "Decaduto",
+        "k": "trad"
+      }
+    ],
+    "nota": "Elenco dalla scheda di attività del Senato, che registra le iniziative presentate come membro del governo. Un decreto-legge presentato in un ramo e poi trasferito all'altro è contato una volta sola. Un decreto non convertito entro 60 giorni decade."
+  }
+}

@@ -1,0 +1,130 @@
+{
+  "slug": "antonio-tajani",
+  "nome": "Antonio Tajani",
+  "partito": "FI",
+  "ruoli": [
+    "Vicepresidente del Consiglio e ministro degli Affari esteri",
+    "Segretario di Forza Italia",
+    "Deputato, XIX legislatura",
+    "Maggioranza"
+  ],
+  "ramo": "camera",
+  "dati_al": "2026-12-14",
+  "camera_id": "308838",
+  "fonte": {
+    "t": "Camera dei deputati — Antonio Tajani, attività svolta come deputato (consultata il 14/12/2026)",
+    "u": "https://www.camera.it/deputati/elenco/19-308838?tab=attivita_svolta",
+    "l": "A"
+  },
+  "prima_firma": [],
+  "cofirmate": {
+    "totale": 1,
+    "stati": {
+      "commissione_assegnata": 1
+    },
+    "leggi": []
+  },
+  "atti_indirizzo": {
+    "totale": 0,
+    "tipi": []
+  },
+  "governo": {
+    "ruolo": "ministro degli Affari esteri",
+    "n_leggi": 80,
+    "intro": "Il lavoro legislativo di Tajani passa dal governo, non dalla Camera. Le leggi del governo pubblicate in Gazzetta in cui figura tra i ministri proponenti sono almeno 80, e tre su quattro sono ratifiche di trattati internazionali.",
+    "figure": [
+      [
+        "80",
+        "leggi del governo con la sua firma"
+      ],
+      [
+        "60",
+        "ratifiche di trattati e accordi"
+      ],
+      [
+        "10",
+        "decreti-legge convertiti"
+      ]
+    ],
+    "leggi": [
+      {
+        "t": "Stretta sulla cittadinanza per discendenza (DL 36/2025)",
+        "l": "L. 74/2025"
+      },
+      {
+        "t": "Piano Mattei per l'Africa (DL 161/2023)",
+        "l": "L. 2/2024"
+      },
+      {
+        "t": "Aiuti militari all'Ucraina: proroga dell'autorizzazione (DL 185/2022)",
+        "l": "L. 8/2023"
+      },
+      {
+        "t": "Aiuti militari all'Ucraina: proroga per il 2024 (DL 200/2023)",
+        "l": "L. 12/2024"
+      },
+      {
+        "t": "Aiuti militari all'Ucraina: proroga per il 2025 (DL 200/2024)",
+        "l": "L. 7/2025"
+      },
+      {
+        "t": "Aiuti militari all'Ucraina: proroga per il 2026 (DL 201/2025)",
+        "l": "L. 27/2026"
+      },
+      {
+        "t": "Protezione temporanea per chi fugge dall'Ucraina (DL 16/2023)",
+        "l": "L. 46/2023"
+      },
+      {
+        "t": "Ingresso in Italia di lavoratori stranieri (DL 145/2024)",
+        "l": "L. 187/2024"
+      },
+      {
+        "t": "Proroga delle missioni militari all'estero (DL 169/2022)",
+        "l": "L. 196/2022"
+      },
+      {
+        "t": "Riordino delle attribuzioni dei ministeri (DL 173/2022)",
+        "l": "L. 204/2022"
+      },
+      {
+        "t": "Legge sul made in Italy",
+        "l": "L. 206/2023"
+      },
+      {
+        "t": "Riforma dei servizi consolari per cittadini e imprese all'estero",
+        "l": "L. 11/2026"
+      },
+      {
+        "t": "Valorizzazione della risorsa mare",
+        "l": "L. 70/2026"
+      },
+      {
+        "t": "Partecipazione dell'Italia alle missioni internazionali: modifiche alla legge 145/2016",
+        "l": "L. 168/2024"
+      },
+      {
+        "t": "Partecipazione a banche e fondi multilaterali di sviluppo",
+        "l": "L. 165/2025"
+      },
+      {
+        "t": "Legge di delegazione europea 2022-2023",
+        "l": "L. 15/2024"
+      },
+      {
+        "t": "Legge di delegazione europea 2024",
+        "l": "L. 91/2025"
+      },
+      {
+        "t": "Legge di delegazione europea 2025",
+        "l": "L. 36/2026"
+      }
+    ],
+    "leggi_extra": "Oltre a queste, 60 ratifiche di trattati e accordi internazionali e due adesioni a protocolli.",
+    "nota": "Conteggio sulle leggi di iniziativa governativa pubblicate fino al 27 novembre 2026, dalle statistiche del Senato. L'elenco del Senato riporta solo i primi ministri proponenti di ogni legge, quindi il numero reale può essere più alto.",
+    "fonte": {
+      "t": "Senato della Repubblica — Leggi di iniziativa governativa promulgate nella XIX legislatura",
+      "u": "https://www.senato.it/leggi-e-documenti/statistiche/statistiche-sullattivita-legislativa/leggi-distinte-per-iniziativa"
+    }
+  }
+}

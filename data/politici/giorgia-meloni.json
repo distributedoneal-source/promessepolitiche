@@ -1,0 +1,112 @@
+{
+  "slug": "giorgia-meloni",
+  "nome": "Giorgia Meloni",
+  "partito": "FdI",
+  "ruoli": [
+    "Presidente del Consiglio dei ministri",
+    "Presidente di Fratelli d'Italia",
+    "Deputata, XIX legislatura",
+    "Maggioranza"
+  ],
+  "ramo": "camera",
+  "dati_al": "2026-12-14",
+  "camera_id": "302103",
+  "fonte": {
+    "t": "Camera dei deputati — Giorgia Meloni, attività svolta come deputata (consultata il 14/12/2026)",
+    "u": "https://www.camera.it/deputati/elenco/19-302103?tab=attivita_svolta",
+    "l": "A"
+  },
+  "prima_firma": [
+    {
+      "ac": "338",
+      "titolo": "Equo compenso per le prestazioni dei professionisti",
+      "presentata": "2022-10-13",
+      "stato": "legge",
+      "nota": "Legge 21 aprile 2023, n. 49, firmata con Morrone (Lega) e approvata dopo un passaggio tra Camera e Senato"
+    }
+  ],
+  "cofirmate": {
+    "totale": 0,
+    "stati": {},
+    "leggi": []
+  },
+  "atti_indirizzo": {
+    "totale": 0,
+    "tipi": []
+  },
+  "governo": {
+    "ruolo": "presidente del Consiglio",
+    "n_leggi": 150,
+    "intro": "Da presidente del Consiglio, Meloni è la prima proponente di quasi tutti i decreti-legge del governo. Le leggi pubblicate in Gazzetta che portano la sua firma sono 150: 129 sono conversioni di decreti.",
+    "figure": [
+      [
+        "150",
+        "leggi del governo con la sua firma"
+      ],
+      [
+        "129",
+        "decreti-legge convertiti in legge"
+      ],
+      [
+        "21",
+        "altre leggi del governo"
+      ]
+    ],
+    "leggi": [
+      {
+        "t": "Deleghe sulle politiche per le persone anziane",
+        "l": "L. 33/2023"
+      },
+      {
+        "t": "Revisione degli incentivi alle imprese",
+        "l": "L. 160/2023"
+      },
+      {
+        "t": "Rafforzamento della cybersicurezza nazionale",
+        "l": "L. 90/2024"
+      },
+      {
+        "t": "Museo del Ricordo a Roma",
+        "l": "L. 165/2024"
+      },
+      {
+        "t": "Ordinamento delle Forze di polizia",
+        "l": "L. 42/2025"
+      },
+      {
+        "t": "Economia dello spazio",
+        "l": "L. 89/2025"
+      },
+      {
+        "t": "Intelligenza artificiale",
+        "l": "L. 132/2025"
+      },
+      {
+        "t": "Semplificazione normativa e qualità delle leggi",
+        "l": "L. 167/2025"
+      },
+      {
+        "t": "Rilancio dell'economia nelle zone del sisma di Marche e Umbria",
+        "l": "L. 171/2025"
+      },
+      {
+        "t": "Sicurezza delle attività subacquee",
+        "l": "L. 9/2026"
+      },
+      {
+        "t": "Riforma dei servizi consolari",
+        "l": "L. 11/2026"
+      }
+    ],
+    "leggi_extra": "Qui sopra 11 delle 21 leggi che non convertono decreti. Delle altre 10, sei aggiornano le intese con le confessioni religiose.",
+    "link": [
+      "/leggi/",
+      "Il bilancio completo del governo: leggi, decreti e fiducie"
+    ],
+    "nota": "Conteggio sulle leggi di iniziativa governativa pubblicate fino al 27 novembre 2026, dalle statistiche del Senato. Le leggi di bilancio non rientrano nel conto: il Senato le attribuisce al ministro dell'Economia.",
+    "fonte": {
+      "t": "Senato della Repubblica — Leggi di iniziativa governativa promulgate nella XIX legislatura",
+      "u": "https://www.senato.it/leggi-e-documenti/statistiche/statistiche-sullattivita-legislativa/leggi-distinte-per-iniziativa"
+    }
+  }
+}

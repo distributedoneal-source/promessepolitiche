@@ -1,0 +1,80 @@
+{
+  "slug": "carlo-calenda",
+  "nome": "Carlo Calenda",
+  "partito": "Azione",
+  "ruoli": [
+    "Segretario di Azione",
+    "Senatore, XIX legislatura"
+  ],
+  "ramo": "senato",
+  "dati_al": "2026-12-14",
+  "senato_id": "00030110",
+  "fonte": {
+    "t": "Senato della Repubblica — Carlo Calenda, scheda di attività (consultata il 14/12/2026)",
+    "u": "https://www.senato.it/export/senator/full/19/00030110",
+    "l": "A"
+  },
+  "prima_firma": [
+    {
+      "as": "501",
+      "did": "56510",
+      "titolo": "Commissione d'inchiesta sulla scomparsa di Emanuela Orlandi",
+      "presentata": "2023-01-26",
+      "stato": "assorbita",
+      "nota": "Confluita nel testo diventato legge 4 dicembre 2023, n. 202, che istituisce la commissione"
+    },
+    {
+      "as": "1158",
+      "did": "58299",
+      "titolo": "Verifica dell'età degli utenti online e tutela dei minori sui servizi digitali",
+      "presentata": "2024-05-31",
+      "stato": "commissione_esame",
+      "nota": "In esame in commissione"
+    },
+    {
+      "as": "1307",
+      "did": "58695",
+      "titolo": "Regole per la convocazione di elezioni e referendum",
+      "presentata": "2024-11-21",
+      "stato": "commissione",
+      "nota": "Assegnata il 4 dicembre 2024, esame mai iniziato"
+    },
+    {
+      "as": "1573",
+      "did": "59353",
+      "titolo": "Un'Assemblea per la riforma della Costituzione, in deroga all'articolo 138",
+      "presentata": "2025-07-08",
+      "stato": "commissione",
+      "nota": "Assegnata il 9 dicembre 2025, esame mai iniziato"
+    }
+  ],
+  "cofirmate": {
+    "totale": 16,
+    "stati": {
+      "legge": 1,
+      "commissione_esame": 5,
+      "commissione_assegnata": 8,
+      "assorbita": 2
+    },
+    "leggi": [
+      "L. 12/2023, commissione d'inchiesta sul femminicidio (S. 353, approvata in un testo unificato)"
+    ]
+  },
+  "atti_indirizzo": {
+    "totale": 49,
+    "tipi": [
+      [
+        "Mozioni",
+        2
+      ],
+      [
+        "Interrogazioni a risposta orale",
+        31
+      ],
+      [
+        "Interrogazioni a risposta scritta",
+        16
+      ]
+    ]
+  }
+}
