@@ -131,7 +131,7 @@ ${items}
 fs.writeFileSync(r('public/sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 <url><loc>${xml(SITE + '/')}</loc><lastmod>${data.updated}</lastmod></url>
-${['partiti', ...['governo', ...JSON.parse(fs.readFileSync(r('data/partiti.json'), 'utf8')).partiti.map((x) => x.k.toLowerCase())].map((x) => 'partiti/' + x), 'guida', 'quiz', 'stampa', 'politici', 'organizzazioni', 'manifesto', 'correzioni', 'newsletter'].map((x) => `<url><loc>${xml(`${SITE}/${x}/`)}</loc></url>`).join('\n')}
+${['leggi', 'partiti', ...['governo', ...JSON.parse(fs.readFileSync(r('data/partiti.json'), 'utf8')).partiti.map((x) => x.k.toLowerCase())].map((x) => 'partiti/' + x), 'guida', 'quiz', 'stampa', 'politici', 'organizzazioni', 'manifesto', 'correzioni', 'newsletter'].map((x) => `<url><loc>${xml(`${SITE}/${x}/`)}</loc></url>`).join('\n')}
 ${P.map((p) => `<url><loc>${xml(`${SITE}/p/${p.id}/`)}</loc><lastmod>${p.ev.at(-1)[0].length === 10 ? p.ev.at(-1)[0] : p.ev.at(-1)[0] + '-01'}</lastmod></url>`).join('\n')}
 </urlset>`);
 fs.writeFileSync(r('public/robots.txt'), `User-agent: *\nAllow: /\nDisallow: /api/\nDisallow: /embed/\nSitemap: ${SITE}/sitemap.xml\n`);
@@ -163,7 +163,7 @@ const PAGES = [
 const CORR = JSON.parse(fs.readFileSync(r('data/correzioni.json'), 'utf8')).sort((a, b) => b.data.localeCompare(a.data));
 for (const c of CORR) if (!P.some((p) => p.id === c.promessa)) { console.error('Correzione su una promessa inesistente: ' + c.promessa); process.exit(1); }
 const corrHtml = CORR.length ? '<ol class="corr">' + CORR.map((c) => { const p = P.find((x) => x.id === c.promessa); return `<li><time>${fdIt(c.data)}</time><div><b>${esc(c.tipo)}</b> · <a href="/#p-${esc(p.id)}">${esc(p.title)}</a><p>${esc(c.testo)}</p></div></li>`; }).join('') + '</ol>' : '<p class="empty">Nessuna correzione finora.</p>';
-const footerLinks = `<nav class="fnav" aria-label="Altre pagine"><a href="/">Board</a><a href="/partiti/">Partiti e governo</a><a href="/guida/">Come nasce una legge</a><a href="/quiz/">Quiz</a><a href="/stampa/">Stampa e dati aperti</a><a href="/politici/">Per politici e uffici stampa</a><a href="/organizzazioni/">Per redazioni, scuole e organizzazioni</a><a href="/newsletter/">Newsletter</a><a href="/manifesto/">Manifesto</a><a href="/correzioni/">Correzioni</a><a href="/privacy/">Privacy</a><a href="/feed.xml">Feed RSS</a></nav>`;
+const footerLinks = `<nav class="fnav" aria-label="Altre pagine"><a href="/">Board</a><a href="/partiti/">Partiti e governo</a><a href="/leggi/">Le leggi della legislatura</a><a href="/guida/">Come nasce una legge</a><a href="/quiz/">Quiz</a><a href="/stampa/">Stampa e dati aperti</a><a href="/politici/">Per politici e uffici stampa</a><a href="/organizzazioni/">Per redazioni, scuole e organizzazioni</a><a href="/newsletter/">Newsletter</a><a href="/manifesto/">Manifesto</a><a href="/correzioni/">Correzioni</a><a href="/privacy/">Privacy</a><a href="/feed.xml">Feed RSS</a></nav>`;
 const brand = `<a class="brand" href="/"><svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><rect x="1" y="1" width="26" height="26" rx="6" fill="none" stroke="currentColor" stroke-width="2"/><path d="M6 15h4l3 4 7-10" fill="none" stroke="#ff2e7e" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Promesse Politiche</a>`;
 const fill = (html) => html
   .replace(/\{\{N\}\}/g, String(P.length))
@@ -187,7 +187,7 @@ for (const [slug, label] of PAGES) {
 <link rel="stylesheet" href="/style.css"><script src="/pages.js" defer></script></head>
 <body class="pg pg-${slug}">
 <header class="band top wrap">${brand}<span class="beta">Beta · dati al ${fdIt(data.updated)}</span>
-<nav aria-label="Sezioni"><a href="/#board">Board</a><a href="/#novita">Novità</a><a href="/partiti/">Partiti</a><a href="/#proposte">Proposte</a>${PAGES.slice(0, 2).map(([s, l]) => `<a href="/${s}/"${s === slug ? ' aria-current="page"' : ''}>${l}</a>`).join('')}</nav></header>
+<nav aria-label="Sezioni"><a href="/#board">Board</a><a href="/#novita">Novità</a><a href="/partiti/">Partiti</a><a href="/leggi/">Leggi</a><a href="/#proposte">Proposte</a>${PAGES.slice(0, 2).map(([s, l]) => `<a href="/${s}/"${s === slug ? ' aria-current="page"' : ''}>${l}</a>`).join('')}</nav></header>
 <main class="band wrap prose">
 ${body}
 </main>
@@ -195,6 +195,7 @@ ${body}
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 </body></html>`);
 }
+let LEGGI_SUMMARY = null;
 // 3f. pagine dei partiti e del governo: /partiti/ e /partiti/<sigla>/
 const shell = (path, title, description, body, cls, current) => `<!DOCTYPE html>
 <html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
@@ -204,7 +205,7 @@ const shell = (path, title, description, body, cls, current) => `<!DOCTYPE html>
 <link rel="stylesheet" href="/style.css"><script src="/pages.js" defer></script></head>
 <body class="pg ${cls}">
 <header class="band top wrap">${brand}<span class="beta">Beta · dati al ${fdIt(data.updated)}</span>
-<nav aria-label="Sezioni"><a href="/#board">Board</a><a href="/#novita">Novità</a><a href="/partiti/"${current ? ' aria-current="page"' : ''}>Partiti</a><a href="/#proposte">Proposte</a><a href="/guida/">Guida</a><a href="/quiz/">Quiz</a></nav></header>
+<nav aria-label="Sezioni"><a href="/#board">Board</a><a href="/#novita">Novità</a><a href="/partiti/"${current ? ' aria-current="page"' : ''}>Partiti</a><a href="/leggi/"${cls === 'pg-leggi' ? ' aria-current="page"' : ''}>Leggi</a><a href="/#proposte">Proposte</a><a href="/guida/">Guida</a><a href="/quiz/">Quiz</a></nav></header>
 <main class="band wrap prose wide">
 ${body}
 </main>
@@ -243,10 +244,92 @@ for (const g of groups) {
 <div class="phead">${g.k ? badgeHtml(g.k, true) : badgeHtml(null, true)}<div><h1>${esc(g.n)}</h1><p class="lede">${esc(g.leader)} · ${esc(g.sub)}</p></div></div>
 <div class="figs pfigs"><div class="fig1"><b>${g.list.length}</b><span>promesse seguite</span></div><div class="fig1"><b>${mant}</b><span>mantenute, anche solo in parte</span></div><div class="fig1"><b>${g.vs.filter((x) => x.v.k === 'cam').length}</b><span>in cammino</span></div><div class="fig1"><b>${g.vs.filter((x) => ['ferma', 'mai'].includes(x.v.k)).length}</b><span>ferme o mai partite</span></div></div>
 ${vBar(g.vs)}${vLegend(g.vs)}
+${g.k ? '' : '<a class="lcall" href="/leggi/"><b>Quante leggi ha fatto il governo Meloni</b><span>Leggi pubblicate anno per anno, chi le ha scritte, decreti e fiducie, con le fonti ufficiali →</span></a>'}
 <h2>Le promesse</h2>${rowsHtml(g.vs)}
 <p class="note-p">${!g.k ? 'Le promesse del programma di coalizione 2022 e le riforme annunciate dai singoli ministri.' : g.sub === 'Opposizione' ? "Un partito d'opposizione non può attuare da solo: per l'opposizione contano le proposte depositate e quanto arrivano lontano in Parlamento." : 'Un partito di maggioranza può portare le sue promesse in Parlamento e al governo: qui seguiamo le bandiere del suo leader, oltre al programma comune della coalizione.'} Tocca una promessa per aprire la scheda con fonti, cronologia ed effetti. Hai trovato un errore? <a href="/stampa/#contatti">Scrivici</a>.</p>`;
   fs.mkdirSync(r('public/partiti', g.slug), { recursive: true });
   fs.writeFileSync(r('public/partiti', g.slug, 'index.html'), shell(`/partiti/${g.slug}/`, `${g.n}: le promesse e i verdetti`, `${g.list.length} promesse di ${g.n} seguite dalla parola alla legge: ${mant} mantenute, con fonti ufficiali e cronologia.`, body, 'pg-partito', true));
+}
+// 3g. pagina /leggi/: quante leggi ha fatto il governo, e quali
+{
+  const L = JSON.parse(fs.readFileSync(r('data/leggi.json'), 'utf8'));
+  const pm = L.pubblicate.per_mese;
+  const somma = Object.values(pm).reduce((a, b) => a + b, 0);
+  if (somma !== L.pubblicate.totale) throw new Error(`leggi.json: la somma mensile (${somma}) non torna con il totale (${L.pubblicate.totale})`);
+  const nfI = new Intl.NumberFormat('it-IT');
+  const MESI = ['gen', 'feb', 'mar', 'apr', 'mag', 'giu', 'lug', 'ago', 'set', 'ott', 'nov', 'dic'];
+  const srcA = (f) => `<a href="${esc(f.u)}" target="_blank" rel="noopener">${esc(f.t)}</a>`;
+  const anni = {};
+  for (const [k, v] of Object.entries(pm)) anni[k.slice(0, 4)] = (anni[k.slice(0, 4)] || 0) + v;
+  const ultimoMese = Object.keys(pm).sort().at(-1);
+  const annoLbl = (y) => y === '2022' ? '2022 · da novembre' : y === ultimoMese.slice(0, 4) ? `${y} · fino a ${MESI[+ultimoMese.slice(5) - 1]}` : y;
+  // grafico 1: leggi per anno (barre orizzontali)
+  const maxA = Math.max(...Object.values(anni));
+  const barreAnni = `<div class="ybars">${Object.entries(anni).map(([y, n]) => `<div class="yrow"><span class="ly">${esc(annoLbl(y))}</span><span class="lt"><i style="width:${(n / maxA * 100).toFixed(1)}%"></i></span><b>${n}</b></div>`).join('')}</div>`;
+  // grafico 2: leggi per mese (colonne SVG)
+  const mesi = Object.entries(pm).sort();
+  const W = 960, H = 200, pad = 28, bw = (W - pad) / mesi.length, maxM = Math.max(...mesi.map((m) => m[1]));
+  const cols = mesi.map(([k, v], i) => { const h = Math.round(v / maxM * (H - 40)); const x = pad + i * bw; return `<rect x="${(x + 1).toFixed(1)}" y="${H - 20 - h}" width="${(bw - 2).toFixed(1)}" height="${h}" rx="2"><title>${MESI[+k.slice(5) - 1]} ${k.slice(0, 4)}: ${v} leggi</title></rect>`; }).join('');
+  const ticks = mesi.map(([k], i) => k.endsWith('-01') ? `<text x="${(pad + i * bw).toFixed(1)}" y="${H - 4}">${k.slice(0, 4)}</text><line x1="${(pad + i * bw).toFixed(1)}" x2="${(pad + i * bw).toFixed(1)}" y1="10" y2="${H - 20}"/>` : '').join('');
+  const svgMesi = `<svg class="lsvg" viewBox="0 0 ${W} ${H}" role="img" aria-label="Leggi pubblicate in Gazzetta ogni mese, da novembre 2022 a ${MESI[+ultimoMese.slice(5) - 1]} ${ultimoMese.slice(0, 4)}"><g class="lgrid">${ticks}</g><text class="lmax" x="0" y="${H - 20 - (H - 40) + 4}">${maxM}</text><g class="lcols">${cols}</g></svg>`;
+  // grafico 3: chi scrive le leggi
+  const ini = L.pubblicate.iniziativa, tot = L.pubblicate.totale, pc = (n) => (n / tot * 100).toFixed(1).replace('.', ',');
+  const segIni = [['dl', ini.conversioni_dl, 'Decreti del governo convertiti in legge'], ['gov', ini.altre_governative, 'Altri disegni di legge del governo'], ['parl', ini.parlamentare, 'Proposte di deputati e senatori'], ['alt', ini.popolare + ini.altre, 'Iniziativa popolare, regionale o mista']];
+  const barIni = `<span class="ibar">${segIni.map(([k, n, t]) => `<i class="i-${k}" style="width:${(n / tot * 100).toFixed(2)}%" title="${esc(t)}: ${n}"></i>`).join('')}</span><ul class="ileg">${segIni.map(([k, n, t]) => `<li><span class="idot i-${k}"></span>${esc(t)} <b>${n}</b> <small>${pc(n)}%</small></li>`).join('')}</ul>`;
+  // grafico 4: fiducia, giorni tra una fiducia e l'altra
+  const maxF = Math.max(...L.fiducia.confronto.map((c) => c[1]));
+  const barreF = `<div class="ybars fid">${L.fiducia.confronto.map(([g, d]) => `<div class="yrow${g === 'Meloni' ? ' me' : ''}"><span class="ly">${esc(g)}</span><span class="lt"><i style="width:${(d / maxF * 100).toFixed(1)}%"></i></span><b>${String(d).replace('.', ',')}</b></div>`).join('')}</div>`;
+  // decreti-legge al mese
+  const dlm = Object.entries(L.decreti.media_mensile_dl);
+  const maxD = Math.max(...dlm.map((x) => x[1]));
+  const barreDL = `<div class="ybars">${dlm.map(([y, v]) => `<div class="yrow"><span class="ly">${y}</span><span class="lt"><i style="width:${(v / maxD * 100).toFixed(1)}%"></i></span><b>${String(v).replace('.', ',')}</b></div>`).join('')}</div>`;
+  // cosa hanno fatto: le promesse seguite che sono diventate legge
+  const fatte = P.filter((p) => ['app', 'att'].includes(p.stage) || p.ev.some((e) => e[3] === 'app'))
+    .map((p) => { const e = p.ev.find((x) => x[3] === 'app') || p.ev.find((x) => x[3] === 'att'); return e ? { p, d: e[0], t: e[1], v: verdettoOggi(p) } : null; })
+    .filter(Boolean).filter((x) => x.d >= L.governo.inizio).sort((a, b) => b.d.localeCompare(a.d));
+  const perAnno = {};
+  for (const x of fatte) (perAnno[x.d.slice(0, 4)] ||= []).push(x);
+  const fatteHtml = Object.keys(perAnno).sort().reverse().map((y) => `<h3>${y} <small>${perAnno[y].length} ${perAnno[y].length === 1 ? 'legge' : 'leggi'} tra quelle che seguiamo</small></h3><ol class="prow-list">${perAnno[y].map(({ p, d, t, v }) => `<li><a href="/#p-${esc(p.id)}"><span class="prt">${esc(p.title)}</span><span class="prm">${fdIt(d)} · ${p.lane === 'gov' ? esc(p.who.split(' · ')[1] || 'Governo') : esc(p.who.split(' · ')[0]) + ' (' + esc(p.party) + ')'} · ${esc(t)}</span></a>${vChip(v)}</li>`).join('')}</ol>`).join('');
+  const giorni = Math.round((new Date(L.pubblicate.al) - new Date(L.governo.inizio)) / 864e5);
+  const body = `<p class="kick">Cosa hanno fatto</p><h1>Quante leggi ha fatto il governo Meloni</h1>
+<p class="lede">Dal giuramento del ${fdIt(L.governo.inizio)} a fine ${MESI[+ultimoMese.slice(5) - 1]} ${ultimoMese.slice(0, 4)}: quante leggi sono uscite in Gazzetta Ufficiale, chi le ha scritte, quanti decreti e quante fiducie. Poi, una per una, le leggi che seguiamo nella board.</p>
+<div class="figs pfigs lfigs">
+<div class="fig1"><b>${nfI.format(tot)}</b><span>leggi pubblicate in ${nfI.format(Math.round(giorni / 30.44))} mesi, circa ${String((tot / (giorni / 30.44)).toFixed(1)).replace('.', ',')} al mese</span></div>
+<div class="fig1"><b>${pc(ini.governativa)}%</b><span>scritte dal governo (${ini.governativa}), di cui ${ini.conversioni_dl} decreti convertiti</span></div>
+<div class="fig1"><b>${L.decreti.decreti_legge}</b><span>decreti-legge al ${fdIt(L.decreti.al)}${L.decreti.di_cui_draghi ? `, ${L.decreti.di_cui_draghi} ereditato dal governo Draghi` : ''}</span></div>
+<div class="fig1"><b>${L.fiducia.totale}</b><span>questioni di fiducia al ${fdIt(L.fiducia.al)}: una ogni ${L.fiducia.ogni_giorni} giorni</span></div>
+</div>
+<p class="note-p">Le leggi le approva il Parlamento, non il governo: qui contiamo tutte le leggi della legislatura e mostriamo quante nascono da un testo del governo. Fonte dei totali: ${srcA(L.pubblicate.fonte)}, dati a fine ${MESI[+ultimoMese.slice(5) - 1]} ${ultimoMese.slice(0, 4)}.</p>
+
+<h2>Anno per anno</h2>
+<p>Leggi pubblicate in Gazzetta Ufficiale per anno di pubblicazione.</p>
+${barreAnni}
+<h2>Mese per mese</h2>
+<p>${(() => { const top = mesi.slice().sort((a, b) => b[1] - a[1]).slice(0, 2); return `I mesi con più leggi sono ${top.map(([k, v]) => `${MESI[+k.slice(5) - 1] === 'ott' ? 'ottobre' : MESI[+k.slice(5) - 1] === 'dic' ? 'dicembre' : MESI[+k.slice(5) - 1]} ${k.slice(0, 4)} (${v})`).join(' e ')}. Passa il mouse su una colonna per il numero di ogni mese.`; })()}</p>
+<figure class="lfig">${svgMesi}<figcaption>Leggi pubblicate ogni mese. Fonte: ${srcA(L.pubblicate.fonte)}.</figcaption></figure>
+
+<h2>Chi scrive le leggi</h2>
+<p>Tre leggi su quattro partono da un testo del governo, e una su tre è la conversione di un decreto già in vigore. Le proposte di deputati e senatori che arrivano fino in fondo sono meno di una su quattro.</p>
+${barIni}
+<p class="note-p">Fonte: ${srcA(L.pubblicate.fonte)}. Un conteggio diverso, sulle leggi approvate invece che pubblicate, dà ${L.approvate_camera.totale} leggi al ${fdIt(L.approvate_camera.al)}, il ${String(L.approvate_camera.quota_governo).replace('.', ',')}% di iniziativa del governo: ${srcA(L.approvate_camera.fonte)}.</p>
+
+<h2>I decreti-legge</h2>
+<p>Decreti-legge emanati in media ogni mese. Il governo ne fa meno che nel primo anno, ma restano la via più rapida: entrano in vigore subito e il Parlamento ha 60 giorni per convertirli. Al ${fdIt(L.decreti.al)} anche ${L.decreti.decreti_legislativi} decreti legislativi, scritti dal governo su delega del Parlamento.</p>
+${barreDL}
+<p class="note-p">Fonte: ${srcA(L.decreti.fonte)}. ${esc(Object.keys(L.decreti.media_mensile_dl)[0])} da metà ottobre, ${esc(Object.keys(L.decreti.media_mensile_dl).at(-1))} fino al ${fdIt(L.decreti.al)}.</p>
+
+<h2>Le fiducie</h2>
+<p>Con la questione di fiducia il governo blinda un testo: niente emendamenti, e se perde il voto cade. Giorni che passano in media tra una fiducia e l'altra, governi dal 2008 (meno giorni, più fiducie).</p>
+${barreF}
+<p class="note-p">Fonte: ${srcA(L.fiducia.fonte)}.</p>
+
+<h2>Cosa hanno fatto, legge per legge</h2>
+<p>Le promesse della board diventate legge o atto approvato durante il governo Meloni, dalla più recente. Per ognuna, la data dell'approvazione e il verdetto di oggi.</p>
+${fatteHtml}
+<p class="note-p">Vuoi un dato che qui manca? <a href="/stampa/#contatti">Scrivici</a>. Tutti i numeri hanno una fonte ufficiale o una testata: se una cifra cambia, la correggiamo e lo scriviamo in <a href="/correzioni/">Correzioni</a>.</p>`;
+  fs.mkdirSync(r('public/leggi'), { recursive: true });
+  fs.writeFileSync(r('public/leggi/index.html'), shell('/leggi/', 'Quante leggi ha fatto il governo Meloni', `${tot} leggi pubblicate dal 2022, ${pc(ini.governativa)}% scritte dal governo, ${L.decreti.decreti_legge} decreti-legge e ${L.fiducia.totale} fiducie: il bilancio della legislatura, anno per anno, con le fonti ufficiali.`, body, 'pg-leggi', false));
+  LEGGI_SUMMARY = { tot, gov: pc(ini.governativa), dl: L.decreti.decreti_legge, fid: L.fiducia.totale, al: L.pubblicate.al };
 }
 fs.writeFileSync(r('public/footer-links.html'), footerLinks);
 
