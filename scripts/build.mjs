@@ -131,7 +131,7 @@ ${items}
 fs.writeFileSync(r('public/sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 <url><loc>${xml(SITE + '/')}</loc><lastmod>${data.updated}</lastmod></url>
-${['leggi', 'partiti', ...['governo', ...JSON.parse(fs.readFileSync(r('data/partiti.json'), 'utf8')).partiti.map((x) => x.k.toLowerCase())].map((x) => 'partiti/' + x), 'guida', 'quiz', 'stampa', 'politici', 'organizzazioni', 'manifesto', 'correzioni', 'newsletter'].map((x) => `<url><loc>${xml(`${SITE}/${x}/`)}</loc></url>`).join('\n')}
+${[...fs.readdirSync(r('data/politici')).filter((f) => f.endsWith('.json')).map((f) => 'politico/' + f.replace(/\.json$/, '')), 'leggi', 'partiti', ...['governo', ...JSON.parse(fs.readFileSync(r('data/partiti.json'), 'utf8')).partiti.map((x) => x.k.toLowerCase())].map((x) => 'partiti/' + x), 'guida', 'quiz', 'stampa', 'politici', 'organizzazioni', 'manifesto', 'correzioni', 'newsletter'].map((x) => `<url><loc>${xml(`${SITE}/${x}/`)}</loc></url>`).join('\n')}
 ${P.map((p) => `<url><loc>${xml(`${SITE}/p/${p.id}/`)}</loc><lastmod>${p.ev.at(-1)[0].length === 10 ? p.ev.at(-1)[0] : p.ev.at(-1)[0] + '-01'}</lastmod></url>`).join('\n')}
 </urlset>`);
 fs.writeFileSync(r('public/robots.txt'), `User-agent: *\nAllow: /\nDisallow: /api/\nDisallow: /embed/\nSitemap: ${SITE}/sitemap.xml\n`);
@@ -244,7 +244,7 @@ for (const g of groups) {
 <div class="phead">${g.k ? badgeHtml(g.k, true) : badgeHtml(null, true)}<div><h1>${esc(g.n)}</h1><p class="lede">${esc(g.leader)} · ${esc(g.sub)}</p></div></div>
 <div class="figs pfigs"><div class="fig1"><b>${g.list.length}</b><span>promesse seguite</span></div><div class="fig1"><b>${mant}</b><span>mantenute, anche solo in parte</span></div><div class="fig1"><b>${g.vs.filter((x) => x.v.k === 'cam').length}</b><span>in cammino</span></div><div class="fig1"><b>${g.vs.filter((x) => ['ferma', 'mai'].includes(x.v.k)).length}</b><span>ferme o mai partite</span></div></div>
 ${vBar(g.vs)}${vLegend(g.vs)}
-${g.k ? '' : '<a class="lcall" href="/leggi/"><b>Quante leggi ha fatto il governo Meloni</b><span>Leggi pubblicate anno per anno, chi le ha scritte, decreti e fiducie, con le fonti ufficiali →</span></a>'}
+${(() => { const pd = r('data/politici'); const x = g.k && fs.existsSync(pd) ? fs.readdirSync(pd).filter((f) => f.endsWith('.json')).map((f) => JSON.parse(fs.readFileSync(path.join(pd, f), 'utf8'))).find((y) => y.partito === g.k) : null; return x ? `<a class="lcall" href="/politico/${esc(x.slug)}/"><b>${esc(x.nome)}: cosa ha fatto in Parlamento</b><span>Proposte di legge a prima firma, quali sono diventate legge, cofirme e atti di controllo →</span></a>` : ''; })()}${g.k ? '' : '<a class="lcall" href="/leggi/"><b>Quante leggi ha fatto il governo Meloni</b><span>Leggi pubblicate anno per anno, chi le ha scritte, decreti e fiducie, con le fonti ufficiali →</span></a>'}
 <h2>Le promesse</h2>${rowsHtml(g.vs)}
 <p class="note-p">${!g.k ? 'Le promesse del programma di coalizione 2022 e le riforme annunciate dai singoli ministri.' : g.sub === 'Opposizione' ? "Un partito d'opposizione non può attuare da solo: per l'opposizione contano le proposte depositate e quanto arrivano lontano in Parlamento." : 'Un partito di maggioranza può portare le sue promesse in Parlamento e al governo: qui seguiamo le bandiere del suo leader, oltre al programma comune della coalizione.'} Tocca una promessa per aprire la scheda con fonti, cronologia ed effetti. Hai trovato un errore? <a href="/stampa/#contatti">Scrivici</a>.</p>`;
   fs.mkdirSync(r('public/partiti', g.slug), { recursive: true });
@@ -330,6 +330,54 @@ ${fatteHtml}
   fs.mkdirSync(r('public/leggi'), { recursive: true });
   fs.writeFileSync(r('public/leggi/index.html'), shell('/leggi/', 'Quante leggi ha fatto il governo Meloni', `${tot} leggi pubblicate dal 2022, ${pc(ini.governativa)}% scritte dal governo, ${L.decreti.decreti_legge} decreti-legge e ${L.fiducia.totale} fiducie: il bilancio della legislatura, anno per anno, con le fonti ufficiali.`, body, 'pg-leggi', false));
   LEGGI_SUMMARY = { tot, gov: pc(ini.governativa), dl: L.decreti.decreti_legge, fid: L.fiducia.totale, al: L.pubblicate.al };
+}
+// 3h. schede dei politici: /politico/<slug>/ (dati in data/politici/*.json)
+const POLITICI = [];
+{
+  const dir = r('data/politici');
+  const files = fs.existsSync(dir) ? fs.readdirSync(dir).filter((f) => f.endsWith('.json')) : [];
+  const LG = JSON.parse(fs.readFileSync(r('data/leggi.json'), 'utf8'));
+  const STATO = { legge: ['Diventata legge', 'mant'], respinta: ['Respinta', 'trad'], commissione: ['Ferma in commissione', 'ferma'], aula: ['In aula', 'cam'], approvata_un_ramo: ['Approvata da una Camera', 'cam'] };
+  const COF = [['legge', 'Diventate legge', 'mant'], ['approvata_un_ramo', 'Approvate da una Camera', 'cam'], ['aula', 'In discussione in aula', 'cam'], ['commissione_esame', 'In esame in commissione', 'ann'], ['commissione_assegnata', 'Assegnate, esame mai iniziato', 'ferma'], ['assorbita', 'Assorbite in altri testi', 'parz'], ['respinta', 'Respinte', 'trad']];
+  for (const f of files) {
+    const X = JSON.parse(fs.readFileSync(path.join(dir, f), 'utf8'));
+    const party = PARTITI_DATA.find((p) => p.k === X.partito);
+    const proms = P.filter((p) => p.lane === 'party' && p.party === X.partito && p.who.startsWith(X.nome)).map((p) => ({ p, v: verdettoOggi(p) }));
+    const RANK = { legge: 0, approvata_un_ramo: 1, aula: 2, commissione: 3, respinta: 4 };
+    const pf = X.prima_firma.slice().sort((a, b) => (RANK[a.stato] ?? 5) - (RANK[b.stato] ?? 5) || b.presentata.localeCompare(a.presentata));
+    const nLeggi = pf.filter((b) => b.stato === 'legge').length;
+    const nResp = pf.filter((b) => b.stato === 'respinta').length;
+    const src = `<a href="${esc(X.fonte.u)}" target="_blank" rel="noopener">${esc(X.fonte.t)}</a>`;
+    const cofTot = X.cofirmate.totale;
+    const cofBar = `<span class="ibar">${COF.map(([k, , v]) => X.cofirmate.stati[k] ? `<i class="v-${v}" style="background:var(--vc);width:${(X.cofirmate.stati[k] / cofTot * 100).toFixed(2)}%"></i>` : '').join('')}</span><ul class="ileg">${COF.map(([k, t, v]) => X.cofirmate.stati[k] ? `<li><span class="idot v-${v}" style="background:var(--vc)"></span>${esc(t)} <b>${X.cofirmate.stati[k]}</b></li>` : '').join('')}</ul>`;
+    const bills = `<ol class="prow-list bills">${pf.map((b) => { const [lbl, k] = STATO[b.stato] || [b.stato, 'ann']; const pr = b.promessa && P.find((p) => p.id === b.promessa); return `<li><div class="bl"><span class="prt">${esc(b.titolo)}</span><span class="prm">A.C. ${esc(b.ac)} · presentata il ${fdIt(b.presentata)} · ${esc(b.nota)}${pr ? ` · <a href="/#p-${esc(pr.id)}">scheda della promessa</a>` : ''}</span></div><span class="vchip v-${k}">${esc(lbl)}</span></li>`; }).join('')}</ol>`;
+    const promHtml = proms.length ? `<ol class="prow-list">${proms.map(({ p, v }) => `<li><a href="/#p-${esc(p.id)}"><span class="prt">${esc(p.title)}</span><span class="prm">${esc(p.tema)} · ${esc(STAGE_NAMES[p.stage])} · ultimo atto ${fdIt(p.act)}</span></a>${vChip(v)}</li>`).join('')}</ol>` : '<p>Nessuna promessa seguita per ora.</p>';
+    const parlTot = LG.pubblicate.iniziativa.parlamentare;
+    const body = `<p class="kick"><a href="/partiti/${esc(X.partito.toLowerCase())}/">${esc(party ? party.n : X.partito)}</a> · Scheda del politico</p>
+<div class="phead pol">${badgeHtml(X.partito, true)}<div><h1>${esc(X.nome)}</h1><p class="lede">${X.ruoli.map(esc).join(' · ')}</p></div></div>
+<p class="lede">Che cosa ha fatto in Parlamento in questa legislatura: le proposte di legge che ha firmato per prima, dove sono arrivate, e le promesse che seguiamo nella board.</p>
+<div class="figs pfigs">
+<div class="fig1"><b>${pf.length}</b><span>proposte di legge a sua prima firma</span></div>
+<div class="fig1"><b>${nLeggi}</b><span>diventat${nLeggi === 1 ? 'a' : 'e'} legge${nResp ? `, ${nResp} respint${nResp === 1 ? 'a' : 'e'}` : ''}</span></div>
+<div class="fig1"><b>${cofTot}</b><span>proposte firmate insieme ad altri deputati</span></div>
+<div class="fig1"><b>${X.atti_indirizzo.totale}</b><span>mozioni, interrogazioni e altri atti a sua prima firma</span></div>
+</div>
+<h2>Le sue proposte di legge</h2>
+<p>Il primo firmatario si intesta la proposta e ne risponde politicamente. Per un leader d'opposizione portarne una fino alla Gazzetta Ufficiale è raro: in tutta la legislatura le leggi nate da proposte di deputati e senatori sono ${parlTot} su ${LG.pubblicate.totale} (<a href="/leggi/">vedi le leggi della legislatura</a>).</p>
+${bills}
+<h2>Le promesse che seguiamo</h2>
+${promHtml}
+<h2>Le proposte firmate con altri</h2>
+<p>Le ${cofTot} proposte di colleghi che ha sottoscritto, e a che punto sono.${X.cofirmate.leggi.length ? ` Quella diventata legge: ${X.cofirmate.leggi.map(esc).join('; ')}.` : ''}</p>
+${cofBar}
+<h2>Controllo sul governo</h2>
+<p>Gli atti con cui un deputato chiede conto al governo o impegna la Camera su un tema, a sua prima firma:</p>
+<ul class="ileg tipi">${X.atti_indirizzo.tipi.map(([t, n]) => `<li>${esc(t)} <b>${n}</b></li>`).join('')}</ul>
+<p class="note-p">Fonte: ${src}. Dati al ${fdIt(X.dati_al)}. Le proposte "assorbite" sono confluite in un testo unificato con altre: non sono state respinte. Hai trovato un errore? <a href="/stampa/#contatti">Scrivici</a>.</p>`;
+    fs.mkdirSync(r('public/politico', X.slug), { recursive: true });
+    fs.writeFileSync(r('public/politico', X.slug, 'index.html'), shell(`/politico/${X.slug}/`, `${X.nome}: cosa ha fatto in Parlamento`, `${X.nome}: ${pf.length} proposte di legge a prima firma, ${nLeggi} diventate legge, ${cofTot} cofirmate e ${proms.length} promesse seguite, con le fonti ufficiali della Camera.`, body, 'pg-politico', false));
+    POLITICI.push({ slug: X.slug, nome: X.nome, partito: X.partito });
+  }
 }
 fs.writeFileSync(r('public/footer-links.html'), footerLinks);
 
