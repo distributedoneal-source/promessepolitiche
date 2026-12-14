@@ -2685,8 +2685,8 @@
   {
    "id": "stop-insediamenti",
    "lane": "party",
-   "party": "M5S",
-   "who": "Giuseppe Conte · Movimento 5 Stelle",
+   "party": "AVS",
+   "who": "Nicola Fratoianni e Angelo Bonelli · Alleanza Verdi e Sinistra",
    "title": "Stop al commercio con gli insediamenti in Cisgiordania",
    "quote": "Vietare l'importazione di beni e servizi dagli insediamenti israeliani nel territorio palestinese occupato",
    "para": true,
@@ -2695,8 +2695,8 @@
     "u": "https://www.amnesty.it/una-legge-per-lo-stop-al-commercio-con-gli-insediamenti-illegali/",
     "l": "B"
    },
-   "stage": "for",
-   "act": "2026-11-03",
+   "stage": "iter",
+   "act": "2026-11-12",
    "tags": [
     "Procedura d'urgenza respinta"
    ],
@@ -2706,25 +2706,45 @@
      "ok"
     ],
     [
+     "Esame in commissione",
+     "ok"
+    ],
+    [
      "Procedura d'urgenza",
      "no"
     ],
     [
-     "Esame in commissione",
+     "Voto dell'aula",
      "todo"
     ]
    ],
    "ev": [
     [
-     "2026-05-14",
-     "Depositata alla Camera la proposta firmata da Conte, Schlein, Fratoianni e Bonelli, promossa da oltre 20 organizzazioni.",
-     0,
+     "2026-05-04",
+     "Depositata alla Camera la proposta A.C. 2916: prima firma Bonelli, con Conte, Schlein, Fratoianni, Braga, Ricciardi e Zanella.",
+     2,
      "for"
+    ],
+    [
+     "2026-05-14",
+     "Oltre 20 organizzazioni, tra cui Amnesty International, promuovono la proposta.",
+     0
+    ],
+    [
+     "2026-09-16",
+     "Inizia l'esame in commissione Esteri.",
+     2,
+     "iter"
     ],
     [
      "2026-11-03",
      "La Camera respinge la richiesta di procedura d'urgenza: 109 sì, 149 no.",
      1
+    ],
+    [
+     "2026-11-12",
+     "Concluso l'esame in commissione: il testo passa all'aula, in discussione.",
+     2
     ]
    ],
    "s": [
@@ -2737,6 +2757,11 @@
      "t": "L'Espresso — Bocciata l'urgenza per lo stop alle importazioni",
      "u": "https://lespresso.it/c/politica/2026/11/3/conte-camera-intervento-accordo-israele-stato-palestina-legge-insediamenti-importazioni-video/65702",
      "l": "B"
+    },
+    {
+     "t": "Camera dei deputati — A.C. 2916, scheda e iter",
+     "u": "https://www.camera.it/leg19/126?leg=19&idDocumento=2916",
+     "l": "A"
     }
    ],
    "tema": "Esteri",
@@ -3107,11 +3132,15 @@
     "l": "B"
    },
    "stage": "for",
-   "act": "2026-05-26",
+   "act": "2026-07-09",
    "tags": [],
    "acts": [
     [
      "Disegno di legge depositato (Lupi, Gelmini)",
+     "ok"
+    ],
+    [
+     "Proposta depositata alla Camera (A.C. 3014)",
      "ok"
     ],
     [
@@ -3125,6 +3154,11 @@
      "Risulta depositato il disegno di legge di Noi Moderati, primi firmatari Lupi e Gelmini: più poteri a Milano con legge ordinaria, non costituzionale.",
      0,
      "for"
+    ],
+    [
+     "2026-07-09",
+     "Lupi deposita alla Camera la proposta A.C. 3014 sull'autonomia amministrativa del Comune e della Città metropolitana di Milano, poi assegnata alla commissione.",
+     1
     ]
    ],
    "s": [
@@ -3132,6 +3166,11 @@
      "t": "il Giornale — Scontro Lupi-sindaco sulla legge per Milano, 26 maggio 2026",
      "u": "https://www.ilgiornale.it/news/scontro-lupi-sindaco-legge-milano-sala-tolga-i-2669722.html",
      "l": "B"
+    },
+    {
+     "t": "Camera dei deputati — A.C. 3014, scheda",
+     "u": "https://www.camera.it/leg19/126?leg=19&idDocumento=3014",
+     "l": "A"
     }
    ],
    "tema": "Pubblica amministrazione",
@@ -3775,7 +3814,7 @@
     "l": "B"
    },
    "stage": "for",
-   "act": "2026-11-25",
+   "act": "2026-11-26",
    "tags": [
     "Alla Camera c'è la legge opposta della maggioranza"
    ],
@@ -3797,6 +3836,11 @@
      "for"
     ],
     [
+     "2026-11-26",
+     "Depositata alla Camera la proposta A.C. 3201, prima firma Bonelli: divieto generale di caccia e tutela di lupo e orso.",
+     2
+    ],
+    [
      "2026-12-01",
      "Bonelli: Regioni e Province gestirebbero solo la fauna; la maggioranza apre a parchi, spiagge e visori notturni.",
      1
@@ -3812,6 +3856,11 @@
      "t": "Europa Verde — Bonelli: abolirla in tutta Italia, 1 dicembre 2026",
      "u": "https://europaverde.it/2026/12/01/caccia-bonelli-avs-abolirla-in-tutta-italia-meloni-estende-la-caccia-mentre-la-crisi-climatica-minaccia-la-biodiversita/",
      "l": "B"
+    },
+    {
+     "t": "Camera dei deputati — A.C. 3201, scheda",
+     "u": "https://www.camera.it/leg19/126?leg=19&idDocumento=3201",
+     "l": "A"
     }
    ],
    "tema": "Energia e ambiente",
