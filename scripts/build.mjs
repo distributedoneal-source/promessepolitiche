@@ -227,7 +227,7 @@ fs.mkdirSync(r('public/partiti'), { recursive: true });
 const idx = `<p class="kick">Partiti e governo</p><h1>Chi ha promesso cosa, e com'è andata</h1>
 <p class="lede">Per il governo e per i leader di ${PARTITI_DATA.length} partiti: tutte le promesse che seguiamo, con il verdetto di oggi. Il governo può attuare, l'opposizione può solo proporre: i numeri delle due corsie non si confrontano.</p>
 <div class="pgrid-p">${groups.map((g) => `<a class="pcard" href="/partiti/${g.slug}/">${g.k ? badgeHtml(g.k, true) : badgeHtml(null, true)}<b>${esc(g.n)}</b><span>${esc(g.leader)} · ${esc(g.sub)}</span>${vBar(g.vs)}<span class="pnum">${g.list.length} promess${g.list.length === 1 ? 'a' : 'e'} · ${g.vs.filter((x) => ['mant', 'parz'].includes(x.v.k)).length} mantenute</span></a>`).join('')}</div>
-${(() => { const pd = r('data/politici'); const xs = fs.existsSync(pd) ? fs.readdirSync(pd).filter((f) => f.endsWith('.json')).map((f) => JSON.parse(fs.readFileSync(path.join(pd, f), 'utf8'))) : []; if (!xs.length) return ''; return `<h2>I leader in Parlamento</h2><p>Che cosa hanno fatto alla Camera: proposte di legge a prima firma, quali sono diventate legge, cofirme e atti di controllo sul governo.</p><div class="pgrid-pol">${xs.sort((a, b) => a.nome.split(' ').at(-1).localeCompare(b.nome.split(' ').at(-1))).map((x) => { const n = x.prima_firma.length, l = x.prima_firma.filter((y) => y.stato === 'legge').length; return `<a class="pcard" href="/politico/${esc(x.slug)}/">${badgeHtml(x.partito)}<b>${esc(x.nome)}</b><span>${esc(x.ruoli[0])}</span><span class="pnum">${n} proposte a prima firma · ${l} diventat${l === 1 ? 'a' : 'e'} legge</span></a>`; }).join('')}</div>`; })()}
+${(() => { const pd = r('data/politici'); const xs = fs.existsSync(pd) ? fs.readdirSync(pd).filter((f) => f.endsWith('.json')).map((f) => JSON.parse(fs.readFileSync(path.join(pd, f), 'utf8'))) : []; if (!xs.length) return ''; return `<h2>I leader in Parlamento</h2><p>Che cosa hanno fatto in Parlamento: proposte di legge a prima firma, quali sono diventate legge, cofirme e atti di controllo. Per chi è al governo, anche le leggi che portano la sua firma.</p><div class="pgrid-pol">${xs.sort((a, b) => a.nome.split(' ').at(-1).localeCompare(b.nome.split(' ').at(-1))).map((x) => { const n = x.prima_firma.length, l = x.prima_firma.filter((y) => y.stato === 'legge').length; return `<a class="pcard" href="/politico/${esc(x.slug)}/">${badgeHtml(x.partito)}<b>${esc(x.nome)}</b><span>${esc(x.ruoli[0])}</span><span class="pnum">${x.governo ? `${x.governo.n_leggi} leggi del governo a sua firma` : `${n} proposte a prima firma · ${l} diventat${l === 1 ? 'a' : 'e'} legge`}</span></a>`; }).join('')}</div>`; })()}
 <h2>Come leggiamo i verdetti</h2>
 <ul class="vlegend-long">
 <li><span class="vchip v-mant">Mantenuta</span> In vigore e operativa, come promesso.</li>
@@ -245,7 +245,7 @@ for (const g of groups) {
 <div class="phead">${g.k ? badgeHtml(g.k, true) : badgeHtml(null, true)}<div><h1>${esc(g.n)}</h1><p class="lede">${esc(g.leader)} · ${esc(g.sub)}</p></div></div>
 <div class="figs pfigs"><div class="fig1"><b>${g.list.length}</b><span>promesse seguite</span></div><div class="fig1"><b>${mant}</b><span>mantenute, anche solo in parte</span></div><div class="fig1"><b>${g.vs.filter((x) => x.v.k === 'cam').length}</b><span>in cammino</span></div><div class="fig1"><b>${g.vs.filter((x) => ['ferma', 'mai'].includes(x.v.k)).length}</b><span>ferme o mai partite</span></div></div>
 ${vBar(g.vs)}${vLegend(g.vs)}
-${(() => { const pd = r('data/politici'); const xs = g.k && fs.existsSync(pd) ? fs.readdirSync(pd).filter((f) => f.endsWith('.json')).map((f) => JSON.parse(fs.readFileSync(path.join(pd, f), 'utf8'))).filter((y) => y.partito === g.k) : []; return xs.map((x) => `<a class="lcall" href="/politico/${esc(x.slug)}/"><b>${esc(x.nome)}: cosa ha fatto in Parlamento</b><span>Proposte di legge a prima firma, quali sono diventate legge, cofirme e atti di controllo →</span></a>`).join(''); })()}${g.k ? '' : '<a class="lcall" href="/leggi/"><b>Quante leggi ha fatto il governo Meloni</b><span>Leggi pubblicate anno per anno, chi le ha scritte, decreti e fiducie, con le fonti ufficiali →</span></a>'}
+${(() => { const pd = r('data/politici'); const xs = g.k && fs.existsSync(pd) ? fs.readdirSync(pd).filter((f) => f.endsWith('.json')).map((f) => JSON.parse(fs.readFileSync(path.join(pd, f), 'utf8'))).filter((y) => y.partito === g.k) : []; return xs.map((x) => `<a class="lcall" href="/politico/${esc(x.slug)}/"><b>${esc(x.nome)}: cosa ha fatto ${x.governo ? 'al governo e in Parlamento' : 'in Parlamento'}</b><span>${x.governo ? 'Le leggi del governo che portano la sua firma, le proposte da parlamentare e le promesse →' : 'Proposte di legge a prima firma, quali sono diventate legge, cofirme e atti di controllo →'}</span></a>`).join(''); })()}${g.k ? '' : '<a class="lcall" href="/leggi/"><b>Quante leggi ha fatto il governo Meloni</b><span>Leggi pubblicate anno per anno, chi le ha scritte, decreti e fiducie, con le fonti ufficiali →</span></a>'}
 <h2>Le promesse</h2>${rowsHtml(g.vs)}
 <p class="note-p">${!g.k ? 'Le promesse del programma di coalizione 2022 e le riforme annunciate dai singoli ministri.' : g.sub === 'Opposizione' ? "Un partito d'opposizione non può attuare da solo: per l'opposizione contano le proposte depositate e quanto arrivano lontano in Parlamento." : 'Un partito di maggioranza può portare le sue promesse in Parlamento e al governo: qui seguiamo le bandiere del suo leader, oltre al programma comune della coalizione.'} Tocca una promessa per aprire la scheda con fonti, cronologia ed effetti. Hai trovato un errore? <a href="/stampa/#contatti">Scrivici</a>.</p>`;
   fs.mkdirSync(r('public/partiti', g.slug), { recursive: true });
@@ -343,7 +343,9 @@ const POLITICI = [];
   for (const f of files) {
     const X = JSON.parse(fs.readFileSync(path.join(dir, f), 'utf8'));
     const party = PARTITI_DATA.find((p) => p.k === X.partito);
-    const proms = P.filter((p) => p.lane === 'party' && p.party === X.partito && p.who.includes(X.nome)).map((p) => ({ p, v: verdettoOggi(p) }));
+    const cognome = X.nome.split(' ').at(-1);
+    const proms = P.filter((p) => (p.lane === 'party' && p.party === X.partito && p.who.includes(X.nome)) || (p.lane === 'gov' && p.who.includes(cognome))).map((p) => ({ p, v: verdettoOggi(p) }));
+    const SEN = X.ramo === 'senato';
     const RANK = { legge: 0, approvata_un_ramo: 1, aula: 2, commissione_esame: 3, assorbita: 4, respinta: 5, ritirata: 6, commissione: 7 };
     const pf = X.prima_firma.slice().sort((a, b) => (RANK[a.stato] ?? 5) - (RANK[b.stato] ?? 5) || b.presentata.localeCompare(a.presentata));
     const nLeggi = pf.filter((b) => b.stato === 'legge').length;
@@ -351,46 +353,65 @@ const POLITICI = [];
     const src = `<a href="${esc(X.fonte.u)}" target="_blank" rel="noopener">${esc(X.fonte.t)}</a>`;
     const cofTot = X.cofirmate.totale;
     const cofBar = `<span class="ibar">${COF.map(([k, , v]) => X.cofirmate.stati[k] ? `<i class="v-${v}" style="background:var(--vc);width:${(X.cofirmate.stati[k] / cofTot * 100).toFixed(2)}%"></i>` : '').join('')}</span><ul class="ileg">${COF.map(([k, t, v]) => X.cofirmate.stati[k] ? `<li><span class="idot v-${v}" style="background:var(--vc)"></span>${esc(t)} <b>${X.cofirmate.stati[k]}</b></li>` : '').join('')}</ul>`;
-    const billLi = (b) => { const [lbl, k] = STATO[b.stato] || [b.stato, 'ann']; const pr = b.promessa && P.find((p) => p.id === b.promessa); return `<li><div class="bl"><a class="prt" href="https://www.camera.it/leg19/126?leg=19&amp;idDocumento=${esc(b.ac)}" target="_blank" rel="noopener">${esc(b.titolo)}</a><span class="prm">A.C. ${esc(b.ac)} · presentata il ${fdIt(b.presentata)}${b.nota ? ' · ' + esc(b.nota) : ''}${pr ? ` · <a href="/#p-${esc(pr.id)}">scheda della promessa</a>` : ''}</span></div><span class="vchip v-${k}">${esc(lbl)}</span></li>`; };
+    const billUrl = (b) => b.as ? `https://www.senato.it/leggi-e-documenti/disegni-di-legge/scheda-ddl?tab=datiGenerali&amp;did=${esc(b.did)}` : `https://www.camera.it/leg19/126?leg=19&amp;idDocumento=${esc(b.ac)}`;
+    const billLi = (b) => { const [lbl, k] = STATO[b.stato] || [b.stato, 'ann']; const pr = b.promessa && P.find((p) => p.id === b.promessa); return `<li><div class="bl"><a class="prt" href="${billUrl(b)}" target="_blank" rel="noopener">${esc(b.titolo)}</a><span class="prm">${b.as ? 'S. ' + esc(b.as) : 'A.C. ' + esc(b.ac)} · presentata il ${fdIt(b.presentata)}${b.nota ? ' · ' + esc(b.nota) : ''}${pr ? ` · <a href="/#p-${esc(pr.id)}">scheda della promessa</a>` : ''}</span></div><span class="vchip v-${k}">${esc(lbl)}</span></li>`; };
     const mosse = pf.filter((b) => b.stato !== 'commissione'), ferme = pf.filter((b) => b.stato === 'commissione');
-    const bills = (mosse.length ? `<ol class="prow-list bills">${mosse.map(billLi).join('')}</ol>` : '') + (ferme.length ? `<details class="ferme"${mosse.length ? '' : ' open'}><summary>${ferme.length} ${ferme.length === 1 ? 'proposta ferma' : 'proposte ferme'} in commissione, mai esaminat${ferme.length === 1 ? 'a' : 'e'}</summary><ol class="prow-list bills">${ferme.map(billLi).join('')}</ol></details>` : '');
-    const promHtml = proms.length ? `<ol class="prow-list">${proms.map(({ p, v }) => `<li><a href="/#p-${esc(p.id)}"><span class="prt">${esc(p.title)}</span><span class="prm">${esc(p.tema)} · ${esc(STAGE_NAMES[p.stage])} · ultimo atto ${fdIt(p.act)}</span></a>${vChip(v)}</li>`).join('')}</ol>` : '<p>Nessuna promessa seguita per ora.</p>';
+    const bills = !pf.length ? `<p>Nessuna proposta di legge a sua prima firma in questa legislatura${X.governo ? ': da quando è al governo, le sue iniziative passano dal Consiglio dei ministri' : ''}.</p>` : (mosse.length ? `<ol class="prow-list bills">${mosse.map(billLi).join('')}</ol>` : '') + (ferme.length ? `<details class="ferme"${mosse.length ? '' : ' open'}><summary>${ferme.length} ${ferme.length === 1 ? 'proposta ferma' : 'proposte ferme'} in commissione, mai esaminat${ferme.length === 1 ? 'a' : 'e'}</summary><ol class="prow-list bills">${ferme.map(billLi).join('')}</ol></details>` : '');
+    const promHtml = proms.length ? `<ol class="prow-list">${proms.map(({ p, v }) => `<li><a href="/#p-${esc(p.id)}"><span class="prt">${esc(p.title)}</span><span class="prm">${p.lane === 'gov' ? 'Governo · ' : ''}${esc(p.tema)} · ${esc(STAGE_NAMES[p.stage])} · ultimo atto ${fdIt(p.act)}</span></a>${vChip(v)}</li>`).join('')}</ol>` : '<p>Nessuna promessa seguita per ora.</p>';
     const parlTot = LG.pubblicate.iniziativa.parlamentare;
+    const G = X.governo;
+    let govHtml = '';
+    if (G) {
+      const gl = (x) => { const pr = x.promessa && P.find((p) => p.id === x.promessa); return `<li><div class="bl"><span class="prt">${esc(x.t)}</span>${pr ? `<span class="prm"><a href="/#p-${esc(pr.id)}">scheda della promessa</a></span>` : ''}</div><span class="vchip v-mant">${esc(x.l)}</span></li>`; };
+      const gsrc = G.fonte ? `<a href="${esc(G.fonte.u)}" target="_blank" rel="noopener">${esc(G.fonte.t)}</a>` : src;
+      govHtml = `<h2>Al governo, da ${esc(G.ruolo)}</h2>
+<p>${esc(G.intro)}</p>
+<h3>${G.leggi_extra ? 'Le principali leggi' : 'Diventati legge'}</h3>
+<ol class="prow-list bills">${G.leggi.slice(0, 6).map(gl).join('')}</ol>
+${G.leggi.length > 6 ? `<details class="ferme"><summary>Mostra ${G.leggi.length > 6 ? `le altre ${G.leggi.length - 6}` : ''}</summary><ol class="prow-list bills">${G.leggi.slice(6).map(gl).join('')}</ol></details>` : ''}
+${G.leggi_extra ? `<p>${esc(G.leggi_extra)}</p>` : ''}
+${G.in_corso ? `<h3>Ancora in corso o non arrivati</h3><ol class="prow-list bills">${G.in_corso.map((x) => `<li><div class="bl"><span class="prt">${esc(x.t)}</span>${x.d ? `<span class="prm">${esc(x.d)}</span>` : ''}</div><span class="vchip v-${esc(x.k)}">${esc(x.s)}</span></li>`).join('')}</ol>` : ''}
+${G.link ? `<a class="lcall" href="${esc(G.link[0])}"><b>${esc(G.link[1])}</b><span>Leggi pubblicate anno per anno, chi le ha scritte, decreti e fiducie →</span></a>` : ''}
+<p class="note-p">${esc(G.nota)} Fonte: ${gsrc}.</p>`;
+    }
+    const lede = G ? `Che cosa ha fatto in questa legislatura: le leggi del governo che portano la sua firma, le proposte presentate da ${SEN ? 'senatore' : X.ruoli.some((r) => /Deputata/.test(r)) ? 'deputata' : 'deputato'} e le promesse che seguiamo nella board.` : 'Che cosa ha fatto in Parlamento in questa legislatura: le proposte di legge che ha firmato per prima, dove sono arrivate, e le promesse che seguiamo nella board.';
+    const figs = G ? G.figure.map(([n, t]) => `<div class="fig1"><b>${esc(n)}</b><span>${esc(t)}</span></div>`).join('') + `<div class="fig1"><b>${pf.length}</b><span>${pf.length === 1 ? 'proposta' : 'proposte'} di legge a sua prima firma da parlamentare${nLeggi ? `, ${nLeggi} diventat${nLeggi === 1 ? 'a' : 'e'} legge` : ''}</span></div>` : `<div class="fig1"><b>${pf.length}</b><span>proposte di legge a sua prima firma</span></div>
+<div class="fig1"><b>${nLeggi}</b><span>diventat${nLeggi === 1 ? 'a' : 'e'} legge${nResp ? `, ${nResp} respint${nResp === 1 ? 'a' : 'e'}` : ''}</span></div>
+<div class="fig1"><b>${cofTot}</b><span>proposte firmate insieme ad altri ${SEN ? 'senatori' : 'deputati'}</span></div>
+<div class="fig1"><b>${X.atti_indirizzo.totale}</b><span>mozioni, interrogazioni e altri atti a sua prima firma</span></div>`;
     const body = `<p class="kick"><a href="/politico/">Politici</a> · <a href="/partiti/${esc(X.partito.toLowerCase())}/">${esc(party ? party.n : X.partito)}</a></p>
 <div class="phead pol">${badgeHtml(X.partito, true)}<div><h1>${esc(X.nome)}</h1><p class="lede">${X.ruoli.map(esc).join(' · ')}</p></div></div>
-<p class="lede">Che cosa ha fatto in Parlamento in questa legislatura: le proposte di legge che ha firmato per prima, dove sono arrivate, e le promesse che seguiamo nella board.</p>
+<p class="lede">${lede}</p>
 <div class="figs pfigs">
-<div class="fig1"><b>${pf.length}</b><span>proposte di legge a sua prima firma</span></div>
-<div class="fig1"><b>${nLeggi}</b><span>diventat${nLeggi === 1 ? 'a' : 'e'} legge${nResp ? `, ${nResp} respint${nResp === 1 ? 'a' : 'e'}` : ''}</span></div>
-<div class="fig1"><b>${cofTot}</b><span>proposte firmate insieme ad altri deputati</span></div>
-<div class="fig1"><b>${X.atti_indirizzo.totale}</b><span>mozioni, interrogazioni e altri atti a sua prima firma</span></div>
+${figs}
 </div>
-<h2>Le sue proposte di legge</h2>
-<p>Il primo firmatario si intesta la proposta e ne risponde politicamente. ${X.ruoli.includes('Maggioranza') ? 'Anche per un leader di maggioranza portarne una fino alla Gazzetta Ufficiale non è scontato' : "Per un leader d'opposizione portarne una fino alla Gazzetta Ufficiale è raro"}: in tutta la legislatura le leggi nate da proposte di deputati e senatori sono ${parlTot} su ${LG.pubblicate.totale} (<a href="/leggi/">vedi le leggi della legislatura</a>).</p>
+${govHtml}
+<h2>Le sue proposte di legge${G ? ' da parlamentare' : ''}</h2>
+${pf.length ? `<p>Il primo firmatario si intesta la proposta e ne risponde politicamente. ${X.ruoli.includes('Maggioranza') ? 'Anche per un leader di maggioranza portarne una fino alla Gazzetta Ufficiale non è scontato' : "Per un leader d'opposizione portarne una fino alla Gazzetta Ufficiale è raro"}: in tutta la legislatura le leggi nate da proposte di deputati e senatori sono ${parlTot} su ${LG.pubblicate.totale} (<a href="/leggi/">vedi le leggi della legislatura</a>).</p>` : ''}
 ${bills}
 <h2>Le promesse che seguiamo</h2>
 ${promHtml}
-<h2>Le proposte firmate con altri</h2>
-<p>Le ${cofTot} proposte di colleghi che ha sottoscritto, e a che punto sono.${X.cofirmate.leggi.length ? ` ${X.cofirmate.leggi.length === 1 ? 'Quella diventata legge' : 'Quelle diventate legge'}: ${X.cofirmate.leggi.map(esc).join('; ')}.` : ''}</p>
-${cofBar}
-<h2>Controllo sul governo</h2>
-<p>Gli atti con cui un deputato chiede conto al governo o impegna la Camera su un tema, a sua prima firma:</p>
-<ul class="ileg tipi">${X.atti_indirizzo.tipi.map(([t, n]) => `<li>${esc(t)} <b>${n}</b></li>`).join('')}</ul>
+${cofTot ? `<h2>Le proposte firmate con altri</h2>
+<p>${cofTot === 1 ? 'L\'unica proposta di un collega che ha sottoscritto, e a che punto è.' : `Le ${cofTot} proposte di colleghi che ha sottoscritto, e a che punto sono.`}${X.cofirmate.leggi.length ? ` ${X.cofirmate.leggi.length === 1 ? 'Quella diventata legge' : 'Quelle diventate legge'}: ${X.cofirmate.leggi.map(esc).join('; ')}.` : ''}</p>
+${cofBar}` : ''}
+${X.atti_indirizzo.totale ? `<h2>Controllo sul governo</h2>
+<p>Gli atti con cui un ${SEN ? 'senatore' : 'deputato'} chiede conto al governo o impegna ${SEN ? 'il Senato' : 'la Camera'} su un tema, a sua prima firma:</p>
+<ul class="ileg tipi">${X.atti_indirizzo.tipi.map(([t, n]) => `<li>${esc(t)} <b>${n}</b></li>`).join('')}</ul>` : ''}
 <p class="note-p">${X.nota_extra ? esc(X.nota_extra) + ' ' : ''}Fonte: ${src}. Dati al ${fdIt(X.dati_al)}. Le proposte "assorbite" sono confluite in un testo unificato con altre: non sono state respinte. Hai trovato un errore? <a href="/stampa/#contatti">Scrivici</a>.</p>`;
     fs.mkdirSync(r('public/politico', X.slug), { recursive: true });
-    fs.writeFileSync(r('public/politico', X.slug, 'index.html'), shell(`/politico/${X.slug}/`, `${X.nome}: cosa ha fatto in Parlamento`, `${X.nome}: ${pf.length} proposte di legge a prima firma, ${nLeggi} diventate legge, ${cofTot} cofirmate e ${proms.length} promesse seguite, con le fonti ufficiali della Camera.`, body, 'pg-politico', false));
-    POLITICI.push({ slug: X.slug, nome: X.nome, partito: X.partito, ruolo: X.ruoli[0], area: party ? party.area : '', pf: pf.length, leggi: nLeggi, cof: cofTot, atti: X.atti_indirizzo.totale, proms: proms.length, al: X.dati_al });
+    fs.writeFileSync(r('public/politico', X.slug, 'index.html'), shell(`/politico/${X.slug}/`, `${X.nome}: cosa ha fatto ${G ? 'al governo e in Parlamento' : 'in Parlamento'}`, G ? `${X.nome}: ${G.figure[0][0]} ${G.figure[0][1]}, ${pf.length} proposte da parlamentare e ${proms.length} promesse seguite, con le fonti ufficiali.` : `${X.nome}: ${pf.length} proposte di legge a prima firma, ${nLeggi} diventate legge, ${cofTot} cofirmate e ${proms.length} promesse seguite, con le fonti ufficiali ${SEN ? 'del Senato' : 'della Camera'}.`, body, 'pg-politico', false));
+    POLITICI.push({ slug: X.slug, nome: X.nome, partito: X.partito, ruolo: X.ruoli[0], area: party ? party.area : '', pf: pf.length, leggi: nLeggi, cof: cofTot, atti: X.atti_indirizzo.totale, proms: proms.length, al: X.dati_al, gov: G ? G.n_leggi : null, ramo: SEN ? 'Senato' : 'Camera' });
   }
 }
 // 3i. indice dei politici: /politico/
 if (POLITICI.length) {
   const cognome = (n) => n.split(' ').at(-1);
   const fatti = new Set(POLITICI.map((x) => x.nome));
-  const card = (x) => `<a class="pcard polc" href="/politico/${esc(x.slug)}/" data-q="${esc((x.nome + ' ' + x.partito + ' ' + (PARTITI_DATA.find((y) => y.k === x.partito) || {}).n).toLowerCase())}">${badgeHtml(x.partito)}<b>${esc(x.nome)}</b><span>${esc(x.ruolo)}</span><dl class="polnum"><div><dt>Proposte a prima firma</dt><dd>${x.pf}</dd></div><div><dt>Diventate legge</dt><dd>${x.leggi}</dd></div><div><dt>Cofirmate</dt><dd>${x.cof}</dd></div><div><dt>Promesse seguite</dt><dd>${x.proms}</dd></div></dl></a>`;
+  const card = (x) => `<a class="pcard polc" href="/politico/${esc(x.slug)}/" data-q="${esc((x.nome + ' ' + x.partito + ' ' + (PARTITI_DATA.find((y) => y.k === x.partito) || {}).n).toLowerCase())}">${badgeHtml(x.partito)}<b>${esc(x.nome)}</b><span>${esc(x.ruolo)}</span><dl class="polnum"><div><dt>Proposte a prima firma</dt><dd>${x.pf}</dd></div><div><dt>Diventate legge</dt><dd>${x.leggi}</dd></div>${x.gov ? `<div><dt>Leggi del governo a sua firma</dt><dd>${x.gov}</dd></div>` : `<div><dt>Cofirmate</dt><dd>${x.cof}</dd></div>`}<div><dt>Promesse seguite</dt><dd>${x.proms}</dd></div></dl></a>`;
   const area = (a, t) => { const xs = POLITICI.filter((x) => x.area === a).sort((p, q) => cognome(p.nome).localeCompare(cognome(q.nome))); return xs.length ? `<h2>${t}</h2><div class="pgrid-pol">${xs.map(card).join('')}</div>` : ''; };
   const prossimi = PARTITI_DATA.flatMap((y) => y.leader.split(' e ').map((n) => ({ n: n.trim(), y }))).filter((z) => !fatti.has(z.n));
   const body = `<p class="kick">Politici</p><h1>Cosa hanno fatto, politico per politico</h1>
-<p class="lede">Una scheda per ogni leader: le proposte di legge firmate per primo e dove sono arrivate, quelle sottoscritte con altri, gli atti di controllo sul governo e le promesse che seguiamo nella board. Dati ufficiali della Camera.</p>
+<p class="lede">Una scheda per ogni leader: le proposte di legge firmate per primo e dove sono arrivate, quelle sottoscritte con altri, gli atti di controllo sul governo e le promesse che seguiamo nella board. Per chi è al governo, anche le leggi che portano la sua firma. Dati ufficiali di Camera e Senato.</p>
 <label class="polfind"><span>Cerca un politico o un partito</span><input type="search" id="polq" placeholder="Es. Conte, PD, Lega" autocomplete="off"></label>
 ${area('maggioranza', 'Maggioranza')}${area('opposizione', 'Opposizione')}
 <p class="polnone" id="polnone" hidden>Nessun politico trovato. Prova con il cognome o la sigla del partito.</p>
