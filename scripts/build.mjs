@@ -131,7 +131,7 @@ ${items}
 fs.writeFileSync(r('public/sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 <url><loc>${xml(SITE + '/')}</loc><lastmod>${data.updated}</lastmod></url>
-${[...fs.readdirSync(r('data/politici')).filter((f) => f.endsWith('.json')).map((f) => 'politico/' + f.replace(/\.json$/, '')), 'leggi', 'partiti', ...['governo', ...JSON.parse(fs.readFileSync(r('data/partiti.json'), 'utf8')).partiti.map((x) => x.k.toLowerCase())].map((x) => 'partiti/' + x), 'guida', 'quiz', 'stampa', 'politici', 'organizzazioni', 'manifesto', 'correzioni', 'newsletter'].map((x) => `<url><loc>${xml(`${SITE}/${x}/`)}</loc></url>`).join('\n')}
+${[...fs.readdirSync(r('data/politici')).filter((f) => f.endsWith('.json')).map((f) => 'politico/' + f.replace(/\.json$/, '')), 'politico', 'leggi', 'partiti', ...['governo', ...JSON.parse(fs.readFileSync(r('data/partiti.json'), 'utf8')).partiti.map((x) => x.k.toLowerCase())].map((x) => 'partiti/' + x), 'guida', 'quiz', 'stampa', 'politici', 'organizzazioni', 'manifesto', 'correzioni', 'newsletter'].map((x) => `<url><loc>${xml(`${SITE}/${x}/`)}</loc></url>`).join('\n')}
 ${P.map((p) => `<url><loc>${xml(`${SITE}/p/${p.id}/`)}</loc><lastmod>${p.ev.at(-1)[0].length === 10 ? p.ev.at(-1)[0] : p.ev.at(-1)[0] + '-01'}</lastmod></url>`).join('\n')}
 </urlset>`);
 fs.writeFileSync(r('public/robots.txt'), `User-agent: *\nAllow: /\nDisallow: /api/\nDisallow: /embed/\nSitemap: ${SITE}/sitemap.xml\n`);
@@ -163,7 +163,7 @@ const PAGES = [
 const CORR = JSON.parse(fs.readFileSync(r('data/correzioni.json'), 'utf8')).sort((a, b) => b.data.localeCompare(a.data));
 for (const c of CORR) if (!P.some((p) => p.id === c.promessa)) { console.error('Correzione su una promessa inesistente: ' + c.promessa); process.exit(1); }
 const corrHtml = CORR.length ? '<ol class="corr">' + CORR.map((c) => { const p = P.find((x) => x.id === c.promessa); return `<li><time>${fdIt(c.data)}</time><div><b>${esc(c.tipo)}</b> · <a href="/#p-${esc(p.id)}">${esc(p.title)}</a><p>${esc(c.testo)}</p></div></li>`; }).join('') + '</ol>' : '<p class="empty">Nessuna correzione finora.</p>';
-const footerLinks = `<nav class="fnav" aria-label="Altre pagine"><a href="/">Board</a><a href="/partiti/">Partiti e governo</a><a href="/leggi/">Le leggi della legislatura</a><a href="/guida/">Come nasce una legge</a><a href="/quiz/">Quiz</a><a href="/stampa/">Stampa e dati aperti</a><a href="/politici/">Per politici e uffici stampa</a><a href="/organizzazioni/">Per redazioni, scuole e organizzazioni</a><a href="/newsletter/">Newsletter</a><a href="/manifesto/">Manifesto</a><a href="/correzioni/">Correzioni</a><a href="/privacy/">Privacy</a><a href="/feed.xml">Feed RSS</a></nav>`;
+const footerLinks = `<nav class="fnav" aria-label="Altre pagine"><a href="/">Board</a><a href="/partiti/">Partiti e governo</a><a href="/politico/">I politici</a><a href="/leggi/">Le leggi della legislatura</a><a href="/guida/">Come nasce una legge</a><a href="/quiz/">Quiz</a><a href="/stampa/">Stampa e dati aperti</a><a href="/politici/">Per politici e uffici stampa</a><a href="/organizzazioni/">Per redazioni, scuole e organizzazioni</a><a href="/newsletter/">Newsletter</a><a href="/manifesto/">Manifesto</a><a href="/correzioni/">Correzioni</a><a href="/privacy/">Privacy</a><a href="/feed.xml">Feed RSS</a></nav>`;
 const brand = `<a class="brand" href="/"><svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><rect x="1" y="1" width="26" height="26" rx="6" fill="none" stroke="currentColor" stroke-width="2"/><path d="M6 15h4l3 4 7-10" fill="none" stroke="#ff2e7e" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Promesse Politiche</a>`;
 const fill = (html) => html
   .replace(/\{\{N\}\}/g, String(P.length))
@@ -187,7 +187,7 @@ for (const [slug, label] of PAGES) {
 <link rel="stylesheet" href="/style.css"><script src="/pages.js" defer></script></head>
 <body class="pg pg-${slug}">
 <header class="band top wrap">${brand}<span class="beta">Beta · dati al ${fdIt(data.updated)}</span>
-<nav aria-label="Sezioni"><a href="/#board">Board</a><a href="/#novita">Novità</a><a href="/partiti/">Partiti</a><a href="/leggi/">Leggi</a><a href="/#proposte">Proposte</a>${PAGES.slice(0, 2).map(([s, l]) => `<a href="/${s}/"${s === slug ? ' aria-current="page"' : ''}>${l}</a>`).join('')}</nav></header>
+<nav aria-label="Sezioni"><a href="/#board">Board</a><a href="/#novita">Novità</a><a href="/partiti/">Partiti</a><a href="/politico/">Politici</a><a href="/leggi/">Leggi</a><a href="/#proposte">Proposte</a>${PAGES.slice(0, 2).map(([s, l]) => `<a href="/${s}/"${s === slug ? ' aria-current="page"' : ''}>${l}</a>`).join('')}</nav></header>
 <main class="band wrap prose">
 ${body}
 </main>
@@ -205,7 +205,7 @@ const shell = (path, title, description, body, cls, current) => `<!DOCTYPE html>
 <link rel="stylesheet" href="/style.css"><script src="/pages.js" defer></script></head>
 <body class="pg ${cls}">
 <header class="band top wrap">${brand}<span class="beta">Beta · dati al ${fdIt(data.updated)}</span>
-<nav aria-label="Sezioni"><a href="/#board">Board</a><a href="/#novita">Novità</a><a href="/partiti/"${current ? ' aria-current="page"' : ''}>Partiti</a><a href="/leggi/"${cls === 'pg-leggi' ? ' aria-current="page"' : ''}>Leggi</a><a href="/#proposte">Proposte</a><a href="/guida/">Guida</a><a href="/quiz/">Quiz</a></nav></header>
+<nav aria-label="Sezioni"><a href="/#board">Board</a><a href="/#novita">Novità</a><a href="/partiti/"${current ? ' aria-current="page"' : ''}>Partiti</a><a href="/politico/"${path.startsWith('/politico/') ? ' aria-current="page"' : ''}>Politici</a><a href="/leggi/"${cls === 'pg-leggi' ? ' aria-current="page"' : ''}>Leggi</a><a href="/#proposte">Proposte</a><a href="/guida/">Guida</a><a href="/quiz/">Quiz</a></nav></header>
 <main class="band wrap prose wide">
 ${body}
 </main>
@@ -356,7 +356,7 @@ const POLITICI = [];
     const bills = (mosse.length ? `<ol class="prow-list bills">${mosse.map(billLi).join('')}</ol>` : '') + (ferme.length ? `<details class="ferme"${mosse.length ? '' : ' open'}><summary>${ferme.length} ${ferme.length === 1 ? 'proposta ferma' : 'proposte ferme'} in commissione, mai esaminat${ferme.length === 1 ? 'a' : 'e'}</summary><ol class="prow-list bills">${ferme.map(billLi).join('')}</ol></details>` : '');
     const promHtml = proms.length ? `<ol class="prow-list">${proms.map(({ p, v }) => `<li><a href="/#p-${esc(p.id)}"><span class="prt">${esc(p.title)}</span><span class="prm">${esc(p.tema)} · ${esc(STAGE_NAMES[p.stage])} · ultimo atto ${fdIt(p.act)}</span></a>${vChip(v)}</li>`).join('')}</ol>` : '<p>Nessuna promessa seguita per ora.</p>';
     const parlTot = LG.pubblicate.iniziativa.parlamentare;
-    const body = `<p class="kick"><a href="/partiti/${esc(X.partito.toLowerCase())}/">${esc(party ? party.n : X.partito)}</a> · Scheda del politico</p>
+    const body = `<p class="kick"><a href="/politico/">Politici</a> · <a href="/partiti/${esc(X.partito.toLowerCase())}/">${esc(party ? party.n : X.partito)}</a></p>
 <div class="phead pol">${badgeHtml(X.partito, true)}<div><h1>${esc(X.nome)}</h1><p class="lede">${X.ruoli.map(esc).join(' · ')}</p></div></div>
 <p class="lede">Che cosa ha fatto in Parlamento in questa legislatura: le proposte di legge che ha firmato per prima, dove sono arrivate, e le promesse che seguiamo nella board.</p>
 <div class="figs pfigs">
@@ -379,8 +379,24 @@ ${cofBar}
 <p class="note-p">${X.nota_extra ? esc(X.nota_extra) + ' ' : ''}Fonte: ${src}. Dati al ${fdIt(X.dati_al)}. Le proposte "assorbite" sono confluite in un testo unificato con altre: non sono state respinte. Hai trovato un errore? <a href="/stampa/#contatti">Scrivici</a>.</p>`;
     fs.mkdirSync(r('public/politico', X.slug), { recursive: true });
     fs.writeFileSync(r('public/politico', X.slug, 'index.html'), shell(`/politico/${X.slug}/`, `${X.nome}: cosa ha fatto in Parlamento`, `${X.nome}: ${pf.length} proposte di legge a prima firma, ${nLeggi} diventate legge, ${cofTot} cofirmate e ${proms.length} promesse seguite, con le fonti ufficiali della Camera.`, body, 'pg-politico', false));
-    POLITICI.push({ slug: X.slug, nome: X.nome, partito: X.partito });
+    POLITICI.push({ slug: X.slug, nome: X.nome, partito: X.partito, ruolo: X.ruoli[0], area: party ? party.area : '', pf: pf.length, leggi: nLeggi, cof: cofTot, atti: X.atti_indirizzo.totale, proms: proms.length, al: X.dati_al });
   }
+}
+// 3i. indice dei politici: /politico/
+if (POLITICI.length) {
+  const cognome = (n) => n.split(' ').at(-1);
+  const fatti = new Set(POLITICI.map((x) => x.nome));
+  const card = (x) => `<a class="pcard polc" href="/politico/${esc(x.slug)}/" data-q="${esc((x.nome + ' ' + x.partito + ' ' + (PARTITI_DATA.find((y) => y.k === x.partito) || {}).n).toLowerCase())}">${badgeHtml(x.partito)}<b>${esc(x.nome)}</b><span>${esc(x.ruolo)}</span><dl class="polnum"><div><dt>Proposte a prima firma</dt><dd>${x.pf}</dd></div><div><dt>Diventate legge</dt><dd>${x.leggi}</dd></div><div><dt>Cofirmate</dt><dd>${x.cof}</dd></div><div><dt>Promesse seguite</dt><dd>${x.proms}</dd></div></dl></a>`;
+  const area = (a, t) => { const xs = POLITICI.filter((x) => x.area === a).sort((p, q) => cognome(p.nome).localeCompare(cognome(q.nome))); return xs.length ? `<h2>${t}</h2><div class="pgrid-pol">${xs.map(card).join('')}</div>` : ''; };
+  const prossimi = PARTITI_DATA.flatMap((y) => y.leader.split(' e ').map((n) => ({ n: n.trim(), y }))).filter((z) => !fatti.has(z.n));
+  const body = `<p class="kick">Politici</p><h1>Cosa hanno fatto, politico per politico</h1>
+<p class="lede">Una scheda per ogni leader: le proposte di legge firmate per primo e dove sono arrivate, quelle sottoscritte con altri, gli atti di controllo sul governo e le promesse che seguiamo nella board. Dati ufficiali della Camera.</p>
+<label class="polfind"><span>Cerca un politico o un partito</span><input type="search" id="polq" placeholder="Es. Conte, PD, Lega" autocomplete="off"></label>
+${area('maggioranza', 'Maggioranza')}${area('opposizione', 'Opposizione')}
+<p class="polnone" id="polnone" hidden>Nessun politico trovato. Prova con il cognome o la sigla del partito.</p>
+${prossimi.length ? `<h2>Schede in preparazione</h2><ul class="polnext">${prossimi.map((z) => `<li>${badgeHtml(z.y.k)}<span>${esc(z.n)}</span><a href="/partiti/${esc(z.y.k.toLowerCase())}/">promesse del partito →</a></li>`).join('')}</ul><p class="note-p">Per i senatori servono i dati del Senato, che vanno verificati proposta per proposta; per chi è al governo contiamo anche gli atti dei ministeri. Il bilancio complessivo del governo Meloni è già nella pagina <a href="/leggi/">Le leggi della legislatura</a>.</p>` : ''}
+<script>(()=>{const q=document.getElementById('polq'),cs=[...document.querySelectorAll('.polc')],none=document.getElementById('polnone');q.addEventListener('input',()=>{const v=q.value.trim().toLowerCase();let n=0;cs.forEach(c=>{const ok=!v||c.dataset.q.includes(v);c.hidden=!ok;if(ok)n++;});document.querySelectorAll('.pg-politici-idx h2').forEach(h=>{const g=h.nextElementSibling;if(g&&g.classList.contains('pgrid-pol'))h.hidden=g.hidden=![...g.children].some(c=>!c.hidden);});none.hidden=n>0;});})();</script>`;
+  fs.writeFileSync(r('public/politico/index.html'), shell('/politico/', 'I politici: cosa hanno fatto in Parlamento', `Le schede di ${POLITICI.length} leader politici: proposte di legge a prima firma, quante sono diventate legge, cofirme, atti di controllo e promesse seguite.`, body, 'pg-politici-idx', false));
 }
 fs.writeFileSync(r('public/footer-links.html'), footerLinks);
 
