@@ -2602,7 +2602,7 @@
     "l": "B"
    },
    "stage": "app",
-   "act": "2026-11-04",
+   "act": "2026-11-24",
    "tags": [
     "Approvata con voto bipartisan"
    ],
@@ -2642,6 +2642,11 @@
      "Il Senato approva all'unanimità: 123 sì. Il governo ha due anni per i decreti.",
      2,
      "app"
+    ],
+    [
+     "2026-11-24",
+     "Pubblicata in Gazzetta Ufficiale: legge 6 novembre 2026, n. 214.",
+     3
     ]
    ],
    "s": [
@@ -2659,6 +2664,11 @@
      "t": "Quotidiano Nazionale — Cinema, ok del Senato alla riforma",
      "u": "https://www.quotidiano.net/politica/cinema-ok-del-senato-alla-riforma-voluta-da-schlein-trasparenza-sui-fondi-e-welfare-2-anni-al-governo-per-i-decreti-a4b6d589",
      "l": "B"
+    },
+    {
+     "t": "Camera dei deputati — Elly Schlein, proposte di legge e stato (A.C. 2360: legge 214/2026)",
+     "u": "https://www.camera.it/deputati/elenco/19-308930?tab=attivita_svolta",
+     "l": "A"
     }
    ],
    "imp": {
