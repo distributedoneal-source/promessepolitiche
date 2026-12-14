@@ -1,0 +1,223 @@
+{
+  "slug": "maurizio-lupi",
+  "nome": "Maurizio Lupi",
+  "partito": "NM",
+  "ruoli": [
+    "Presidente di Noi Moderati",
+    "Deputato, XIX legislatura",
+    "Maggioranza"
+  ],
+  "dati_al": "2026-12-14",
+  "camera_id": "300447",
+  "fonte": {
+    "t": "Camera dei deputati — Maurizio Lupi, attività svolta come deputato (aggiornata al 14/12/2026)",
+    "u": "https://www.camera.it/deputati/elenco/19-300447?tab=attivita_svolta",
+    "l": "A"
+  },
+  "prima_firma": [
+    {
+      "ac": "418",
+      "titolo": "Competenze non cognitive e trasversali a scuola contro la dispersione scolastica",
+      "presentata": "2022-10-20",
+      "stato": "legge",
+      "nota": "Legge 19 febbraio 2025, n. 22, dopo un passaggio tra Camera e Senato"
+    },
+    {
+      "ac": "2097",
+      "titolo": "Festa nazionale di San Francesco d'Assisi",
+      "presentata": "2024-10-17",
+      "stato": "legge",
+      "nota": "Legge 8 ottobre 2025, n. 151"
+    },
+    {
+      "ac": "2374",
+      "titolo": "Art bonus: credito d'imposta esteso (modifiche al decreto-legge 83/2014)",
+      "presentata": "2025-05-02",
+      "stato": "commissione_esame",
+      "nota": "In esame in commissione"
+    },
+    {
+      "ac": "1034",
+      "titolo": "Istituzione dello psicologo di base",
+      "presentata": "2023-03-23",
+      "stato": "commissione_esame",
+      "nota": "In esame in commissione"
+    },
+    {
+      "ac": "1742",
+      "titolo": "Strategia nazionale per il nucleare di nuova generazione",
+      "presentata": "2024-02-26",
+      "stato": "assorbita",
+      "nota": "Confluita in un altro testo"
+    },
+    {
+      "ac": "1026",
+      "titolo": "Perseguibilità della maternità surrogata commessa all'estero",
+      "presentata": "2023-03-21",
+      "stato": "assorbita",
+      "nota": "Confluita in un altro testo"
+    },
+    {
+      "ac": "2451",
+      "titolo": "Iniziativa del referendum abrogativo (modifica dell'articolo 75 della Costituzione)",
+      "presentata": "2025-06-12",
+      "stato": "ritirata",
+      "nota": "Ritirata"
+    },
+    {
+      "ac": "3132",
+      "titolo": "Tutela della voce, dell'identità vocale e del marchio vocale",
+      "presentata": "2026-10-07",
+      "stato": "commissione",
+      "nota": "Non ancora assegnata alla commissione"
+    },
+    {
+      "ac": "3014",
+      "titolo": "Più autonomia amministrativa al Comune e alla Città metropolitana di Milano",
+      "presentata": "2026-07-09",
+      "stato": "commissione",
+      "nota": "Assegnata alla commissione, esame mai iniziato",
+      "promessa": "nm-legge-milano"
+    },
+    {
+      "ac": "3015",
+      "titolo": "Comunità educante: attività extrascolastiche e partecipazione civica dei giovani",
+      "presentata": "2026-07-09",
+      "stato": "commissione",
+      "nota": "Non ancora assegnata alla commissione"
+    },
+    {
+      "ac": "2766",
+      "titolo": "Riepilogo per il paziente della natura e dei costi delle prestazioni sanitarie",
+      "presentata": "2026-01-16",
+      "stato": "commissione",
+      "nota": "Assegnata alla commissione, esame mai iniziato"
+    },
+    {
+      "ac": "2243",
+      "titolo": "Capacità giuridica e assenza di fine di lucro delle università",
+      "presentata": "2025-02-13",
+      "stato": "commissione",
+      "nota": "Assegnata alla commissione, esame mai iniziato"
+    },
+    {
+      "ac": "2161",
+      "titolo": "Supporto psicologico nelle scuole di ogni ordine e grado",
+      "presentata": "2024-12-04",
+      "stato": "commissione",
+      "nota": "Assegnata alla commissione, esame mai iniziato"
+    },
+    {
+      "ac": "1448",
+      "titolo": "Un'applicazione per dispositivi mobili e un servizio di assistenza dedicato",
+      "presentata": "2023-10-03",
+      "stato": "commissione",
+      "nota": "Non ancora assegnata alla commissione"
+    },
+    {
+      "ac": "1192",
+      "titolo": "Presìdi sanitari nelle scuole, anche paritarie",
+      "presentata": "2023-05-31",
+      "stato": "commissione",
+      "nota": "Assegnata alla commissione, esame mai iniziato"
+    },
+    {
+      "ac": "414",
+      "titolo": "Iniziativa economica privata e prelievo fiscale (modifiche agli articoli 41, 45, 47 e 53 della Costituzione)",
+      "presentata": "2022-10-20",
+      "stato": "commissione",
+      "nota": "Assegnata alla commissione, esame mai iniziato"
+    },
+    {
+      "ac": "415",
+      "titolo": "Commissione d'inchiesta sulla sicurezza e il degrado delle città e delle periferie",
+      "presentata": "2022-10-20",
+      "stato": "commissione",
+      "nota": "Assegnata alla commissione, esame mai iniziato"
+    },
+    {
+      "ac": "416",
+      "titolo": "Misure per il sostegno della famiglia",
+      "presentata": "2022-10-20",
+      "stato": "commissione",
+      "nota": "Non ancora assegnata alla commissione"
+    },
+    {
+      "ac": "417",
+      "titolo": "Accordi sui debiti insoluti verso banche e intermediari finanziari",
+      "presentata": "2022-10-20",
+      "stato": "commissione",
+      "nota": "Non ancora assegnata alla commissione"
+    },
+    {
+      "ac": "419",
+      "titolo": "Modifiche al codice dei beni culturali e del paesaggio",
+      "presentata": "2022-10-20",
+      "stato": "commissione",
+      "nota": "Assegnata alla commissione, esame mai iniziato"
+    },
+    {
+      "ac": "420",
+      "titolo": "Collegamento stabile viario e ferroviario tra la Sicilia e il continente",
+      "presentata": "2022-10-20",
+      "stato": "commissione",
+      "nota": "Assegnata alla commissione, esame mai iniziato"
+    },
+    {
+      "ac": "421",
+      "titolo": "Lavoro accessorio, intermittente e a orario ridotto (modifiche al decreto legislativo 81/2015)",
+      "presentata": "2022-10-20",
+      "stato": "commissione",
+      "nota": "Assegnata alla commissione, esame mai iniziato"
+    }
+  ],
+  "cofirmate": {
+    "totale": 18,
+    "stati": {
+      "legge": 3,
+      "approvata_un_ramo": 2,
+      "commissione_esame": 1,
+      "commissione_assegnata": 8,
+      "assorbita": 2,
+      "ritirata": 2
+    },
+    "leggi": [
+      "Legge 9 ottobre 2026, n. 180 (A.C. 2822, prima firma Bignami: la nuova legge elettorale)",
+      "Legge 3 ottobre 2025, n. 150 (A.C. 1049, prima firma Semenzato)",
+      "Legge 7 dicembre 2023, n. 193 (A.C. 744, prima firma Bicchielli)"
+    ]
+  },
+  "atti_indirizzo": {
+    "totale": 221,
+    "tipi": [
+      [
+        "Mozioni",
+        8
+      ],
+      [
+        "Interpellanze",
+        13
+      ],
+      [
+        "Interrogazioni a risposta orale",
+        172
+      ],
+      [
+        "Interrogazioni a risposta scritta",
+        9
+      ],
+      [
+        "Interrogazioni a risposta in commissione",
+        2
+      ],
+      [
+        "Risoluzioni in Assemblea",
+        1
+      ],
+      [
+        "Ordini del giorno in Assemblea",
+        16
+      ]
+    ]
+  }
+}

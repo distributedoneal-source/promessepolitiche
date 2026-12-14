@@ -1,0 +1,114 @@
+{
+  "slug": "giuseppe-conte",
+  "nome": "Giuseppe Conte",
+  "partito": "M5S",
+  "ruoli": [
+    "Presidente del Movimento 5 Stelle",
+    "Deputato, XIX legislatura",
+    "Opposizione"
+  ],
+  "dati_al": "2026-12-14",
+  "camera_id": "307926",
+  "fonte": {
+    "t": "Camera dei deputati — Giuseppe Conte, attività svolta come deputato (aggiornata al 14/12/2026)",
+    "u": "https://www.camera.it/deputati/elenco/19-307926?tab=attivita_svolta",
+    "l": "A"
+  },
+  "nota_extra": "La proposta unitaria delle opposizioni sul salario minimo (A.C. 1275, prima firma Conte) non compare nell'elenco della Camera perché i firmatari hanno ritirato la firma dopo che la maggioranza l'ha trasformata in una delega al governo, poi diventata la legge 144/2025. La contiamo comunque tra le sue proposte.",
+  "prima_firma": [
+    {
+      "ac": "1275",
+      "titolo": "Salario minimo: la proposta unitaria delle opposizioni",
+      "presentata": "2023-07-04",
+      "stato": "ritirata",
+      "nota": "La maggioranza l'ha riscritta come delega al governo (legge 144/2025, senza soglia di 9 euro); i firmatari hanno ritirato la firma",
+      "promessa": "salario-minimo"
+    },
+    {
+      "ac": "3065",
+      "titolo": "Istituzione del Fondo di sviluppo per l'economia, le infrastrutture e l'innovazione",
+      "presentata": "2026-08-03",
+      "stato": "commissione",
+      "nota": "Non ancora assegnata alla commissione"
+    },
+    {
+      "ac": "1864",
+      "titolo": "Incompatibilità e incandidabilità di deputati, senatori e membri del governo al Parlamento europeo",
+      "presentata": "2024-05-13",
+      "stato": "commissione",
+      "nota": "Non ancora assegnata alla commissione"
+    },
+    {
+      "ac": "1000",
+      "titolo": "Riduzione sperimentale dell'orario di lavoro tramite la contrattazione collettiva",
+      "presentata": "2023-03-15",
+      "stato": "assorbita",
+      "nota": "Confluita nel testo unitario sulla riduzione dell'orario (A.C. 2067), poi soppresso in aula",
+      "promessa": "settimana-corta"
+    },
+    {
+      "ac": "306",
+      "titolo": "Salario minimo e rappresentanza delle parti sociali nella contrattazione collettiva",
+      "presentata": "2022-10-13",
+      "stato": "assorbita",
+      "nota": "Confluita nel testo sul salario minimo"
+    },
+    {
+      "ac": "307",
+      "titolo": "Riconoscimento e sostegno dei caregiver familiari",
+      "presentata": "2022-10-13",
+      "stato": "assorbita",
+      "nota": "Confluita in un altro testo"
+    },
+    {
+      "ac": "305",
+      "titolo": "Detrazione più alta per i redditi da pensione",
+      "presentata": "2022-10-13",
+      "stato": "commissione",
+      "nota": "Assegnata alla commissione, esame mai iniziato"
+    }
+  ],
+  "cofirmate": {
+    "totale": 18,
+    "stati": {
+      "legge": 1,
+      "aula": 3,
+      "commissione_esame": 2,
+      "commissione_assegnata": 9,
+      "assorbita": 1,
+      "respinta": 2
+    },
+    "leggi": [
+      "Legge 2 marzo 2023, n. 22 (A.C. 303, prima firma Cafiero De Raho)"
+    ]
+  },
+  "atti_indirizzo": {
+    "totale": 22,
+    "tipi": [
+      [
+        "Mozioni",
+        7
+      ],
+      [
+        "Interpellanze",
+        1
+      ],
+      [
+        "Interrogazioni a risposta orale",
+        3
+      ],
+      [
+        "Interrogazioni a risposta scritta",
+        2
+      ],
+      [
+        "Risoluzioni in commissione",
+        1
+      ],
+      [
+        "Ordini del giorno in Assemblea",
+        8
+      ]
+    ]
+  }
+}

@@ -1,0 +1,148 @@
+{
+  "slug": "nicola-fratoianni",
+  "nome": "Nicola Fratoianni",
+  "partito": "AVS",
+  "ruoli": [
+    "Segretario di Sinistra Italiana, co-leader di AVS",
+    "Deputato, XIX legislatura",
+    "Opposizione"
+  ],
+  "dati_al": "2026-12-14",
+  "camera_id": "305880",
+  "fonte": {
+    "t": "Camera dei deputati — Nicola Fratoianni, attività svolta come deputato (aggiornata al 14/12/2026)",
+    "u": "https://www.camera.it/deputati/elenco/19-305880?tab=attivita_svolta",
+    "l": "A"
+  },
+  "prima_firma": [
+    {
+      "ac": "2067",
+      "titolo": "Contratti per la riduzione dell'orario di lavoro",
+      "presentata": "2024-10-01",
+      "stato": "respinta",
+      "nota": "Testo unitario delle opposizioni sulla settimana corta: la maggioranza l'ha soppresso in aula per mancanza di coperture",
+      "promessa": "settimana-corta"
+    },
+    {
+      "ac": "146",
+      "titolo": "Abolizione del numero chiuso all'università",
+      "presentata": "2022-10-13",
+      "stato": "ritirata",
+      "nota": "Ritirata"
+    },
+    {
+      "ac": "141",
+      "titolo": "Salario minimo legale",
+      "presentata": "2022-10-13",
+      "stato": "assorbita",
+      "nota": "Confluita nel testo sul salario minimo"
+    },
+    {
+      "ac": "142",
+      "titolo": "Riduzione dell'orario di lavoro",
+      "presentata": "2022-10-13",
+      "stato": "assorbita",
+      "nota": "Confluita in un altro testo"
+    },
+    {
+      "ac": "2532",
+      "titolo": "Indicizzazione delle retribuzioni dei lavoratori",
+      "presentata": "2025-07-24",
+      "stato": "commissione",
+      "nota": "Assegnata alla commissione, esame mai iniziato"
+    },
+    {
+      "ac": "1861",
+      "titolo": "Divieto di finanziare partiti e politici per chi ha appalti o concessioni pubbliche",
+      "presentata": "2024-05-10",
+      "stato": "commissione",
+      "nota": "Assegnata alla commissione, esame mai iniziato"
+    },
+    {
+      "ac": "1842",
+      "titolo": "Aiuti contro l'aumento dei tassi sui mutui per la prima casa",
+      "presentata": "2024-04-29",
+      "stato": "commissione",
+      "nota": "Assegnata alla commissione, esame mai iniziato"
+    },
+    {
+      "ac": "1345",
+      "titolo": "Disciplina del servizio pubblico radiofonico, televisivo e multimediale",
+      "presentata": "2023-07-28",
+      "stato": "commissione",
+      "nota": "Assegnata alla commissione, esame mai iniziato"
+    },
+    {
+      "ac": "143",
+      "titolo": "Difesa dell'occupazione e contrasto alle delocalizzazioni",
+      "presentata": "2022-10-13",
+      "stato": "commissione",
+      "nota": "Assegnata alla commissione, esame mai iniziato"
+    },
+    {
+      "ac": "144",
+      "titolo": "Modifica dell'articolo 18 dello Statuto dei lavoratori e regole sui licenziamenti",
+      "presentata": "2022-10-13",
+      "stato": "commissione",
+      "nota": "Assegnata alla commissione, esame mai iniziato"
+    },
+    {
+      "ac": "145",
+      "titolo": "Identificazione degli agenti delle forze di polizia in servizio di ordine pubblico",
+      "presentata": "2022-10-13",
+      "stato": "commissione",
+      "nota": "Assegnata alla commissione, esame mai iniziato"
+    }
+  ],
+  "cofirmate": {
+    "totale": 62,
+    "stati": {
+      "legge": 1,
+      "aula": 3,
+      "commissione_esame": 7,
+      "commissione_assegnata": 43,
+      "assorbita": 7,
+      "respinta": 1
+    },
+    "leggi": [
+      "Legge 10 maggio 2023, n. 53 (A.C. 737, prima firma Evi)"
+    ]
+  },
+  "atti_indirizzo": {
+    "totale": 247,
+    "tipi": [
+      [
+        "Mozioni",
+        2
+      ],
+      [
+        "Interpellanze",
+        5
+      ],
+      [
+        "Interrogazioni a risposta orale",
+        21
+      ],
+      [
+        "Interrogazioni a risposta scritta",
+        148
+      ],
+      [
+        "Interrogazioni a risposta in commissione",
+        4
+      ],
+      [
+        "Risoluzioni in commissione",
+        5
+      ],
+      [
+        "Risoluzioni in Assemblea",
+        5
+      ],
+      [
+        "Ordini del giorno in Assemblea",
+        57
+      ]
+    ]
+  }
+}

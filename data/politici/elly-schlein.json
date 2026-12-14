@@ -2,16 +2,94 @@
   "slug": "elly-schlein",
   "nome": "Elly Schlein",
   "partito": "PD",
-  "ruoli": ["Segretaria del Partito Democratico", "Deputata, XIX legislatura", "Opposizione"],
+  "ruoli": [
+    "Segretaria del Partito Democratico",
+    "Deputata, XIX legislatura",
+    "Opposizione"
+  ],
   "camera": "Camera",
   "dati_al": "2026-12-14",
-  "fonte": { "t": "Camera dei deputati — Elly Schlein, attività svolta come deputato (aggiornata al 14/12/2026)", "u": "https://www.camera.it/deputati/elenco/19-308930?tab=attivita_svolta", "l": "A" },
+  "fonte": {
+    "t": "Camera dei deputati — Elly Schlein, attività svolta come deputato (aggiornata al 14/12/2026)",
+    "u": "https://www.camera.it/deputati/elenco/19-308930?tab=attivita_svolta",
+    "l": "A"
+  },
   "prima_firma": [
-    { "ac": "2360", "titolo": "Istituzione dell'Agenzia per il cinema e l'audiovisivo", "presentata": "2025-04-15", "stato": "legge", "nota": "Legge 6 novembre 2026, n. 214 (Gazzetta Ufficiale n. 274 del 24 novembre 2026), in un testo unificato con proposte di FdI, M5S, Azione e Lega; ora servono i decreti del governo", "promessa": "legge-cinema" },
-    { "ac": "2517", "titolo": "Sviluppo economico e sociale delle aree interne e remunerazione dei servizi ecosistemici ambientali", "presentata": "2025-07-16", "stato": "commissione", "nota": "Assegnata alla commissione, esame non iniziato" },
-    { "ac": "2228", "titolo": "Indennità di maternità più alta e congedo paritario per il padre", "presentata": "2025-02-05", "stato": "respinta", "nota": "Respinta: la maggioranza ha soppresso il testo in aula", "promessa": "congedo-paritario" },
-    { "ac": "1741", "titolo": "Sostegno finanziario al Servizio sanitario nazionale", "presentata": "2024-02-26", "stato": "respinta", "nota": "Respinta dopo il parere contrario della commissione Bilancio", "promessa": "sanita" }
+    {
+      "ac": "2360",
+      "titolo": "Istituzione dell'Agenzia per il cinema e l'audiovisivo",
+      "presentata": "2025-04-15",
+      "stato": "legge",
+      "nota": "Legge 6 novembre 2026, n. 214 (Gazzetta Ufficiale n. 274 del 24 novembre 2026), in un testo unificato con proposte di FdI, M5S, Azione e Lega; ora servono i decreti del governo",
+      "promessa": "legge-cinema"
+    },
+    {
+      "ac": "2517",
+      "titolo": "Sviluppo economico e sociale delle aree interne e remunerazione dei servizi ecosistemici ambientali",
+      "presentata": "2025-07-16",
+      "stato": "commissione",
+      "nota": "Assegnata alla commissione, esame non iniziato"
+    },
+    {
+      "ac": "2228",
+      "titolo": "Indennità di maternità più alta e congedo paritario per il padre",
+      "presentata": "2025-02-05",
+      "stato": "respinta",
+      "nota": "Respinta: la maggioranza ha soppresso il testo in aula",
+      "promessa": "congedo-paritario"
+    },
+    {
+      "ac": "1741",
+      "titolo": "Sostegno finanziario al Servizio sanitario nazionale",
+      "presentata": "2024-02-26",
+      "stato": "respinta",
+      "nota": "Respinta dopo il parere contrario della commissione Bilancio",
+      "promessa": "sanita"
+    }
   ],
-  "cofirmate": { "totale": 30, "stati": { "legge": 1, "approvata_un_ramo": 1, "aula": 2, "commissione_esame": 3, "commissione_assegnata": 17, "assorbita": 5, "respinta": 1 }, "leggi": ["Legge 7 aprile 2026, n. 53 (A.C. 505, prima firma Berruto)"] },
-  "atti_indirizzo": { "totale": 15, "tipi": [["Interrogazioni a risposta immediata (question time)", 5], ["Interrogazioni a risposta orale", 3], ["Interrogazioni in commissione", 1], ["Mozioni", 2], ["Interpellanze urgenti", 2], ["Risoluzioni in Assemblea", 2]] }
+  "cofirmate": {
+    "totale": 30,
+    "stati": {
+      "legge": 1,
+      "approvata_un_ramo": 1,
+      "aula": 2,
+      "commissione_esame": 3,
+      "commissione_assegnata": 17,
+      "assorbita": 5,
+      "respinta": 1
+    },
+    "leggi": [
+      "Legge 7 aprile 2026, n. 53 (A.C. 505, prima firma Berruto)"
+    ]
+  },
+  "atti_indirizzo": {
+    "totale": 17,
+    "tipi": [
+      [
+        "Mozioni",
+        2
+      ],
+      [
+        "Interpellanze",
+        2
+      ],
+      [
+        "Interrogazioni a risposta orale",
+        8
+      ],
+      [
+        "Interrogazioni a risposta in commissione",
+        1
+      ],
+      [
+        "Risoluzioni in Assemblea",
+        2
+      ],
+      [
+        "Ordini del giorno in Assemblea",
+        2
+      ]
+    ]
+  },
+  "camera_id": "308930"
 }

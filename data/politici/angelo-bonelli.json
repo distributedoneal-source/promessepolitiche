@@ -1,0 +1,163 @@
+{
+  "slug": "angelo-bonelli",
+  "nome": "Angelo Bonelli",
+  "partito": "AVS",
+  "ruoli": [
+    "Co-portavoce di Europa Verde, co-leader di AVS",
+    "Deputato, XIX legislatura",
+    "Opposizione"
+  ],
+  "dati_al": "2026-12-14",
+  "camera_id": "302080",
+  "fonte": {
+    "t": "Camera dei deputati — Angelo Bonelli, attività svolta come deputato (aggiornata al 14/12/2026)",
+    "u": "https://www.camera.it/deputati/elenco/19-302080?tab=attivita_svolta",
+    "l": "A"
+  },
+  "prima_firma": [
+    {
+      "ac": "2916",
+      "titolo": "Divieto di importare e pubblicizzare beni e servizi degli insediamenti israeliani nei territori palestinesi occupati",
+      "presentata": "2026-05-04",
+      "stato": "aula",
+      "nota": "Esame in commissione concluso il 12 novembre 2026, ora in discussione in aula",
+      "promessa": "stop-insediamenti"
+    },
+    {
+      "ac": "1800",
+      "titolo": "Modifiche all'articolo 37 del testo unico dei servizi di media audiovisivi",
+      "presentata": "2024-03-22",
+      "stato": "commissione_esame",
+      "nota": "In esame in commissione"
+    },
+    {
+      "ac": "3201",
+      "titolo": "Divieto generale di caccia e tutela di lupo e orso",
+      "presentata": "2026-11-26",
+      "stato": "commissione",
+      "nota": "Non ancora assegnata alla commissione",
+      "promessa": "avs-caccia"
+    },
+    {
+      "ac": "2408",
+      "titolo": "Introduzione del tram-treno nel sistema ferroviario",
+      "presentata": "2025-05-15",
+      "stato": "commissione",
+      "nota": "Assegnata alla commissione, esame mai iniziato"
+    },
+    {
+      "ac": "2306",
+      "titolo": "Area naturale protetta d'altura del Golfo di Taranto",
+      "presentata": "2025-03-13",
+      "stato": "commissione",
+      "nota": "Assegnata alla commissione, esame mai iniziato"
+    },
+    {
+      "ac": "2043",
+      "titolo": "Disciplina del sistema tram-treno",
+      "presentata": "2024-09-17",
+      "stato": "commissione",
+      "nota": "Non ancora assegnata alla commissione"
+    },
+    {
+      "ac": "1949",
+      "titolo": "Partecipazione di Cassa depositi e prestiti (modifiche al decreto legislativo 284/1999)",
+      "presentata": "2024-07-05",
+      "stato": "commissione",
+      "nota": "Assegnata alla commissione, esame mai iniziato"
+    },
+    {
+      "ac": "1910",
+      "titolo": "Uso sostenibile dei pesticidi (modifiche al decreto legislativo 150/2012)",
+      "presentata": "2024-06-06",
+      "stato": "commissione",
+      "nota": "Assegnata alla commissione, esame mai iniziato"
+    },
+    {
+      "ac": "1890",
+      "titolo": "Disciplina dei beni comuni nel codice civile",
+      "presentata": "2024-05-22",
+      "stato": "commissione",
+      "nota": "Assegnata alla commissione, esame mai iniziato"
+    },
+    {
+      "ac": "1454",
+      "titolo": "Istituzione del Parco nazionale dello Stretto e della Costa Viola",
+      "presentata": "2023-10-04",
+      "stato": "commissione",
+      "nota": "Assegnata alla commissione, esame mai iniziato"
+    },
+    {
+      "ac": "1339",
+      "titolo": "Contrasto al cambiamento climatico e obiettivi di riduzione delle emissioni",
+      "presentata": "2023-07-27",
+      "stato": "commissione",
+      "nota": "Assegnata alla commissione, esame mai iniziato"
+    },
+    {
+      "ac": "1033",
+      "titolo": "Commissione d'inchiesta sui cambiamenti climatici e i loro effetti",
+      "presentata": "2023-03-22",
+      "stato": "commissione",
+      "nota": "Non ancora assegnata alla commissione"
+    },
+    {
+      "ac": "787",
+      "titolo": "Contenimento del consumo di suolo e rigenerazione urbana",
+      "presentata": "2023-01-19",
+      "stato": "commissione",
+      "nota": "Assegnata alla commissione, esame mai iniziato"
+    }
+  ],
+  "cofirmate": {
+    "totale": 54,
+    "stati": {
+      "legge": 1,
+      "aula": 3,
+      "commissione_esame": 6,
+      "commissione_assegnata": 33,
+      "assorbita": 9,
+      "respinta": 2
+    },
+    "leggi": [
+      "Legge 10 maggio 2023, n. 53 (A.C. 737, prima firma Evi)"
+    ]
+  },
+  "atti_indirizzo": {
+    "totale": 454,
+    "tipi": [
+      [
+        "Mozioni",
+        11
+      ],
+      [
+        "Interpellanze",
+        54
+      ],
+      [
+        "Interrogazioni a risposta orale",
+        104
+      ],
+      [
+        "Interrogazioni a risposta scritta",
+        99
+      ],
+      [
+        "Interrogazioni a risposta in commissione",
+        61
+      ],
+      [
+        "Risoluzioni in commissione",
+        6
+      ],
+      [
+        "Risoluzioni in Assemblea",
+        1
+      ],
+      [
+        "Ordini del giorno in Assemblea",
+        118
+      ]
+    ]
+  }
+}
