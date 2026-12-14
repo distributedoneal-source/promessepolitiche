@@ -517,3 +517,9 @@ h1,h2,.h2,.prose h1,.prose h2,#ptitle,.pp-title{font-family:'Source Serif 4',Geo
 .ileg.tipi{grid-template-columns:repeat(auto-fill,minmax(280px,1fr));margin:10px 0}
 .ileg.tipi b{margin-left:6px}
 .phead.pol{align-items:flex-start}.phead.pol .pbadge{margin-top:14px}
+.ferme{margin:10px 0}
+.ferme summary{cursor:pointer;font-weight:600;padding:10px 14px;background:var(--paper);border-radius:10px;list-style-position:inside}
+.ferme[open] summary{margin-bottom:8px}
+.prow-list .bl a.prt{color:var(--ink);text-decoration:none}
+.prow-list .bl a.prt:hover{text-decoration:underline}
+.pgrid-pol{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px;margin:14px 0 26px}
