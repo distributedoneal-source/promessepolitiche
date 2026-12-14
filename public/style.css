@@ -523,3 +523,17 @@ h1,h2,.h2,.prose h1,.prose h2,#ptitle,.pp-title{font-family:'Source Serif 4',Geo
 .prow-list .bl a.prt{color:var(--ink);text-decoration:none}
 .prow-list .bl a.prt:hover{text-decoration:underline}
 .pgrid-pol{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px;margin:14px 0 26px}
+
+/* indice politici */
+.polfind{display:flex;flex-direction:column;gap:6px;max-width:420px;margin:6px 0 10px;font-size:14px;color:var(--mute)}
+.polfind input{font:inherit;font-size:16px;padding:10px 14px;border-radius:10px;border:1px solid var(--line,#b9d4dd);background:#fff;color:var(--ink)}
+.polnum{display:grid;grid-template-columns:1fr 1fr;gap:6px 12px;margin:10px 0 0}
+.polnum div{display:flex;flex-direction:column;justify-content:flex-start}
+.polnum dd{order:-1}
+.polnum dt{font-size:12px;color:var(--mute);line-height:1.2}
+.polnum dd{margin:0;font:700 22px/1.1 'Source Serif 4',Georgia,serif;color:var(--ink)}
+.polc[hidden]{display:none}
+.prose .polnext,.polnext{list-style:none;padding:0;margin:10px 0 0;display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:8px}
+.polnext li{display:flex;align-items:center;gap:10px;padding:10px 14px;border:1px dashed var(--mute);border-radius:10px;flex-wrap:wrap}
+.polnext li span:not(.pbadge){font-weight:600}
+.polnext li a{margin-left:auto;font-size:14px}
