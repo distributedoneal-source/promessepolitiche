@@ -509,3 +509,11 @@ h1,h2,.h2,.prose h1,.prose h2,#ptitle,.pp-title{font-family:'Source Serif 4',Geo
 .lcall span{opacity:.85;font-size:15px}
 @media(max-width:600px){.yrow{grid-template-columns:110px minmax(0,1fr) 44px;font-size:13.5px}}
 .prow-list li>a{min-width:0;flex:1}.prow-list .vchip{flex:none}
+/* scheda del politico */
+.phead.pol h1{font-size:clamp(34px,5vw,52px)}
+.prow-list.bills li{align-items:flex-start}
+.prow-list .bl{display:grid;gap:3px;min-width:0;flex:1}
+.prow-list .bl a{color:inherit}
+.ileg.tipi{grid-template-columns:repeat(auto-fill,minmax(280px,1fr));margin:10px 0}
+.ileg.tipi b{margin-left:6px}
+.phead.pol{align-items:flex-start}.phead.pol .pbadge{margin-top:14px}
