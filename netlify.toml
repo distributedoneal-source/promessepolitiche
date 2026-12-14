@@ -1,6 +1,9 @@
 [build]
   command = "npm run build"
   publish = "public"
+  # Si pubblica solo quando il messaggio del commit contiene [deploy]: gli altri commit non consumano crediti.
+  # Netlify salta la build quando questo comando esce con 0.
+  ignore = "git log -1 --pretty=%B | grep -qF '[deploy]' && exit 1 || exit 0"
 
 [functions]
   directory = "netlify/functions"
